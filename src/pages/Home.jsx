@@ -153,7 +153,9 @@ export default function Home() {
       </section>
       <section className="work" ref={workRef}>
         <nav className="work_nav" aria-label="작업 기록 탐색">
-          <Button id="stack" className={activeNav === 'stack' ? 'on' : ''} onClick={() => scrollTo('stack')}>Tech Stack</Button>
+          <Button id="stack" className={activeNav === 'stack' ? 'on' : ''} onClick={() => scrollTo('stack')}>
+            {isMobile ? 'Stack' : 'Tech Stack'}
+          </Button>
           <Button id="project" className={activeNav === 'project' ? 'on' : ''} onClick={() => scrollTo('project')}>Project</Button>
           <Button id="exp" className={activeNav === 'exp' ? 'on' : ''} onClick={() => scrollTo('exp')}>Experience</Button>
         </nav>

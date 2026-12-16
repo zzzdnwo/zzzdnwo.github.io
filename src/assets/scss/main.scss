@@ -563,7 +563,7 @@ $mobile: 768px;
         }
         &.work{ gap: 0 4rem; padding-top: 0; flex-flow: column;
           .work_nav{flex-flow: row; top: 0; height: auto; gap: 0 1.6rem; padding: 3rem 0; background: #1d1d1d; z-index: 10;
-            button{font-size: 2.4rem;}
+            button{font-size: min(6vw, 2.4rem);}
           }
           .work_right{
             .project_cont{ padding-top: 10rem;
@@ -706,9 +706,6 @@ $mobile: 768px;
           }
         }
         &.work{ gap: 0 4rem; padding-top: 0; flex-flow: column;
-          .work_nav{flex-flow: row; top: 0; height: auto; gap: 0 1.6rem; padding: 3rem 0; background: #1d1d1d; z-index: 10;
-            button{font-size: 2.4rem;}
-          }
           .work_right{
             .project_cont{ padding-top: 10rem;
               ul{ width: 100%; gap: 1.6rem 0; display: flex; flex-wrap: nowrap;
