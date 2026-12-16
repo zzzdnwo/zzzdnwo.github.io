@@ -76,18 +76,9 @@ $mobile: 768px;
         }
       }
     }
-    main{ position: sticky; top: 0;
-      .pos{width: 100%; min-width: $laptop-min; height: 100vh; position: relative; overflow: hidden; 
-        .spline_fixed{
-           position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1;
-          div{position: relative;
-            &::after{content: ''; display: inline-block; position: absolute; right: 0; bottom: 0; width: 26%; height: 26%;
-              background: #000; display: none;
-            }
-          }
-          // canvas{will-change: transform; transform: translateZ(0);}
-        }
-      }
+    main{ position: sticky; top: 0; height: 100vh; height: 100lvh;
+      .pos{position: absolute; inset: 0; overflow: hidden;}
+      .spline_background{position: absolute; inset: 0; z-index: 1;}
       
       .main_bg{
         position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -164,7 +155,8 @@ $mobile: 768px;
               gap: 1.6rem;
               margin: 0;
               padding-top: 1.6rem;
-              dt{font-size: 1.8rem; font-weight: 600; line-height: 1.4; color: #f2f2f2; letter-spacing: -0.04em;}
+              dt{display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1rem; font-size: 1.8rem; font-weight: 600; line-height: 1.4; color: #f2f2f2; letter-spacing: -0.04em;}
+              .career_department{font-size: 1.4rem; font-weight: 500; color: #d3d3d3; letter-spacing: -0.05rem;}
               dd{margin: 0.4rem 0 0; font-size: 1.4rem; line-height: 1.5; color: #bdbdbd; letter-spacing: 0; font-variant-numeric: tabular-nums;}
             }
           }
@@ -367,9 +359,6 @@ $mobile: 768px;
 
   @media screen and (max-width: $laptop){
     .mainCont{
-      main{
-        .pos{min-width: unset;}
-      }
       section{
         &.about{
           &>div{ padding: 3rem;
@@ -538,10 +527,17 @@ $mobile: 768px;
   }
 
 
+  @media (pointer: coarse){
+    .mainCont main .spline_background{pointer-events: none;}
+  }
+
   @media screen and (max-width: $mobile){
     .mainCont{
       .gnb {display: none;}
       main{
+        position: relative;
+        isolation: isolate;
+        min-height: var(--hero-screen-height, 0px);
         .myname_wrap{
           .myname{font-size: 8vw;}
         }

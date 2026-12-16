@@ -15,7 +15,7 @@ beforeEach(() => {
   Spline.mockImplementation(() => <canvas data-testid="spline-scene" />);
 });
 
-test('loads the desktop scene over a persistent static background', async () => {
+test('loads the scene over a persistent static background', async () => {
   const { container, rerender } = render(<HeroBackground visible />);
   expect(container.querySelector('.main_bg')).toBeInTheDocument();
   expect(await screen.findByTestId('spline-scene')).toBeInTheDocument();
@@ -25,15 +25,16 @@ test('loads the desktop scene over a persistent static background', async () => 
   expect(container.querySelector('.main_bg')).toBeInTheDocument();
 });
 
-test.each(['(max-width: 768px)', '(prefers-reduced-motion: reduce)'])(
-  'uses only the static background when %s matches', (preference) => {
-    useMediaQuery.mockImplementation((query) => query === preference);
-    const { container } = render(<HeroBackground visible />);
+test('shows the mobile scene unless reduced motion is requested', async () => {
+  useMediaQuery.mockImplementation((query) => query === '(max-width: 768px)');
+  const { container, rerender } = render(<HeroBackground visible />);
+  expect(await screen.findByTestId('spline-scene')).toBeInTheDocument();
 
-    expect(container.querySelector('.main_bg')).toBeInTheDocument();
-    expect(Spline).not.toHaveBeenCalled();
-  }
-);
+  useMediaQuery.mockReturnValue(true);
+  rerender(<HeroBackground visible />);
+  expect(screen.queryByTestId('spline-scene')).not.toBeInTheDocument();
+  expect(container.querySelector('.main_bg')).toBeInTheDocument();
+});
 
 test('keeps the background and page content when the scene fails', async () => {
   const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});

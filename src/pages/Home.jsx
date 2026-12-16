@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, Suspense, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, Suspense, useRef, useState } from 'react';
 import '../assets/scss/main.scss';
 import '../assets/scss/detail.scss';
 import ContactSection from '../components/ContactSection';
@@ -29,6 +29,7 @@ export default function Home() {
   const { copy, status: copyStatus } = useClipboard();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
+  const heroRef = useRef(null);
   const workRef = useRef(null);
   const projectRef = useRef(null);
   const stackRef = useRef(null);
@@ -51,12 +52,29 @@ export default function Home() {
     return React.lazy(() => import(`../projects/${activeProject.file}.jsx`));
   }, [activeProject]);
 
-  useEffect(() => {
-    const updateSplineVisibility = () => setShowSpline(window.scrollY < 800);
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    let heroHeight;
+    const updateSplineVisibility = () => setShowSpline(window.scrollY < heroHeight);
+    const updateHeroSize = () => {
+      // Safari can show the next section behind its translucent toolbar.
+      const { width, height } = window.screen;
+      if (isMobile && width === window.innerWidth && height > width && window.innerHeight > width) {
+        hero.style.setProperty('--hero-screen-height', `${height}px`);
+      } else {
+        hero.style.removeProperty('--hero-screen-height');
+      }
+      heroHeight = hero.offsetHeight;
+      updateSplineVisibility();
+    };
+    updateHeroSize();
+    window.addEventListener('resize', updateHeroSize);
     window.addEventListener('scroll', updateSplineVisibility, { passive: true });
-    updateSplineVisibility();
-    return () => window.removeEventListener('scroll', updateSplineVisibility);
-  }, []);
+    return () => {
+      window.removeEventListener('resize', updateHeroSize);
+      window.removeEventListener('scroll', updateSplineVisibility);
+    };
+  }, [isMobile]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setHeroStart(true), 400);
@@ -95,7 +113,7 @@ export default function Home() {
         showGnb={showGnb}
         onNavigate={scrollToSection}
       />
-      <main className={heroStart ? 'hero_start' : ''}>
+      <main ref={heroRef} className={heroStart ? 'hero_start' : ''}>
         <div className="pos">
           <HeroBackground visible={showSpline} />
           <div className="intro_mask" />
@@ -108,9 +126,12 @@ export default function Home() {
           <div className="about_profile" />
           <h4 className="about_name">신우재</h4>
           <dl className="about_careers" aria-label="근무 이력">
-            {employmentHistory.map(({ company, period }) => (
+            {employmentHistory.map(({ company, department, period }) => (
               <div key={company}>
-                <dt>{company}</dt>
+                <dt>
+                  {company}
+                  {department && <span className="career_department">{department}</span>}
+                </dt>
                 <dd>{period}</dd>
               </div>
             ))}
