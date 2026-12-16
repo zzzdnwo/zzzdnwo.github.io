@@ -12,7 +12,7 @@ import Button from '../components/Button';
 import stacks from '../data/stacks';
 import projects from '../data/projects';
 import qnaList from '../data/qna';
-import experiences from '../data/experiences';
+import experiences, { employmentHistory } from '../data/experiences';
 import useClipboard from '../hooks/useClipboard';
 import useHorizontalSlider from '../hooks/useHorizontalSlider';
 import useMediaQuery from '../hooks/useMediaQuery';
@@ -106,15 +106,15 @@ export default function Home() {
         <div className="about_left">
           <h3>About me</h3>
           <div className="about_profile" />
-          <p className="about_period">2020.12 - 2025.10 <span /> 4년 11개월</p>
-          <span className="about_companyNm">뉴젠솔루션</span>
-          <ul className="about_workList">
-            <li>뉴젠보드</li>
-            <li>제트리포트</li>
-            <li>비욘드 재무보고서</li>
-            <li>비즈북스</li>
-            <li>홈페이지 및 마이크로사이트</li>            
-          </ul>
+          <h4 className="about_name">신우재</h4>
+          <dl className="about_careers" aria-label="근무 이력">
+            {employmentHistory.map(({ company, period }) => (
+              <div key={company}>
+                <dt>{company}</dt>
+                <dd>{period}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="about_right">
           <div className="qna_ani" ref={qnaAniRef}>

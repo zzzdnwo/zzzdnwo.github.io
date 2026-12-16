@@ -1,5 +1,5 @@
 import ResumeProjectList from '../components/ResumeProjectList';
-import experiences, { resumeSkills } from '../data/experiences';
+import experiences, { employmentHistory, resumeSkills } from '../data/experiences';
 import '../assets/scss/pages/resume.scss';
 
 const certifications = [
@@ -35,6 +35,20 @@ export default function Resume() {
                 {resumeSkills.map((skill) => <li key={skill}>{skill}</li>)}
               </ul>
             </div>
+          </section>
+          <section className="career" aria-labelledby="career-title">
+            <h2 className="section_title" id="career-title">경력</h2>
+            <dl className="section_content">
+              {employmentHistory.map(({ company, department, period }) => (
+                <div className="career_item" key={company}>
+                  <dt>
+                    {company}
+                    {department && <span className="career_department">{department}</span>}
+                  </dt>
+                  <dd>{period}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
           <section className="project">
             <div className="section_title">프로젝트</div>

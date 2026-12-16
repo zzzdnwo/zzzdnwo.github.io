@@ -29,6 +29,16 @@ $mobile: 768px;
               li{font-size: 1.5rem; font-weight: 500; line-height: 1; color: #222; padding: 1rem 1.6rem; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 10rem; }
             }
           }
+          &.career{
+            .section_title, .section_content{margin: 0;}
+            .career_item{
+              break-inside: avoid;
+              & + .career_item{margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid #eaeaea;}
+              dt{display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1rem; font-size: 1.8rem; font-weight: 700;}
+              .career_department{font-size: 1.4rem; font-weight: 500; color: #555;}
+              dd{margin: 0.4rem 0 0; font-size: 1.4rem; color: #666; letter-spacing: 0; font-variant-numeric: tabular-nums;}
+            }
+          }
           &.project{ margin-top: 0.4rem;
             .project_list{ display: flex; flex-flow: column; gap: 12rem 0; margin-top: 2.1rem;
               .project_item{
@@ -115,6 +125,7 @@ $mobile: 768px;
                 li{font-size: 1.4rem;}
               }
             }
+            &.career .career_item dt{font-size: 1.6rem;}
             &.cert{
               .cert_list{
                 li{ gap: 0.1rem 0;

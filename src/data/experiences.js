@@ -1,3 +1,8 @@
+export const employmentHistory = [
+  { company: '웅진씽크빅', department: 'DI센터', period: '2026.10 ~ 재직 중' },
+  { company: '뉴젠솔루션', department: '연구본부', period: '2020.12 ~ 2025.10' },
+];
+
 export const resumeSkills = [
   'React', 'TypeScript', 'Zustand', 'REST API', 'Ajax', 'SCSS',
   'HTML5', 'JSP', 'CKEditor 5', 'Chart.js', 'OZReport', 'Nexacro',
