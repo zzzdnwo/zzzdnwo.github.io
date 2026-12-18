@@ -23,6 +23,7 @@ import bizbooks3 from '../assets/images/bizbooks_screen2.png';
 import bizbooks4 from '../assets/images/bizbooks_screenGif2.gif';
 import bizbooks5 from '../assets/images/bizbooks_screen3.png';
 import nzHome1 from '../assets/images/nzHome_screen1.gif';
+import nzHome1Thumb from '../assets/images/nzHome_screen1Thumb.png';
 import nzHome2 from '../assets/images/nzHome_screen2.gif';
 import nzHome3 from '../assets/images/nzHome_screen3.jpg';
 import nzHome3Thumb from '../assets/images/nzHome_screen3Thumb.png';
@@ -208,7 +209,7 @@ const projectDetails = {
         feature('filename', '한글 파일명 이미지 다운로드 인코딩 문제', ['**[문제]** 이미지 자료실에서 Ajax로 파일 다운로드 구현 시 한글 파일명이 깨져 다운로드되는 문제가 발생', '**[해결]** 파일 다운로드 시 인코딩 처리를 적용하여 한글 파일명이 정상적으로 유지되도록 수정', '**[회고]** 파일 다운로드 기능 구현 시 브라우저와 서버 간 인코딩 처리 방식에 대한 이해가 필요하다는 것을 경험']),
       ] },
     ],
-    screens: [screen(nzHome1, '대표 홈페이지 메인'), screen(nzHome2, '홈페이지 회사소개'), screen(nzHome3, '홈페이지 공지사항', nzHome3Thumb), screen(nzHome4, '홈페이지 이미지 자료실'), screen(nzHome5, '비즈북스 마이크로페이지', nzHome5Thumb), screen(nzHome6, '택스비즈북 마이크로페이지', nzHome6Thumb), screen(nzHome7, '케이렙365 마이크로페이지', nzHome7Thumb)],
+    screens: [screen(nzHome1, '대표 홈페이지 메인', nzHome1Thumb), screen(nzHome2, '홈페이지 회사소개'), screen(nzHome3, '홈페이지 공지사항', nzHome3Thumb), screen(nzHome4, '홈페이지 이미지 자료실'), screen(nzHome5, '비즈북스 마이크로페이지', nzHome5Thumb), screen(nzHome6, '택스비즈북 마이크로페이지', nzHome6Thumb), screen(nzHome7, '케이렙365 마이크로페이지', nzHome7Thumb)],
   },
   portfolio: {
     summary: [

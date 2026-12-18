@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, Suspense, useRef, useState } from 'react';
+import { lazy, useEffect, useLayoutEffect, Suspense, useRef, useState } from 'react';
 import '../assets/scss/main.scss';
 import '../assets/scss/detail.scss';
 import ContactSection from '../components/ContactSection';
@@ -9,10 +9,7 @@ import HeroBackground from '../components/HeroBackground';
 import Modal from '../components/Modal';
 import ProjectCarousel from '../components/ProjectCarousel';
 import Button from '../components/Button';
-import stacks from '../data/stacks';
-import projects from '../data/projects';
-import qnaList from '../data/qna';
-import experiences, { employmentHistory } from '../data/experiences';
+import { employmentHistory } from '../data/experiences';
 import useClipboard from '../hooks/useClipboard';
 import useHorizontalSlider from '../hooks/useHorizontalSlider';
 import useMediaQuery from '../hooks/useMediaQuery';
@@ -21,8 +18,15 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import useWorkNavigation from '../hooks/useWorkNavigation';
 
 const email = 'seosson@naver.com';
+const loadDetail = () => import('../components/ProjectDetail');
+const ProjectDetail = lazy(loadDetail);
 
-export default function Home() {
+function preload() {
+  loadDetail().catch(() => {});
+}
+
+export default function Home({ profile }) {
+  const { stacks, projects, qnaList, experiences } = profile;
   const [activeProject, setActiveProject] = useState(null);
   const [heroStart, setHeroStart] = useState(false);
   const [showSpline, setShowSpline] = useState(true);
@@ -46,11 +50,6 @@ export default function Home() {
   const { activeNav, scrollTo } = useWorkNavigation({ workRef, stackRef, projectRef, expRef });
   const projectSlider = useHorizontalSlider({ enabled: isMobile, itemCount: projects.length });
   const expSlider = useHorizontalSlider({ enabled: isMobile, itemCount: experiences.length });
-
-  const ActiveComponent = useMemo(() => {
-    if (!activeProject) return null;
-    return React.lazy(() => import(`../projects/${activeProject.file}.jsx`));
-  }, [activeProject]);
 
   useLayoutEffect(() => {
     const hero = heroRef.current;
@@ -101,10 +100,6 @@ export default function Home() {
     sectionRefs[section]?.current?.scrollIntoView({ behavior: 'smooth' });
   }
 
-  function preload(file) {
-    import(`../projects/${file}.jsx`).catch(() => {});
-  }
-
   return (
     <div className="mainCont">
       <HeaderNavigation
@@ -117,14 +112,19 @@ export default function Home() {
         <div className="pos">
           <HeroBackground visible={showSpline} />
           <div className="intro_mask" />
-          <div className="myname_wrap"><h2 className="myname">SHIN WOO JAE</h2></div>
+          <div className="myname_wrap">
+            <h1 className="myname">
+              {profile.showJob && <span className="hero_job">{profile.job}</span>}
+              SHIN WOO JAE
+            </h1>
+          </div>
         </div>
       </main>
       <section className="about" ref={aboutRef}>
         <div className="about_left">
           <h3>About me</h3>
           <div className="about_profile" />
-          <h4 className="about_name">신우재</h4>
+          <h4 className="about_name">신우재{profile.showJob && <span> {profile.job}</span>}</h4>
           <dl className="about_careers" aria-label="근무 이력">
             {employmentHistory.map(({ company, department, period }) => (
               <div key={company}>
@@ -195,7 +195,7 @@ export default function Home() {
       <ContactSection contactRef={contactRef} copyStatus={copyStatus} onCopy={() => copy(email)} />
       <div className="floating">
         <div className="resume">
-          <Button id="goResume" to="/resume" target="_blank" aria-label="이력서 열기">
+          <Button id="goResume" to={profile.resume} target="_blank" aria-label="이력서 열기">
             <img width="20" height="20" src={require('../assets/images/icon_resume.png')} alt="" />
           </Button>
         </div>
@@ -213,7 +213,7 @@ export default function Home() {
       <Modal isOpen={!!activeProject} onClose={() => setActiveProject(null)} project={activeProject}>
         <ErrorBoundary>
           <Suspense fallback={<div className="modal-loading" />}>
-            {ActiveComponent ? <ActiveComponent /> : null}
+            {activeProject && <ProjectDetail project={activeProject} />}
           </Suspense>
         </ErrorBoundary>
       </Modal>

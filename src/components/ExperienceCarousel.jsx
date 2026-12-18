@@ -28,8 +28,8 @@ export default function ExperienceCarousel({ experiences, isMobile, slider }) {
                 <tr><th>성과</th><td><Achievement>{experience.achievement}</Achievement></td></tr>
                 <tr>
                   <th>역할</th>
-                  <td className={experience.id >= 4 ? 'role' : ''}>
-                    <ul className={experience.id < 4 ? 'role' : ''}>
+                  <td>
+                    <ul className="role">
                       {experience.roles.map((role) => (
                         <li key={role.title}>
                           {role.title}

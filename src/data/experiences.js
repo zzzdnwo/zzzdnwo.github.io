@@ -10,7 +10,7 @@ export const resumeSkills = [
 
 const experiences = [
   {
-    id: 1,
+    id: 'nzBoard',
     title: '뉴젠보드(프로그램 매뉴얼 사이트) 리뉴얼 프로젝트',
     period: '2025.06 ~ 2025.10 (5개월)',
     achievement: '프로젝트 전반 React + TypeScript 구조로 리뉴얼 안정성과 유지보수성을 향상',
@@ -47,7 +47,7 @@ const experiences = [
     ]
   },
   {
-    id: 2,
+    id: 'zReport',
     title: '제트리포트 (리포트 툴) 웹 페이지 화 프로젝트',
     period: '2024.09-2025.01 (5개월)',
     achievement: '기존 리포트 에디터를 웹 환경으로 구현하여 사용자 접근성과 UI 일관성을 개선',
@@ -73,7 +73,7 @@ const experiences = [
     ]
   },
   {
-    id: 3,
+    id: 'beyond',
     title: '비욘드 재무보고서 (재무 데이터 대시보드) 프로젝트',
     period: '2024.06-2024.09 (4개월)',
     achievement: '파라미터 기반 재무 데이터를 시각화한 대시보드 구축하여, 정보 조회 효율을 향상',
@@ -111,7 +111,7 @@ const experiences = [
     ]
   },
   {
-    id: 4,
+    id: 'bizbooks',
     title: '비즈북스 (세무 비즈니스 플랫폼) 운영 및 고도화 프로젝트',
     period: '2021.06-2025.10 (상시 운영 및 기능 고도화)',
     achievement: '장기 운영 서비스의 신규기능·메뉴 추가 및 화면 리뉴얼 작업을 지속 수행하며, 컴포넌트 단위 구조화를 통해 유지보수 효율과 화면 일관성을 안정적으로 유지',
@@ -144,7 +144,7 @@ const experiences = [
     ]
   },
   {
-    id: 5,
+    id: 'nzHome',
     title: '대표 홈페이지 및 마이크로사이트 운영·리뉴얼',
     period: '재직 기간 전반 (상시 신규 제작 및 유지보수)',
     achievement: '대표 홈페이지 및 다수의 마이크로사이트를 신규 제작·운영하며, UI 구현과 SEO 개선을 통해 사용자 경험과 사이트 완성도를 지속적으로 향상',

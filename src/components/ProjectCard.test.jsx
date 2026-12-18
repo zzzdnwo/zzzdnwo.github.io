@@ -25,3 +25,26 @@ test('프로젝트 카드의 어느 영역을 눌러도 상세 열기 동작은 
   expect(onOpen).toHaveBeenCalledTimes(1);
   expect(onOpen).toHaveBeenCalledWith(project);
 });
+
+test('여백에서 시작한 터치가 카드 클릭으로 보정돼도 열리지 않고 키보드와 카드 터치는 동작한다', () => {
+  const onOpen = jest.fn();
+  render(
+    <ul>
+      <ProjectCard project={project} onOpen={onOpen} onPreload={jest.fn()} />
+    </ul>,
+  );
+  const button = screen.getByRole('button');
+  button.getBoundingClientRect = () => ({ left: 43, right: 350 });
+
+  for (const clientX of [39, 354]) {
+    fireEvent(button, new MouseEvent('pointerdown', { bubbles: true, clientX }));
+    fireEvent.click(button, { detail: 1, clientX: clientX < 43 ? 46 : 347 });
+  }
+  expect(onOpen).not.toHaveBeenCalled();
+
+  fireEvent.click(button, { detail: 0 });
+  expect(onOpen).toHaveBeenCalledTimes(1);
+  fireEvent(button, new MouseEvent('pointerdown', { bubbles: true, clientX: 150 }));
+  fireEvent.click(button, { detail: 1, clientX: 150 });
+  expect(onOpen).toHaveBeenCalledTimes(2);
+});

@@ -37,7 +37,7 @@ const stacks = [
     {
         id: 'aiTools',
         title: 'AI Coding Tools',
-        item: ['Codex'],
+        item: ['Claude Code', 'Codex', 'Copilot'],
     },
 ];
 

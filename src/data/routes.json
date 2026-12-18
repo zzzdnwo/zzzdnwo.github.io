@@ -1,0 +1,14 @@
+{
+  "frontend": {
+    "job": "프론트엔드 개발자",
+    "portfolio": "/portfolio",
+    "resume": "/resume",
+    "description": "신우재의 프론트엔드 개발 경험을 소개합니다. React와 TypeScript로 구현한 매뉴얼 검색, 상태 관리, API 연동과 데이터 시각화 사례를 담았습니다."
+  },
+  "publisher": {
+    "job": "웹퍼블리셔",
+    "portfolio": "/publisher",
+    "resume": "/publisher/resume",
+    "description": "웹퍼블리셔 신우재의 대표 홈페이지, 리포트 에디터, 반응형 대시보드 작업을 소개합니다. 화면별 마크업, 인터랙션과 레이아웃 개선 과정을 담았습니다."
+  }
+}

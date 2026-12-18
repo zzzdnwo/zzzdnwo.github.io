@@ -1,14 +1,29 @@
+import { useRef } from 'react';
 import Button from './Button';
 
 export default function ProjectCard({ project, onOpen, onPreload }) {
-  const preloadProject = () => onPreload(project.file);
+  const startedInGap = useRef(false);
+  const preloadProject = () => onPreload();
   const thumbnail = project.thumbnail || require(`../assets/images/${project.file}_thumb.png`);
 
+  function handlePointerDown(event) {
+    // 모바일 브라우저가 카드 밖의 터치를 가까운 버튼의 클릭으로 보정할 수 있습니다.
+    const { left, right } = event.currentTarget.getBoundingClientRect();
+    startedInGap.current = event.clientX < left || event.clientX >= right;
+  }
+
+  function handleClick(event) {
+    if (event.detail > 0 && startedInGap.current) return;
+    onOpen(project);
+  }
+
   return (
-    <li className="project-item" onMouseEnter={preloadProject}>
+    <li className="project-item">
       <Button
         className="project_trigger"
-        onClick={() => onOpen(project)}
+        onMouseEnter={preloadProject}
+        onPointerDown={handlePointerDown}
+        onClick={handleClick}
         onFocus={preloadProject}
         aria-label={`${project.title} 자세히 보기`}
       >
