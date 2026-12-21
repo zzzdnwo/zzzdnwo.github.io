@@ -5,22 +5,28 @@ export default function ProjectGallery({ screens, onSelect }) {
     <section className="project_screen">
       <h3>
         💻 작업 화면
-        <p>이미지 클릭 시 크게 볼 수 있습니다. (작업화면이 현재와 다를 수 있습니다.)<br />* 저작권 이슈가 있는 경우 첨부하지 않았습니다.</p>
+        <p>미리보기를 선택하면 이미지나 시연 영상을 크게 볼 수 있습니다. (현재 화면과 다를 수 있습니다.)<br />* 저작권 이슈가 있는 경우 첨부하지 않았습니다.</p>
       </h3>
-      <div className="gridBox">
-        {screens.map((screen, index) => (
-          <button
-            key={screen.label}
-            type="button"
-            className="screen_item"
-            onClick={() => onSelect(index)}
-            aria-label={`${screen.label} 확대 보기`}
-          >
-            <img src={screen.thumbnail} alt={`${screen.label} 작업 화면`} loading="lazy" decoding="async" />
-            <span className="item_title">{screen.label}</span>
-          </button>
-        ))}
-      </div>
+      <ScreenGrid screens={screens} onSelect={onSelect} />
     </section>
+  );
+}
+
+export function ScreenGrid({ screens, onSelect }) {
+  return (
+    <div className="gridBox">
+      {screens.map((screen, index) => (
+        <button
+          key={screen.label}
+          type="button"
+          className="screen_item"
+          onClick={() => onSelect(index)}
+          aria-label={`${screen.label} ${screen.isVideo ? '영상 보기' : '확대 보기'}`}
+        >
+          <img src={screen.thumbnail} alt={`${screen.label} 작업 화면`} loading="lazy" decoding="async" />
+          <span className="item_title">{screen.isVideo && '▶ '}{screen.label}</span>
+        </button>
+      ))}
+    </div>
   );
 }

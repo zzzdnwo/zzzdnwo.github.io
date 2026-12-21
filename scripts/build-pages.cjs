@@ -19,7 +19,9 @@ for (const profile of Object.values(routes)) {
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
       .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, `$1${description}"`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
-      .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${homepage}${route}/"`);
+      .replace('</head>', `<meta property="og:url" content="${homepage}${route}/">` +
+        `<meta property="og:image" content="${homepage}/ogThumb.png">` +
+        '<meta property="og:image:alt" content="신우재 포트폴리오 대표 이미지"></head>');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
   }

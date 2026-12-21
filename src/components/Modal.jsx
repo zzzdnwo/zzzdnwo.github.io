@@ -15,6 +15,7 @@ export default function Modal({ isOpen, onClose, children, project }) {
         previouslyFocusedRef.current = document.activeElement;
 
         function onKey(e) {
+            if (wrapperRef.current?.querySelector('[role="dialog"]')) return;
             if (e.key === 'Escape') {
                 onClose();
                 return;
@@ -22,18 +23,22 @@ export default function Modal({ isOpen, onClose, children, project }) {
 
             if (e.key !== 'Tab') return;
 
-            const focusable = wrapperRef.current?.querySelectorAll(
+            const focusable = Array.from(wrapperRef.current.querySelectorAll(
                 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            );
-            if (!focusable?.length) return;
+            )).filter(element => !element.closest('[hidden]') && element.checkVisibility?.() !== false);
+            if (!focusable.length) return;
 
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
 
-            if (e.shiftKey && document.activeElement === first) {
+            const active = document.activeElement;
+            if (!wrapperRef.current?.contains(active) || active === contentRef.current) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && active === first) {
                 e.preventDefault();
                 last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
+            } else if (!e.shiftKey && active === last) {
                 e.preventDefault();
                 first.focus();
             }
@@ -101,7 +106,8 @@ export default function Modal({ isOpen, onClose, children, project }) {
                         {project?.goUrl && (
                             <div className="btnWrap">
                                 <Button 
-                                    className='btn_modalGo' 
+                                    className='btn_modalGo'
+                                    aria-label={`${project.title} 사이트 열기 (새 탭)`}
                                     onClick={onClose} 
                                     href={project?.goUrl} target="_blank"
                                 >                                    

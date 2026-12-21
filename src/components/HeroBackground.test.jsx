@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import Spline from '@splinetool/react-spline';
 import HeroBackground from './HeroBackground';
 import useMediaQuery from '../hooks/useMediaQuery';
@@ -18,10 +18,20 @@ beforeEach(() => {
 test('loads the scene over a persistent static background', async () => {
   const { container, rerender } = render(<HeroBackground visible />);
   expect(container.querySelector('.main_bg')).toBeInTheDocument();
-  expect(await screen.findByTestId('spline-scene')).toBeInTheDocument();
+  const canvas = await screen.findByTestId('spline-scene');
+  const app = {
+    isStopped: false,
+    stop: jest.fn(() => { app.isStopped = true; }),
+    play: jest.fn(() => { app.isStopped = false; }),
+  };
+  act(() => Spline.mock.calls[0][0].onLoad(app));
 
   rerender(<HeroBackground visible={false} />);
-  expect(screen.queryByTestId('spline-scene')).not.toBeInTheDocument();
+  expect(app.stop).toHaveBeenCalledTimes(1);
+  expect(canvas).not.toBeVisible();
+  rerender(<HeroBackground visible />);
+  expect(app.play).toHaveBeenCalledTimes(1);
+  expect(screen.getByTestId('spline-scene')).toBe(canvas);
   expect(container.querySelector('.main_bg')).toBeInTheDocument();
 });
 

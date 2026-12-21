@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import Button from './Button';
 
-const focusableSelector = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+const focusableSelector = 'button:not([disabled]), video[controls], [href], [tabindex]:not([tabindex="-1"])';
 
 export default function ImageModal({ images, selectedIndex, setSelectedIndex }) {
   const dialogRef = useRef(null);
@@ -21,8 +21,7 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
     if (!isOpen) return undefined;
 
     previouslyFocusedRef.current = document.activeElement;
-    const focusable = dialogRef.current?.querySelectorAll(focusableSelector);
-    focusable?.[0]?.focus();
+    dialogRef.current?.querySelector('.btn_modalClose')?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -31,6 +30,8 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
         close();
         return;
       }
+
+      if (event.target.tagName === 'VIDEO' && event.key !== 'Tab') return;
 
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -84,10 +85,24 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
         aria-label={`${activeImage.label} 확대 보기`}
       >
         <div className="image_modal_content">
-          <img src={activeImage.src} alt={`${activeImage.label} 확대 이미지`} decoding="async" />
-          <Button className="btn_modalClose" onClick={close} aria-label="확대 이미지 닫기">
+          <Button className="btn_modalClose" onClick={close} aria-label="확대 화면 닫기">
             ✕
           </Button>
+          {activeImage.isVideo ? (
+            <video
+              key={activeImage.src}
+              src={activeImage.src}
+              poster={activeImage.thumbnail}
+              aria-label={`${activeImage.label} 영상`}
+              controls
+              playsInline
+              muted
+              loop
+              autoPlay={!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+            />
+          ) : (
+            <img src={activeImage.src} alt={`${activeImage.label} 확대 이미지`} decoding="async" />
+          )}
         </div>
 
         <Button className="btn_prev" onClick={selectPrevious} aria-label="이전 작업 화면">

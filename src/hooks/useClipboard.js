@@ -8,9 +8,11 @@ function copyWithFallback(text) {
   textarea.style.opacity = '0';
   document.body.appendChild(textarea);
   textarea.select();
-  const copied = document.execCommand?.('copy');
-  document.body.removeChild(textarea);
-  return copied;
+  try {
+    return document.execCommand?.('copy');
+  } finally {
+    textarea.remove();
+  }
 }
 
 export default function useClipboard(resetAfter = 2500) {
@@ -29,6 +31,8 @@ export default function useClipboard(resetAfter = 2500) {
       setStatus('success');
     } catch {
       setStatus('error');
+      resetTimerRef.current = window.setTimeout(() => setStatus('idle'), 10000);
+      return;
     }
 
     resetTimerRef.current = window.setTimeout(() => setStatus('idle'), resetAfter);

@@ -7,27 +7,34 @@ import nzBoard6 from '../assets/images/nzBoard_screen6.png';
 import nzBoard7 from '../assets/images/nzBoard_screen7.png';
 import nzBoard8 from '../assets/images/nzBoard_screen8.png';
 import nzBoard9 from '../assets/images/nzBoard_screen9.png';
-import nzBoard10 from '../assets/images/nzBoard_screenGif1.gif';
+import nzBoard10 from '../assets/images/nzBoard_screenGif1.mp4';
+import nzBoard10Thumb from '../assets/images/nzBoard_screenGif1.webp';
 import zReport1 from '../assets/images/zReport_screen1.png';
+import zReport1Thumb from '../assets/images/zReport_screen1.webp';
 import zReport2 from '../assets/images/zReport_screen2.png';
 import zReport3 from '../assets/images/zReport_screen3.png';
-import zReport4 from '../assets/images/zReport_screenGif.gif';
+import zReport4 from '../assets/images/zReport_screenGif.mp4';
+import zReport4Thumb from '../assets/images/zReport_screenGif.webp';
 import beyond1 from '../assets/images/beyond_screen1.jpg';
 import beyond1Thumb from '../assets/images/beyond_screen1Thumb.png';
 import beyond2 from '../assets/images/beyond_screen2.jpg';
 import beyond2Thumb from '../assets/images/beyond_screen2Thumb.png';
 import beyond3 from '../assets/images/beyond_screen3.png';
 import bizbooks1 from '../assets/images/bizbooks_screen1.png';
-import bizbooks2 from '../assets/images/bizbooks_screenGif1.gif';
+import bizbooks2 from '../assets/images/bizbooks_screenGif1.mp4';
+import bizbooks2Thumb from '../assets/images/bizbooks_screenGif1.webp';
 import bizbooks3 from '../assets/images/bizbooks_screen2.png';
-import bizbooks4 from '../assets/images/bizbooks_screenGif2.gif';
+import bizbooks4 from '../assets/images/bizbooks_screenGif2.mp4';
+import bizbooks4Thumb from '../assets/images/bizbooks_screenGif2.webp';
 import bizbooks5 from '../assets/images/bizbooks_screen3.png';
-import nzHome1 from '../assets/images/nzHome_screen1.gif';
-import nzHome1Thumb from '../assets/images/nzHome_screen1Thumb.png';
-import nzHome2 from '../assets/images/nzHome_screen2.gif';
+import nzHome1 from '../assets/images/nzHome_screen1.mp4';
+import nzHome1Thumb from '../assets/images/nzHome_screen1.webp';
+import nzHome2 from '../assets/images/nzHome_screen2.mp4';
+import nzHome2Thumb from '../assets/images/nzHome_screen2.webp';
 import nzHome3 from '../assets/images/nzHome_screen3.jpg';
-import nzHome3Thumb from '../assets/images/nzHome_screen3Thumb.png';
-import nzHome4 from '../assets/images/nzHome_screen4.gif';
+import nzHome3Thumb from '../assets/images/nzHome_screen3Thumb.webp';
+import nzHome4 from '../assets/images/nzHome_screen4.mp4';
+import nzHome4Thumb from '../assets/images/nzHome_screen4.webp';
 import nzHome5 from '../assets/images/nzHome_screen5.png';
 import nzHome5Thumb from '../assets/images/nzHome_screen5Thumb.jpg';
 import nzHome6 from '../assets/images/nzHome_screen6.png';
@@ -38,6 +45,8 @@ import nzHome7Thumb from '../assets/images/nzHome_screen7Thumb.png';
 const feature = (id, title, bullets) => ({ id, title, bullets });
 const stack = (name, category) => ({ name, category });
 const screen = (src, label, thumbnail = src) => ({ src, thumbnail, label });
+
+const video = (src, label, thumbnail) => ({ src, label, thumbnail, isVideo: true });
 
 const projectDetails = {
   nzBoard: {
@@ -109,7 +118,7 @@ const projectDetails = {
     screens: [
       screen(nzBoard1, '로그인'), screen(nzBoard2, '메인'), screen(nzBoard3, '메인 (사이드 바)'),
       screen(nzBoard4, '메인 (검색 기능)'), screen(nzBoard5, '검색 결과'), screen(nzBoard6, '글 작성'),
-      screen(nzBoard7, '글 수정'), screen(nzBoard8, '카테고리 편집'), screen(nzBoard9, 'PDF 다운로드'), screen(nzBoard10, 'PDF 다운로드 시연'),
+      screen(nzBoard7, '글 수정'), screen(nzBoard8, '카테고리 편집'), screen(nzBoard9, 'PDF 다운로드'), video(nzBoard10, 'PDF 다운로드 시연', nzBoard10Thumb),
     ],
   },
   zReport: {
@@ -136,7 +145,7 @@ const projectDetails = {
         ],
       },
     ],
-    screens: [screen(zReport1, '편집모드 1'), screen(zReport2, '텍스트 편집'), screen(zReport3, '스크립트 편집'), screen(zReport4, '제트리포트 시연')],
+    screens: [screen(zReport1, '편집모드 1', zReport1Thumb), screen(zReport2, '텍스트 편집'), screen(zReport3, '스크립트 편집'), video(zReport4, '제트리포트 시연', zReport4Thumb)],
   },
   beyond: {
     summary: ['비욘드 재무보고서 (업체 재무 데이터 대시보드) 구축 프로젝트', '재무 데이터를 웹 페이지에서 조회할 수 있도록 대시보드 형태로 구현하고 데이터 시각화를 통해 재무 정보 조회 편의성과 데이터 가시성을 향상.'],
@@ -184,7 +193,7 @@ const projectDetails = {
         feature('grid-tooltip', 'Toast Grid 셀 인터랙션 및 툴팁 표시 문제', ['**[문제점]** Toast Grid 셀 내부에 버튼, Select 메뉴 등의 UI 요소를 추가하고 마우스 오버 시 툴팁을 표시하는 과정에서 셀 위치와 맞지 않거나 이벤트가 정상적으로 동작하지 않는 문제가 발생', '**[해결]** 셀 렌더링 구조와 이벤트 동작 방식을 확인한 후 마우스 이벤트 위치를 기준으로 툴팁 위치를 계산하도록 처리하여 셀 UI와 인터랙션이 정상적으로 동작하도록 수정', '**[회고]** 그리드 라이브러리 내부 구조를 이해하고 셀 단위 UI 인터랙션을 처리하는 과정에서 라이브러리 기반 UI 커스터마이징 경험을 쌓을 수 있었습니다.']),
       ] },
     ],
-    screens: [screen(bizbooks1, '상담관리'), screen(bizbooks2, '상담관리 테스트'), screen(bizbooks3, '신고관리'), screen(bizbooks4, '월결산보고서 시연'), screen(bizbooks5, '오류접수')],
+    screens: [screen(bizbooks1, '상담관리'), video(bizbooks2, '상담관리 테스트', bizbooks2Thumb), screen(bizbooks3, '신고관리'), video(bizbooks4, '월결산보고서 시연', bizbooks4Thumb), screen(bizbooks5, '오류접수')],
   },
   nzHome: {
     summary: ['대표 홈페이지와 다수의 프로그램 마이크로사이트를 제작 및 유지보수', 'UI 인터랙션 구현과 SEO 개선 작업을 통해 사용자 경험과 웹 품질을 지속적으로 개선'],
@@ -209,7 +218,7 @@ const projectDetails = {
         feature('filename', '한글 파일명 이미지 다운로드 인코딩 문제', ['**[문제]** 이미지 자료실에서 Ajax로 파일 다운로드 구현 시 한글 파일명이 깨져 다운로드되는 문제가 발생', '**[해결]** 파일 다운로드 시 인코딩 처리를 적용하여 한글 파일명이 정상적으로 유지되도록 수정', '**[회고]** 파일 다운로드 기능 구현 시 브라우저와 서버 간 인코딩 처리 방식에 대한 이해가 필요하다는 것을 경험']),
       ] },
     ],
-    screens: [screen(nzHome1, '대표 홈페이지 메인', nzHome1Thumb), screen(nzHome2, '홈페이지 회사소개'), screen(nzHome3, '홈페이지 공지사항', nzHome3Thumb), screen(nzHome4, '홈페이지 이미지 자료실'), screen(nzHome5, '비즈북스 마이크로페이지', nzHome5Thumb), screen(nzHome6, '택스비즈북 마이크로페이지', nzHome6Thumb), screen(nzHome7, '케이렙365 마이크로페이지', nzHome7Thumb)],
+    screens: [video(nzHome1, '대표 홈페이지 메인', nzHome1Thumb), video(nzHome2, '홈페이지 회사소개', nzHome2Thumb), screen(nzHome3, '홈페이지 공지사항', nzHome3Thumb), video(nzHome4, '홈페이지 이미지 자료실', nzHome4Thumb), screen(nzHome5, '비즈북스 마이크로페이지', nzHome5Thumb), screen(nzHome6, '택스비즈북 마이크로페이지', nzHome6Thumb), screen(nzHome7, '케이렙365 마이크로페이지', nzHome7Thumb)],
   },
   portfolio: {
     summary: [

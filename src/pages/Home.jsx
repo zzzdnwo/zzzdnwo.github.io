@@ -1,4 +1,4 @@
-import { lazy, useEffect, useLayoutEffect, Suspense, useRef, useState } from 'react';
+import { lazy, useCallback, useEffect, useLayoutEffect, Suspense, useRef, useState } from 'react';
 import '../assets/scss/main.scss';
 import '../assets/scss/detail.scss';
 import ContactSection from '../components/ContactSection';
@@ -28,6 +28,7 @@ function preload() {
 export default function Home({ profile }) {
   const { stacks, projects, qnaList, experiences } = profile;
   const [activeProject, setActiveProject] = useState(null);
+  const closeProject = useCallback(() => setActiveProject(null), []);
   const [heroStart, setHeroStart] = useState(false);
   const [showSpline, setShowSpline] = useState(true);
   const { copy, status: copyStatus } = useClipboard();
@@ -192,7 +193,7 @@ export default function Home({ profile }) {
           </div>
         </div>
       </section>
-      <ContactSection contactRef={contactRef} copyStatus={copyStatus} onCopy={() => copy(email)} />
+      <ContactSection contactRef={contactRef} email={email} copyStatus={copyStatus} onCopy={() => copy(email)} />
       <div className="floating">
         <div className="resume">
           <Button id="goResume" to={profile.resume} target="_blank" aria-label="이력서 열기">
@@ -200,7 +201,7 @@ export default function Home({ profile }) {
           </Button>
         </div>
         <div className="copyMail">
-          <Button id="copyMail" onClick={() => copy(email)} aria-label="메일 주소 복사">
+          <Button id="copyMail" onClick={() => copy(email)} aria-label="메일 주소 복사" aria-describedby="copy-feedback">
             <img width="20" height="20" src={require('../assets/images/icon_mail.png')} alt="" />
           </Button>
         </div>
@@ -210,7 +211,7 @@ export default function Home({ profile }) {
           </Button>
         </div>
       </div>
-      <Modal isOpen={!!activeProject} onClose={() => setActiveProject(null)} project={activeProject}>
+      <Modal isOpen={!!activeProject} onClose={closeProject} project={activeProject}>
         <ErrorBoundary>
           <Suspense fallback={<div className="modal-loading" />}>
             {activeProject && <ProjectDetail project={activeProject} />}

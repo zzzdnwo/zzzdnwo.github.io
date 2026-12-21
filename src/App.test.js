@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import stacks from './data/stacks';
@@ -6,7 +6,6 @@ import { resumeSkills } from './data/experiences';
 
 jest.mock('./components/HeroBackground', () => () => null);
 jest.mock('./hooks/useMediaQuery', () => () => false);
-jest.mock('./pages/Projects', () => () => <div>Projects page</div>);
 
 function renderPage(path) {
   return render(
@@ -51,16 +50,32 @@ test.each([
   ['/publisher', 'SCSS'],
 ])('%s의 뉴젠보드 상세에서 공통 UI와 상태 관리 사례의 순서만 달라진다', async (path, keyword) => {
   renderPage(path);
-  fireEvent.click(screen.getByRole('button', { name: '뉴젠보드 자세히 보기' }));
+  const card = screen.getByRole('button', { name: '뉴젠보드 자세히 보기' });
+  card.focus();
+  await act(async () => {
+    fireEvent.click(card);
+    // 실제 지연 로딩 모듈이 준비된 뒤 React가 상세 화면을 렌더링할 때까지 기다립니다.
+    await import('./components/ProjectDetail');
+  });
   const dialog = within(screen.getByRole('dialog', { name: '뉴젠보드' }));
-  expect(await dialog.findByRole('heading', { level: 2 }, { timeout: 3500 })).toHaveTextContent(keyword);
+  expect(dialog.getByRole('heading', { level: 2 })).toHaveTextContent(keyword);
   const buttons = dialog.getAllByRole('button');
   const ui = dialog.getByRole('button', { name: '공통 UI 컴포넌트 개발' });
   const state = dialog.getByRole('button', { name: '전역 상태 관리 구조 구축 (Zustand)' });
   expect(buttons.indexOf(ui) < buttons.indexOf(state)).toBe(path === '/publisher');
+
+  const link = dialog.getByRole('link', { name: /뉴젠보드 사이트 열기/ });
+  fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+  expect(link).toHaveFocus();
+  fireEvent.keyDown(document, { key: 'Tab' });
+  expect(buttons[0]).toHaveFocus();
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(card).toHaveFocus();
 });
 
-test('renders the projects page', () => {
-  renderPage('/projects');
-  expect(screen.getByText('Projects page')).toBeInTheDocument();
+test.each(['/', '/projects', '/unknown'])('%s에서는 링크 없이 접속 안내만 표시한다', path => {
+  renderPage(path);
+  expect(screen.getByRole('heading')).toHaveTextContent('전달받은 링크를 통해 접근할 수 있습니다.');
+  expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });

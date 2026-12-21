@@ -1,4 +1,6 @@
+import { useLayoutEffect, useRef } from 'react';
 import ResumeProjectList from '../components/ResumeProjectList';
+import ResumeNav from '../components/ResumeNav';
 import { employmentHistory } from '../data/experiences';
 import '../assets/scss/pages/resume.scss';
 
@@ -10,37 +12,60 @@ const certifications = [
 
 export default function Resume({ profile }) {
   const { job, introduction, resumeSkills, experiences } = profile;
+  const resumeRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('is-revealed');
+        observer.unobserve(target);
+      }
+    });
+    // 첫 화면은 그리기 전에 시작하고 이후 항목은 화면에 들어올 때 한 번만 실행합니다.
+    const targets = resumeRef.current.querySelectorAll('[data-reveal]');
+    for (const target of targets) {
+      const { top, bottom } = target.getBoundingClientRect();
+      if (top < window.innerHeight && bottom > 0) target.classList.add('is-revealed');
+      else observer.observe(target);
+    }
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="resumeCont">
+    <div className="resumeCont" ref={resumeRef}>
       <main>
-        <div className="resume_header">
+        <div className="resume_header" id="resume-top" tabIndex={-1}>
           <div className="resume_profile">
             <span className="profile_job">{job}</span>
-            <span className="profile_name">신우재</span>
+            <h1 className="profile_name"><span>신우재</span></h1>
             <span className="profile_mail">seosson@naver.com</span>
           </div>
         </div>
+        <ResumeNav />
         <div className="resume_content">
-          <section className="introduce">
-            <div className="section_title">자기소개</div>
+          <section className="introduce" id="intro" tabIndex={-1} data-reveal>
+            <h2 className="section_title">자기소개</h2>
             <div className="section_content">
               <h3>{introduction.headline}</h3>
               {introduction.paragraphs.map(text => <p key={text}>{text}</p>)}
             </div>
           </section>
-          <section className="skill">
-            <div className="section_title">기술스택</div>
+          <section className="skill" id="skills" tabIndex={-1}>
+            <h2 className="section_title">기술스택</h2>
             <div className="section_content">
-              <ul className="skill_list">
-                {resumeSkills.map((skill) => <li key={skill}>{skill}</li>)}
+              <ul className="skill_list" data-reveal>
+                {resumeSkills.map((skill, index) => <li key={skill} style={{ '--order': index }}>{skill}</li>)}
               </ul>
             </div>
           </section>
-          <section className="career" aria-labelledby="career-title">
+          <section className="career" id="career" tabIndex={-1} aria-labelledby="career-title">
             <h2 className="section_title" id="career-title">경력</h2>
-            <dl className="section_content">
-              {employmentHistory.map(({ company, department, period }) => (
-                <div className="career_item" key={company}>
+            <dl className="section_content" data-reveal>
+              {employmentHistory.map(({ company, department, period, current }, index) => (
+                <div className="career_item" key={company} data-current={current} style={{ '--order': index }}>
                   <dt>
                     {company}
                     {department && <span className="career_department">{department}</span>}
@@ -50,16 +75,16 @@ export default function Resume({ profile }) {
               ))}
             </dl>
           </section>
-          <section className="project">
-            <div className="section_title">프로젝트</div>
+          <section className="project" id="projects" tabIndex={-1}>
+            <h2 className="section_title">프로젝트</h2>
             <div className="section_content"><ResumeProjectList experiences={experiences} /></div>
           </section>
-          <section className="cert">
-            <div className="section_title">자격증</div>
+          <section className="cert" id="certifications" tabIndex={-1}>
+            <h2 className="section_title">자격증</h2>
             <div className="section_content">
               <ul className="cert_list">
                 {certifications.map((certification) => (
-                  <li key={certification.name}>
+                  <li key={certification.name} data-reveal>
                     <p className="cert_name">{certification.name}</p>
                     <p className="cert_agency">{certification.agency}</p>
                     <p className="cert_date">{certification.date}</p>
@@ -69,7 +94,7 @@ export default function Resume({ profile }) {
             </div>
           </section>
           <section className="url">
-            <div className="section_title">포트폴리오</div>
+            <h2 className="section_title">포트폴리오</h2>
             <div className="section_content">
               <h3>URL</h3>
               <div className="urlBox">
