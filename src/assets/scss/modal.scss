@@ -1,379 +1,393 @@
-$laptop: 1440px;
-$laptop-min:1024px;
-$mobile: 768px;
+@use 'breakpoints' as *;
+@use 'image-modal';
 
-.modal_overlay{ width: 100%; height: 100%; position: fixed; left: 0; top: 0; 
-    background: rgba(0,0,0,0.6); backdrop-filter: blur(0.4rem);
-    display: flex; align-items: center; justify-content: center; z-index: 1000;
-    .modal_wrapper{ position: relative; width: 100%; height: 100%; padding: 4rem 10rem;
-        .modal_content{ width: 100%; height: 100%; background: #fff;outline: none;
-            .detail_header{ width: 100%; height: 17rem; padding: 4rem; position: relative; display: flex; align-items: center; flex-flow: column; z-index: 1;
-                &.nzBoard{background: #2634a5;}
-                &.zReport{background: #39455b;}
-                &.beyond{background: #241654;}
-                &.bizbooks{background: #2698a5;}
-                &.nzHome{background: #2d4c22;}
-                &.portfolio{background: #1d2f4a;}
-                &::after{content: ''; display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: linear-gradient( to top, rgba(0, 0, 0, 0.27), rgba(0, 0, 0, 0) ); z-index: 0;}
-                .project_tag{display: flex; gap: 0 0.5rem; z-index: 1;
-                    .tag_item{font-size: 1.2rem; color: #fff; letter-spacing: 0; background: rgba(255,255,255,0.2); padding: 0.4rem 0.8rem; border-radius: 0.5rem;}
-                }
-                .project_title{font-size: 3.6rem; font-weight: bold; color: #fff; z-index: 1; margin-top: 1rem;}
-                .project_info{ display: flex; align-items: center; gap: 0 0.8rem; margin-top: 1.5rem; z-index: 1; color: #e9ecfc;
-                    .info_period{ font-size: 1.4rem; color: #e9ecfc; }
-                    .info_member{ font-size: 1.4rem; color: #e9ecfc;}
-                }
-            }
-        .modal_body{width: 100%; height: calc(100% - 17rem); padding: 4rem 20% 8rem; font-size: 1.6rem; line-height: 2.4rem; overflow-y: auto;
-                article{ display: flex; flex-flow: column; gap: 8rem 0;
-                    hr{display: block; height: 0.1rem; background: transparent; border-bottom: 0.1rem solid #dcdcdc; margin: 4rem 0 0;}
-                    h2{text-align: center; word-break: keep-all;}
-                    h3{font-size: 2.4rem; font-weight: bold; margin: 0 0 1.6rem 0; line-height: 3.2rem;
-                        p{font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: #999; margin-top: 0.8rem;}
-                    }
-                    strong{font-weight: bold;}
-                    code{font-size: 1.4rem; padding: 0.2rem 0.4rem; background: #e9ecef; border-radius: 0.4rem;}
-                    ul{ display: flex; flex-flow: column; gap: 0.4rem 0;
-                        li{padding-left: 1rem; position: relative; word-break: keep-all;
-                            &::before{content: ''; display: block; position: absolute; left: 0; top: 1rem; width: 0.4rem; height: 0.4rem; background: #000; border-radius: 50%;}
-                        }
-                    }
-                    section{flex-flow: column;
-                        .flexBox{display: flex; flex-flow: column; gap: 0.4rem;
-                            .itemBox{
-                                .item_title{width: 100%; font-size: 1.6rem; font-weight: bold; text-align: left; padding: 0.8rem 1.2rem; background: #efeff1;
-                                    &:hover{background: #e1e1e1; cursor: pointer;}
-                                }
-                                .item_text{display: none; padding: 0.8rem 1.2rem;}
-                                &.open{
-                                    .item_title{background: #e1e1e1;}
-                                    .item_text{display: block; word-break: keep-all;}
-                                }
-                                ul{gap: 1.2rem 0;}
-                            }
-                        }
-                        .gridBox{display: grid; gap: 1.2rem; grid-template-columns: repeat(3,minmax(0,1fr));
-                            .screen_item{display: flex; width: 100%; cursor: pointer; flex-flow: column; align-items: center; text-align: inherit;
-                                img{max-width: 100%; height: auto; border: 1px solid #dbdbdb;}
-                                .item_title{font-size: 1.1rem; color: #999; margin: 1.2rem 0 1.4rem;}
-                                &:hover{img{opacity: 0.8;}}
-                            }
-                        }
-                        &.skillCont{
-                            .flexBox{ flex-flow: row; gap: 0.8rem; flex-wrap: wrap;
-                                .item{ width: fit-content; display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem 0.8rem; background: #efeff1; border-radius: 0.5rem;
-                                    &.frontend{background: #FBF9D2;}
-                                    &.styling{background: #E7F7DE;}
-                                    &.api{background: #DBF2EB;}
-                                    &.dataUi{background: #D4EBF9;}
-                                    &.quality{background: #DAE1FB;}
-                                    &.interaction{background: #EADDF9;}
-                                    &.collaboration{background: #F6DFFA;}
-                                    &.aiTools{background: #FADFE9;}
-                                }
-                            }
-                        }
-                    }
-                }
-                &::-webkit-scrollbar{width: 0.8rem;}
-                &::-webkit-scrollbar-thumb{background: #bbb; border-radius: 0.4rem;}
-                &::-webkit-scrollbar-thumb:hover{background: #aaa;}                
-            }
-        }
-        .modal_snb{width: 10rem; position: absolute; right: 0; top: 4rem; display: flex; flex-flow: column; align-items: center; gap: 1rem 0;
-            .btn_modalClose{width: 4rem; height: 4rem; display: flex; align-items: center; justify-content: center;
-                background: #373737 url('../images/icon_close.png') center no-repeat; background-size: 1.6rem 1.6rem; border-radius: 50%; color: #fff; font-size: 1.5rem; line-height: 1;
-            }
-            :is(button, a){ text-indent: -9999px;
-            }
-            .btnWrap{ display: flex; flex-flow: column; gap: 0.6rem 0; align-items: center;
-                .btn_modalGo{width: 4rem; height: 4rem; display: flex; align-items: center; justify-content: center;
-                    background: #373737 url('../images/icon_goLink.png') center no-repeat; background-size: 1.6rem 1.6rem; border-radius: 50%; color: #fff; font-size: 1.5rem; line-height: 0;
-                }
-                .btn_text{font-size: 1.1em; color: #fff; letter-spacing: -0.08rem;}
-            }            
-        }
-    }
-
-}
-.image_modal {
-  position: fixed; inset: 0;background: rgba(0,0,0,0.85);
-  display: flex; align-items: center; justify-content: center; z-index: 100;
-  .image_modal_content { position: relative; overflow: auto;
-    max-width: 60vw; max-height: 90vh; height: auto;
-    video {display: block; max-width: 100%; max-height: 90vh; border-radius: 0.8rem;}
-    .btn_modalClose {z-index: 1;}
-    img {width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 2rem 6rem rgba(0,0,0,0.6); border-radius: 0.8rem;}
-    .btn_modalClose{ position: absolute; right: 1rem; top: 1rem; width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center;
-        background: #373737; border-radius: 50%; color: #fff; font-size: 1.5rem; line-height: 0;
-    }    
-    &::-webkit-scrollbar{width: 0; height: 0;}
-  }  
-  .modal_contents_arrowWrap{
+.modal_overlay {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(0.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  .modal_wrapper {
     position: relative;
-    .btn_prev,
-    .btn_next { width: 3rem; height: 3rem; padding: 3rem;
-    position: absolute; top: 50%; transform: translateY(-50%);
-    text-indent: -9999px; border: none; cursor: pointer;
+    width: 100%;
+    height: 100%;
+    padding: 4rem 10rem;
+    .modal_content {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      outline: none;
+      .detail_header {
+        width: 100%;
+        height: 17rem;
+        padding: 4rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-flow: column;
+        z-index: 1;
+        &.nzBoard { background: #2634a5; }
+        &.zReport { background: #39455b; }
+        &.beyond { background: #241654; }
+        &.bizbooks { background: #2698a5; }
+        &.nzHome { background: #2d4c22; }
+        &.portfolio { background: #1d2f4a; }
+        &::after {
+          content: '';
+          display: block;
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background-image: linear-gradient(to top, rgba(0, 0, 0, 0.27), rgba(0, 0, 0, 0));
+          z-index: 0;
+        }
+        .project_tag {
+          display: flex;
+          gap: 0 0.5rem;
+          z-index: 1;
+          .tag_item {
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 0;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.5rem;
+          }
+        }
+        .project_title {
+          font-size: 3.6rem;
+          font-weight: bold;
+          color: #fff;
+          z-index: 1;
+          margin-top: 1rem;
+        }
+        .project_info {
+          display: flex;
+          align-items: center;
+          gap: 0 0.8rem;
+          margin-top: 1.5rem;
+          z-index: 1;
+          color: #e9ecfc;
+          .info_period { font-size: 1.4rem; color: #e9ecfc; }
+          .info_member { font-size: 1.4rem; color: #e9ecfc; }
+        }
+      }
+      .modal_body {
+        width: 100%;
+        height: calc(100% - 17rem);
+        padding: 4rem 20% 8rem;
+        font-size: 1.6rem;
+        line-height: 2.4rem;
+        overflow-y: auto;
+        article {
+          display: flex;
+          flex-flow: column;
+          gap: 8rem 0;
+          hr {
+            display: block;
+            height: 0.1rem;
+            background: transparent;
+            border-bottom: 0.1rem solid #dcdcdc;
+            margin: 4rem 0 0;
+          }
+          h2 { text-align: center; word-break: keep-all; }
+          h3 {
+            font-size: 2.4rem;
+            font-weight: bold;
+            margin: 0 0 1.6rem 0;
+            line-height: 3.2rem;
+            p {
+              font-size: 1.4rem;
+              line-height: 2rem;
+              font-weight: 400;
+              color: #999;
+              margin-top: 0.8rem;
+            }
+          }
+          strong { font-weight: bold; }
+          code {
+            font-size: 1.4rem;
+            padding: 0.2rem 0.4rem;
+            background: #e9ecef;
+            border-radius: 0.4rem;
+          }
+          ul {
+            display: flex;
+            flex-flow: column;
+            gap: 0.4rem 0;
+            li {
+              padding-left: 1rem;
+              position: relative;
+              word-break: keep-all;
+              &::before {
+                content: '';
+                display: block;
+                position: absolute;
+                left: 0;
+                top: 1rem;
+                width: 0.4rem;
+                height: 0.4rem;
+                background: #000;
+                border-radius: 50%;
+              }
+            }
+          }
+          section {
+            flex-flow: column;
+            .flexBox {
+              display: flex;
+              flex-flow: column;
+              gap: 0.4rem;
+              .itemBox {
+                .item_title {
+                  width: 100%;
+                  font-size: 1.6rem;
+                  font-weight: bold;
+                  text-align: left;
+                  padding: 0.8rem 1.2rem;
+                  background: #efeff1;
+                  &:hover { background: #e1e1e1; cursor: pointer; }
+                }
+                .item_text { display: none; padding: 0.8rem 1.2rem; }
+                &.open {
+                  .item_title { background: #e1e1e1; }
+                  .item_text { display: block; word-break: keep-all; }
+                }
+                ul { gap: 1.2rem 0; }
+              }
+            }
+            .gridBox {
+              display: grid;
+              gap: 1.2rem;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              .screen_item {
+                display: flex;
+                width: 100%;
+                cursor: pointer;
+                flex-flow: column;
+                align-items: center;
+                text-align: inherit;
+                img { max-width: 100%; height: auto; border: 1px solid #dbdbdb; }
+                .item_title { font-size: 1.1rem; color: #999; margin: 1.2rem 0 1.4rem; }
+                &:hover {
+                  img { opacity: 0.8; }
+                }
+              }
+            }
+            &.skillCont {
+              .flexBox {
+                flex-flow: row;
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                .item {
+                  width: fit-content;
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  padding: 0.4rem 0.8rem;
+                  background: #efeff1;
+                  border-radius: 0.5rem;
+                  &.frontend { background: #fbf9d2; }
+                  &.styling { background: #e7f7de; }
+                  &.api { background: #dbf2eb; }
+                  &.dataUi { background: #d4ebf9; }
+                  &.quality { background: #dae1fb; }
+                  &.interaction { background: #eaddf9; }
+                  &.collaboration { background: #f6dffa; }
+                  &.aiTools { background: #fadfe9; }
+                }
+              }
+            }
+          }
+        }
+        &::-webkit-scrollbar { width: 0.8rem; }
+        &::-webkit-scrollbar-thumb { background: #bbb; border-radius: 0.4rem; }
+        &::-webkit-scrollbar-thumb:hover { background: #aaa; }
+      }
     }
-    .btn_prev {left: -6rem; background: url('../images/icon_galleryPrev.png') center no-repeat; background-size: 3rem 3rem;}
-    .btn_next {right: -6rem; background: url('../images/icon_galleryNext.png') center no-repeat; background-size: 3rem 3rem;}
-    @media (max-width: 768px) {
-      .btn_prev, .btn_next { padding: 2.2rem; background-color: rgba(0,0,0,.55); border-radius: 50%; background-size: 2rem; }
-      .btn_prev { left: 0; }
-      .btn_next { right: 0; }
+    .modal_snb {
+      width: 10rem;
+      position: absolute;
+      right: 0;
+      top: 4rem;
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      gap: 1rem 0;
+      .btn_modalClose {
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #373737 url('../images/icon_close.png') center no-repeat;
+        background-size: 1.6rem 1.6rem;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+      :is(button, a) { text-indent: -9999px; }
+      .btnWrap {
+        display: flex;
+        flex-flow: column;
+        gap: 0.6rem 0;
+        align-items: center;
+        .btn_modalGo {
+          width: 4rem;
+          height: 4rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #373737 url('../images/icon_goLink.png') center no-repeat;
+          background-size: 1.6rem 1.6rem;
+          border-radius: 50%;
+          color: #fff;
+          font-size: 1.5rem;
+          line-height: 0;
+        }
+        .btn_text { font-size: 1.1em; color: #fff; letter-spacing: -0.08rem; }
+      }
     }
   }
 }
 
-@media screen and (max-width: $laptop){
-    .modal_overlay{
-        .modal_wrapper{ 
-            .modal_content{                
-            .modal_body{padding: 4rem 8vw 8rem;}
-            }
-        }
-    }
+@media screen and (max-width: $laptop) {
+  .modal_overlay .modal_wrapper .modal_content .modal_body { padding: 4rem 8vw 8rem; }
 }
 
-@media screen and (max-width: $laptop-min){
-    .modal_overlay{
-        .modal_wrapper{ 
-            .modal_content{
-                .detail_header{ height: 15.2rem; padding: 3.2rem;                    
-                    .project_tag{
-                        .tag_item{font-size: 1.1rem; padding: 0.4rem 0.8rem;}
-                    }
-                    .project_title{font-size: 3rem; margin-top: 1rem;}
-                    .project_info{gap: 0 0.6rem; margin-top: 1.5rem;
-                        .info_period{ font-size: 1.3rem;}
-                        .info_member{ font-size: 1.3rem;}
-                    }
-                }   
-                .modal_body{ font-size: 1.5rem;
-                    article{ gap: 6rem 0;                
-                        h2{ font-size: 1.5rem;}
-                        h3{font-size: 2.2rem; margin: 0 0 1.4rem 0; line-height: 3rem;
-                            p{font-size: 1.3rem; line-height: 1.8rem; margin-top: 0.6rem;}
-                        }
-                        strong{font-weight: bold;}
-                        code{font-size: 1.4rem; padding: 0.2rem 0.4rem;}
-                        ul{ gap: 0.4rem 0;
-                            li{padding-left: 1rem;
-                                &::before{content: ''; display: block; position: absolute; left: 0; top: 1rem; width: 0.4rem; height: 0.4rem; background: #000; border-radius: 50%;}
-                            }
-                        }
-                        section{flex-flow: column;
-                            .flexBox{display: flex; flex-flow: column; gap: 0.4rem;
-                                .itemBox{
-                                    .item_title{font-size: 1.6rem; font-weight: bold; padding: 0.8rem 1.2rem; background: #efeff1;
-                                    }
-                                    .item_text{display: none; padding: 0.8rem 1.2rem;}
-                                    &.open{
-                                        .item_title{background: #e1e1e1;}
-                                        .item_text{display: block; word-break: keep-all;}
-                                    }
-                                    ul{gap: 1.2rem 0;}
-                                }
-                            }
-                            .gridBox{display: grid; gap: 1.2rem; grid-template-columns: repeat(3,minmax(0,1fr));
-                                .screen_item{display: flex; cursor: pointer; flex-flow: column; align-items: center;
-                                    img{max-width: 100%; height: auto; border: 1px solid #dbdbdb;}
-                                    &:hover{img{opacity: 0.8;}}
-                                }
-                            }
-                            &.skillCont{
-                                .flexBox{ gap: 0.6rem;
-                                    .item{font-size: 1.4rem;}
-                                }
-                            }
-                        }
-                    }        
-                }
-            }
-        }
+@media screen and (max-width: $laptop-min) {
+  .modal_overlay .modal_wrapper .modal_content {
+    .detail_header {
+      height: 15.2rem;
+      padding: 3.2rem;
+      .project_tag .tag_item { font-size: 1.1rem; }
+      .project_title { font-size: 3rem; }
+      .project_info {
+        gap: 0 0.6rem;
+        .info_period,
+        .info_member { font-size: 1.3rem; }
+      }
     }
+    .modal_body {
+      font-size: 1.5rem;
+      article {
+        gap: 6rem 0;
+        h2 { font-size: 1.5rem; }
+        h3 {
+          font-size: 2.2rem;
+          margin: 0 0 1.4rem 0;
+          line-height: 3rem;
+          p { font-size: 1.3rem; line-height: 1.8rem; margin-top: 0.6rem; }
+        }
+        section.skillCont .flexBox {
+          gap: 0.6rem;
+          .item { font-size: 1.4rem; }
+        }
+      }
+    }
+  }
 }
 
-@media screen and (max-width: $mobile){
-    .modal_overlay{ background: #fff;
-        .modal_wrapper{ padding: 6rem 0 0;
-            .modal_content{
-                .detail_header{ height: 15.2rem; padding: 3.2rem;                    
-                    .project_tag{
-                        .tag_item{font-size: 1.1rem; padding: 0.4rem 0.8rem;}
-                    }
-                    .project_title{font-size: 3rem; margin-top: 1rem;}
-                    .project_info{gap: 0 0.6rem; margin-top: 1.5rem;
-                        .info_period{ font-size: 1.3rem;}
-                        .info_member{ font-size: 1.3rem;}
-                    }
-                }   
-                .modal_body{ font-size: 1.5rem;
-                    article{ gap: 6rem 0;                
-                        h2{ font-size: 1.5rem;}
-                        h3{font-size: 2.2rem; margin: 0 0 1.4rem 0; line-height: 3rem;
-                            p{font-size: 1.3rem; line-height: 1.8rem; margin-top: 0.6rem;}
-                        }
-                        strong{font-weight: bold;}
-                        code{font-size: 1.4rem; padding: 0.2rem 0.4rem;}
-                        ul{ gap: 0.4rem 0;
-                            li{padding-left: 1rem;
-                                &::before{content: ''; display: block; position: absolute; left: 0; top: 1rem; width: 0.4rem; height: 0.4rem; background: #000; border-radius: 50%;}
-                            }
-                        }
-                        section{flex-flow: column;
-                            .flexBox{display: flex; flex-flow: column; gap: 0.4rem;
-                                .itemBox{
-                                    .item_title{font-size: 1.6rem; font-weight: bold; padding: 0.8rem 1.2rem; background: #efeff1;
-                                    }
-                                    .item_text{display: none; padding: 0.8rem 1.2rem;}
-                                    &.open{
-                                        .item_title{background: #e1e1e1;}
-                                        .item_text{display: block; word-break: keep-all;}
-                                    }
-                                    ul{gap: 1.2rem 0;}
-                                }
-                            }
-                            .gridBox{display: grid; gap: 1.2rem; grid-template-columns: repeat(3,minmax(0,1fr));
-                                .screen_item{display: flex; cursor: pointer; flex-flow: column; align-items: center;
-                                    img{max-width: 100%; height: auto; border: 1px solid #dbdbdb;}
-                                    &:hover{img{opacity: 0.8;}}
-                                }
-                            }
-                            &.skillCont{
-                                .flexBox{ gap: 0.6rem;
-                                    .item{font-size: 1.4rem;}
-                                }
-                            }
-                        }
-                    }        
-                }                                
-            }
-            .modal_snb{top: 1rem; right: -0.5rem;
-                .btnWrap{display: none;}
-            }
+@media screen and (max-width: $mobile) {
+  .modal_overlay {
+    background: #fff;
+    .modal_wrapper {
+      padding: 6rem 0 0;
+      .modal_snb {
+        inset: 0 2rem auto;
+        width: auto;
+        height: 6rem;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        .btnWrap {
+          .btn_modalGo {
+            width: auto;
+            padding: 0 3.8rem 0 1.6rem;
+            background-position: right 1.4rem center;
+            border-radius: 2rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.4;
+            text-indent: 0;
+          }
+          .btn_text { display: none; }
         }
+      }
     }
-    .image_modal {        
-        .image_modal_content { 
-            max-width: 80vw; max-height: 90vh;
-            img {width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 2rem 6rem rgba(0,0,0,0.6); border-radius: 0.8rem;}
-            .btn_modalClose{ position: absolute; right: 1rem; top: 1rem; width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center;
-                background: #373737; border-radius: 50%; color: #fff; font-size: 1.5rem;
-            }
-            &::-webkit-scrollbar{width: 0; height: 0;}
-        }  
-    }
+  }
 }
 
-@media screen and (max-width: 432px){
-    .modal_overlay{ background: #fff;
-        .modal_wrapper{ padding: 6rem 0 0;
-            .modal_content{
-                .detail_header{ height: 15.2rem; padding: 3.2rem;                    
-                    .project_tag{
-                        .tag_item{font-size: 1.0rem; padding: 0.3rem 0.6rem;}
-                    }
-                    .project_title{font-size: 2.4rem; margin-top: 1rem;}
-                    .project_info{gap: 0 0.6rem; margin-top: 1.5rem; white-space: nowrap;
-                        .info_period{ font-size: 1.1rem;}
-                        .info_member{ font-size: 1.1rem;}
-                    }
-                }   
-                .modal_body{ font-size: 1.4rem;
-                    article{ gap: 4rem 0;                
-                        h2{ font-size: 1.4rem;}
-                        h3{font-size: 2rem;
-                            p{font-size: 1.1rem; line-height: 1.6rem; margin-top: 0.5rem;}
-                        }
-                        code{font-size: 1.3rem; padding: 0.2rem 0.3rem;}
-                        ul{ gap: 0.2rem 0;
-                        }
-                        section{
-                            .flexBox{ gap: 0.4rem;
-                                .itemBox{
-                                    .item_title{font-size: 1.6rem; font-weight: bold; padding: 0.8rem 0.8rem; background: #efeff1;
-                                    }
-                                    .item_text{display: none; padding: 0.8rem 0.8rem;}
-                                    &.open{
-                                        .item_title{font-size: 1.4rem; padding: 0.6rem 0.8rem;}
-                                    }
-                                    ul{gap: 0.8rem 0;}
-                                }
-                            }
-                            .gridBox{display: grid; gap: 1.2rem; grid-template-columns: repeat(2,minmax(0,1fr));
-                                .screen_item{display: flex; cursor: pointer; flex-flow: column; align-items: center;
-                                    img{max-width: 100%; height: auto; border: 1px solid #dbdbdb;}
-                                    &:hover{img{opacity: 0.8;}}
-                                }
-                            }
-                            &.skillCont{
-                                .flexBox{ gap: 0.6rem;
-                                    .item{font-size: 1.4rem;}
-                                }
-                            }
-                        }
-                    }        
-                }                                
-            }
-            .modal_snb{top: 1.25rem; right: -1rem;
-                .btn_modalClose{width: 3.5rem; height: 3.5rem; font-size: 1.4rem;}
-            }
+@media screen and (max-width: 432px) {
+  .modal_overlay .modal_wrapper {
+    .modal_content {
+      .detail_header {
+        .project_tag .tag_item { font-size: 1rem; padding: 0.3rem 0.6rem; }
+        .project_title { font-size: 2.4rem; }
+        .project_info {
+          white-space: nowrap;
+          .info_period,
+          .info_member { font-size: 1.1rem; }
         }
+      }
+      .modal_body {
+        font-size: 1.4rem;
+        article {
+          gap: 4rem 0;
+          h2 { font-size: 1.4rem; }
+          h3 {
+            font-size: 2rem;
+            p { font-size: 1.1rem; line-height: 1.6rem; margin-top: 0.5rem; }
+          }
+          code { font-size: 1.3rem; padding: 0.2rem 0.3rem; }
+          ul { gap: 0.2rem 0; }
+          section {
+            .flexBox .itemBox {
+              .item_title,
+              .item_text { padding: 0.8rem 0.8rem; }
+              &.open .item_title { font-size: 1.4rem; padding: 0.6rem 0.8rem; }
+              ul { gap: 0.8rem 0; }
+            }
+            .gridBox { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          }
+        }
+      }
     }
-    .image_modal {        
-        .image_modal_content { 
-            max-width: 90vw;            
-        }  
-    }
+    .modal_snb .btn_modalClose { width: 3.5rem; height: 3.5rem; font-size: 1.4rem; }
+  }
 }
 
-@media screen and (max-width: 380px){
-    .modal_overlay{
-        .modal_wrapper{
-            .modal_content{
-                .detail_header{ height: 14rem; padding: 3.2rem 0rem;                    
-                    .project_title{font-size: 2.2rem; margin-top: 1rem;}
-                    .project_info{gap: 0 0.4rem;
-                        .info_period{ font-size: 1rem;}
-                        .info_member{ font-size: 1rem;}
-                    }
-                }   
-                .modal_body{ font-size: 1.3rem; line-height: 1.6;
-                    article{ gap: 3rem 0;                
-                        h2{ font-size: 1.3rem; line-height: 1.6;}
-                        h3{font-size: 2rem; margin: 0 0 1rem 0;
-                            p{font-size: 1.1rem; line-height: 1.6rem; margin-top: 0.5rem;}
-                        }
-                        code{font-size: 1.3rem; padding: 0.2rem 0.3rem;}
-                        hr{margin: 3rem 0 0;}
-                        ul{ gap: 0.2rem 0;
-                        }
-                        section{
-                            .flexBox{ gap: 0.4rem;
-                                .itemBox{
-                                    .item_title{font-size: 1.5rem;
-                                    }
-                                    .item_text{display: none; padding: 0.8rem 0.8rem;}
-                                    &.open{
-                                        .item_title{font-size: 1.4rem; padding: 0.6rem 0.8rem;}
-                                    }
-                                    ul{gap: 0.8rem 0;}
-                                }
-                            }
-                            &.skillCont{
-                                .flexBox{ gap: 0.6rem;
-                                    .item{font-size: 1.3rem;}
-                                }
-                            }
-                        }
-                    }        
-                }                                
-            }
-            .modal_snb{top: 1.25rem; right: -1rem;
-                .btn_modalClose{width: 3.5rem; height: 3.5rem; font-size: 1.4rem;}
-            }
-        }
+@media screen and (max-width: 380px) {
+  .modal_overlay .modal_wrapper .modal_content {
+    .detail_header {
+      height: 14rem;
+      padding: 3.2rem 0rem;
+      .project_title { font-size: 2.2rem; }
+      .project_info {
+        gap: 0 0.4rem;
+        .info_period,
+        .info_member { font-size: 1rem; }
+      }
     }
+    .modal_body {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      article {
+        gap: 3rem 0;
+        h2 { font-size: 1.3rem; line-height: 1.6; }
+        h3 { margin: 0 0 1rem 0; }
+        hr { margin: 3rem 0 0; }
+        section .flexBox .itemBox .item_title { font-size: 1.5rem; }
+        section.skillCont .flexBox .item { font-size: 1.3rem; }
+      }
+    }
+  }
 }

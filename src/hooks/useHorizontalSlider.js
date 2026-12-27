@@ -2,9 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 export default function useHorizontalSlider({ enabled, itemCount }) {
   const sliderRef = useRef(null);
-  const animationFrameRef = useRef(null);
-  const lockTimerRef = useRef(null);
-  const isProgrammaticScrollRef = useRef(false);
   const [index, setIndex] = useState(0);
 
   const scrollToIndex = useCallback((nextIndex) => {
@@ -14,14 +11,10 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
     const item = slider?.children[nextIndex];
     if (!item) return;
 
-    isProgrammaticScrollRef.current = true;
-    setIndex(nextIndex);
-    slider.scrollTo({ left: item.offsetLeft, behavior: 'smooth' });
-
-    window.clearTimeout(lockTimerRef.current);
-    lockTimerRef.current = window.setTimeout(() => {
-      isProgrammaticScrollRef.current = false;
-    }, 400);
+    // 가운데 정렬된 경력 목록도 첫 카드의 시작점을 0으로 맞춥니다.
+    const left = item.offsetLeft - slider.firstElementChild.offsetLeft;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    slider.scrollTo({ left, behavior: reducedMotion ? 'auto' : 'smooth' });
   }, [enabled]);
 
   const goToPrevious = useCallback(() => {
@@ -34,36 +27,39 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
 
   useEffect(() => {
     const slider = sliderRef.current;
-    if (!slider) return undefined;
+    if (!enabled || !slider) return undefined;
+    let frame;
 
     const updateIndex = () => {
-      if (isProgrammaticScrollRef.current) return;
-
-      const children = Array.from(slider.children);
-      const closestIndex = children.reduce((closest, child, childIndex) => (
-        Math.abs(slider.scrollLeft - child.offsetLeft) < Math.abs(slider.scrollLeft - children[closest].offsetLeft)
-          ? childIndex
-          : closest
-      ), 0);
-
-      setIndex(closestIndex);
+      frame = null;
+      const items = slider.children;
+      if (!items.length) return;
+      const left = slider.scrollLeft + items[0].offsetLeft;
+      let closest = 0;
+      for (let i = 1; i < items.length; i++) {
+        if (Math.abs(left - items[i].offsetLeft) < Math.abs(left - items[closest].offsetLeft)) {
+          closest = i;
+        }
+      }
+      setIndex(closest);
     };
 
-    const handleScroll = () => {
-      if (animationFrameRef.current) return;
-      animationFrameRef.current = window.requestAnimationFrame(() => {
-        animationFrameRef.current = null;
-        updateIndex();
-      });
+    // 스크롤 도중 터치나 키보드 포커스가 이동해도 실제 보이는 카드를 기준으로 합니다.
+    const scheduleUpdate = () => {
+      if (frame == null) frame = window.requestAnimationFrame(updateIndex);
     };
 
-    slider.addEventListener('scroll', handleScroll, { passive: true });
+    updateIndex();
+    slider.addEventListener('scroll', scheduleUpdate, { passive: true });
+    slider.addEventListener('scrollend', scheduleUpdate);
+    window.addEventListener('resize', scheduleUpdate);
     return () => {
-      slider.removeEventListener('scroll', handleScroll);
-      if (animationFrameRef.current) window.cancelAnimationFrame(animationFrameRef.current);
-      window.clearTimeout(lockTimerRef.current);
+      slider.removeEventListener('scroll', scheduleUpdate);
+      slider.removeEventListener('scrollend', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame != null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [enabled, itemCount]);
 
   return { goToNext, goToPrevious, index, scrollToIndex, sliderRef };
 }

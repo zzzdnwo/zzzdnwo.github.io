@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import ResumeProjectList from './ResumeProjectList';
 import experiences from '../data/experiences';
 
@@ -26,19 +26,28 @@ test('이력서에서 작업 화면을 펼쳐 확대하고 닫으면 미리보�
   const toggle = screen.getByRole('button', { name: /비즈북스.*작업 화면 보기/ });
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(screen.queryByRole('img')).not.toBeInTheDocument();
-  await act(async () => {
-    fireEvent.click(toggle);
-    await import('./ResumeGallery');
-  });
+  fireEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const preview = screen.getByRole('button', { name: '상담관리 확대 보기' });
+  const preview = await screen.findByRole('button', { name: '상담관리 확대 보기' });
+  expect(screen.getByAltText('상담관리 작업 화면')).toHaveAttribute('src', 'bizbooks-preview-1.webp');
   preview.focus();
   fireEvent.click(preview);
   expect(screen.getByRole('dialog')).toHaveAccessibleName('상담관리 확대 보기');
+  expect(screen.getByAltText('상담관리 확대 이미지')).toHaveAttribute('src', 'bizbooks_screen1.png');
   expect(document.body.style.overflow).toBe('hidden');
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(document.body.style.overflow).toBe('');
   expect(preview).toHaveFocus();
   fireEvent.click(toggle);
   expect(screen.queryByRole('img')).not.toBeInTheDocument();
+});
+
+test('작업 화면이 없는 경력도 안내를 확인하고 다시 접을 수 있다', async () => {
+  render(<ResumeProjectList experiences={[{ ...experiences[0], id: 'no-screens' }]} />);
+  const toggle = screen.getByRole('button', { name: /작업 화면 보기/ });
+  fireEvent.click(toggle);
+  expect(await screen.findByText('등록된 작업 화면이 없습니다.')).toBeInTheDocument();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });

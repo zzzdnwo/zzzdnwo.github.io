@@ -1,0 +1,224 @@
+@use 'breakpoints' as *;
+@use 'reveal' as *;
+
+.mainCont section.about {
+  position: relative;
+  & > div {
+    height: auto;
+    padding: 6rem;
+    &.about_left {
+      position: sticky;
+      top: 0;
+      width: 40rem;
+      height: 100vh;
+      min-height: max-content;
+      background: #232323;
+      h3 {
+        font-family: 'Poppins' !important;
+        font-weight: 700;
+        font-size: 5.2rem;
+        line-height: 84%;
+        color: #fff;
+      }
+      .about_profile {
+        width: 100%;
+        height: 33rem;
+        background: #fff url('../images/optimized/profile.webp');
+        background-position: center 0px;
+        background-repeat: no-repeat;
+        background-size: cover;
+        border-radius: 48% 48% 0 0;
+        margin: 2rem 0;
+      }
+      .about_name {
+        margin: 0;
+        padding-bottom: 1.6rem;
+        border-bottom: 1px solid #454545;
+        font-size: 2.4rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #fff;
+        span {
+          margin-left: 0.6rem;
+          font-size: 1.4rem;
+          font-weight: 500;
+          color: #d3d3d3;
+          letter-spacing: -0.04em;
+        }
+      }
+      .about_careers {
+        display: grid;
+        gap: 1.6rem;
+        margin: 0;
+        padding-top: 1.6rem;
+        dt {
+          display: flex;
+          align-items: baseline;
+          flex-wrap: wrap;
+          column-gap: 1rem;
+          font-size: 1.8rem;
+          font-weight: 600;
+          line-height: 1.4;
+          color: #f2f2f2;
+          letter-spacing: -0.04em;
+        }
+        .career_department {
+          font-size: 1.4rem;
+          font-weight: 500;
+          color: #d3d3d3;
+          letter-spacing: -0.05rem;
+        }
+        dd {
+          margin: 0.4rem 0 0;
+          font-size: 1.4rem;
+          line-height: 1.5;
+          color: #bdbdbd;
+          letter-spacing: 0;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+    }
+    &.about_right {
+      padding-bottom: 8rem;
+      width: calc(100% - 40rem);
+      background: #fff;
+      h3 {
+        font-family: 'Poppins' !important;
+        font-size: 3rem;
+        font-weight: 900;
+        padding-bottom: 8rem;
+      }
+      .qnaList {
+        display: flex;
+        flex-flow: column;
+        gap: 7.2rem 0;
+        .qna {
+          display: flex;
+          flex-flow: column;
+          gap: 2rem 0;
+          .qna_question { font-size: 2.5rem; font-weight: 700; color: #232323; }
+          .qna_answer {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #232323;
+            line-height: 2.4rem;
+            word-break: keep-all;
+            strong { font-size: 105%; font-weight: 700; background: rgba(199, 224, 255, 0.6); }
+          }
+        }
+      }
+      .qna_ani {
+        @include reveal-on-scroll;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $laptop) {
+  .mainCont section.about {
+    & > div {
+      padding: 3rem;
+      &.about_left {
+        width: 36rem;
+        padding: 3rem;
+        h3 { font-size: 4.8rem; }
+        .about_profile { margin: 4rem 0 2rem; }
+      }
+      &.about_right {
+        width: calc(100% - 36rem);
+        .qnaList {
+          .qna {
+            .qna_question { font-size: 2.4rem; }
+            .qna_answer { font-size: 1.5rem; line-height: 2.3rem; }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $laptop-min) {
+  .mainCont section.about {
+    & > div {
+      &.about_left {
+        h3 { font-size: 4.2rem; }
+      }
+      &.about_right {
+        .qnaList {
+          .qna {
+            .qna_question { font-size: 2.3rem; }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 896px) {
+  .mainCont section.about {
+    & > div {
+      &.about_left { width: 32rem; }
+      &.about_right {
+        width: calc(100% - 32rem);
+        h3 { font-size: 2.8rem; padding-bottom: 6rem; }
+        .qnaList {
+          .qna {
+            .qna_question { font-size: 1.9rem; }
+            .qna_answer { font-size: 1.4rem; line-height: 2.1rem; }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $mobile) {
+  .mainCont section.about {
+    flex-flow: column;
+    & > div {
+      width: 100%;
+      &.about_left {
+        width: 100%;
+        height: auto;
+        padding: 4rem;
+        position: unset;
+        h3 { font-size: 4.8rem; }
+        .about_profile { max-width: 26rem; margin: 4rem auto 2rem; border-radius: 99rem 99rem 0 0; }
+        .about_name,
+        .about_careers { max-width: 26rem; margin: 0 auto; }
+      }
+      &.about_right {
+        width: 100%;
+        padding: 4rem;
+        h3 { font-size: 4.8rem; padding-bottom: 6rem; }
+        .qnaList {
+          .qna {
+            .qna_question { font-size: 2rem; }
+            .qna_answer { font-size: 1.5rem; line-height: 2.4rem; }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 432px) {
+  .mainCont section.about > div {
+    &.about_left h3 { font-size: 4.2rem; }
+    &.about_right {
+      h3 { font-size: 4.2rem; padding-bottom: 4rem; }
+      .qnaList {
+        gap: 5rem 0;
+        .qna {
+          gap: 1.5rem 0;
+          .qna_question { font-size: 4vw; }
+          .qna_answer {
+            font-size: 3.8vw;
+            line-height: 6vw;
+            strong { font-size: 102%; }
+          }
+        }
+      }
+    }
+  }
+}

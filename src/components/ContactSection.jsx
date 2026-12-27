@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { email, phone } from '../data/contact';
 import Button from './Button';
 
 const copyMessages = {
@@ -6,7 +7,7 @@ const copyMessages = {
   error: '메일 주소를 복사하지 못했습니다. 직접 복사해 주세요.',
 };
 
-export default function ContactSection({ contactRef, email, copyStatus, onCopy }) {
+export default function ContactSection({ contactRef, copyStatus, onCopy }) {
   const [loadBackground, setLoadBackground] = useState(false);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function ContactSection({ contactRef, email, copyStatus, onCopy }
       <div className="contact_contents">
         <h3>Contact</h3>
         <div className="contact_info">
-          <p>+82 10-4027-1487</p>
+          <p>{phone}</p>
           <Button className="mail" onClick={event => {
             const selection = window.getSelection();
             if (event.detail && selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) return;

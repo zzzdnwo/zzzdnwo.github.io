@@ -4,7 +4,8 @@ import Button from './Button';
 export default function ProjectCard({ project, onOpen, onPreload }) {
   const startedInGap = useRef(false);
   const preloadProject = () => onPreload();
-  const thumbnail = project.thumbnail || require(`../assets/images/${project.file}_thumb.png`);
+  const thumbnail = require(`../assets/images/optimized/${project.file}-card-640.webp`);
+  const largeThumbnail = require(`../assets/images/optimized/${project.file}-card-1200.webp`);
 
   function handlePointerDown(event) {
     // 모바일 브라우저가 카드 밖의 터치를 가까운 버튼의 클릭으로 보정할 수 있습니다.
@@ -31,6 +32,8 @@ export default function ProjectCard({ project, onOpen, onPreload }) {
           <span className="project_thumbnail">
             <img
               src={thumbnail}
+              srcSet={`${thumbnail} 640w, ${largeThumbnail} 1200w`}
+              sizes="(max-width: 768px) 78vw, (max-width: 1440px) 45vw, min(33vw, 560px)"
               alt={project.title}
               loading="lazy"
               decoding="async"

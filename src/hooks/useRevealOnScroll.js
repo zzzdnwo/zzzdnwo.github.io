@@ -5,7 +5,11 @@ export default function useRevealOnScroll({ threshold = 0.1, rootMargin = '25% 0
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || !('IntersectionObserver' in window)) return undefined;
+    if (!element) return undefined;
+    if (typeof window.IntersectionObserver !== 'function') {
+      element.classList.add('show');
+      return undefined;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => element.classList.toggle('show', entry.isIntersecting),

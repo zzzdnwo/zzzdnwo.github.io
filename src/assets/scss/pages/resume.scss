@@ -1,8 +1,6 @@
 @charset "utf-8";
 
-$laptop: 1440px;
-$laptop-min:1024px;
-$mobile: 768px; 
+@use '../breakpoints' as *;
 
 .resumeCont{ width: 100%; display: flex; justify-content: center; background: #f1f2f3;
   main{ width: 100%; max-width: $laptop-min; background: #fff;
@@ -318,11 +316,6 @@ $mobile: 768px;
       font-size: 1.3rem;
       line-height: 1.4;
       img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        object-position: top;
         border: 1px solid #dce1ea;
         border-radius: 0.7rem;
         margin-bottom: 0.7rem;

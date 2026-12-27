@@ -1,14 +1,9 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import { useCallback } from 'react';
+import useDialog from '../hooks/useDialog';
 import Button from './Button';
 
-const focusableSelector = 'button:not([disabled]), video[controls], [href], [tabindex]:not([tabindex="-1"])';
-
 export default function ImageModal({ images, selectedIndex, setSelectedIndex }) {
-  const dialogRef = useRef(null);
-  const previouslyFocusedRef = useRef(null);
-  const isOpen = selectedIndex !== null;
-  const activeImage = isOpen ? images[selectedIndex] : null;
-
+  const activeImage = images[selectedIndex];
   const close = useCallback(() => setSelectedIndex(null), [setSelectedIndex]);
   const selectPrevious = useCallback(() => {
     setSelectedIndex((current) => (current === 0 ? images.length - 1 : current - 1));
@@ -17,61 +12,24 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
     setSelectedIndex((current) => (current === images.length - 1 ? 0 : current + 1));
   }, [images.length, setSelectedIndex]);
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
+  const handleNavigation = useCallback(event => {
+    if (event.target.tagName === 'VIDEO') return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
-    previouslyFocusedRef.current = document.activeElement;
-    dialogRef.current?.querySelector('.btn_modalClose')?.focus();
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'ArrowLeft') selectPrevious();
+    else selectNext();
+  }, [selectPrevious, selectNext]);
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        close();
-        return;
-      }
+  const dialogRef = useDialog({
+    isOpen: !!activeImage,
+    onClose: close,
+    onKeyDown: handleNavigation,
+    capture: true,
+  });
 
-      if (event.target.tagName === 'VIDEO' && event.key !== 'Tab') return;
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        event.stopPropagation();
-        selectPrevious();
-        return;
-      }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        event.stopPropagation();
-        selectNext();
-        return;
-      }
-
-      if (event.key !== 'Tab') return;
-
-      const elements = Array.from(dialogRef.current?.querySelectorAll(focusableSelector) || []);
-      if (!elements.length) return;
-
-      const first = elements[0];
-      const last = elements[elements.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown, true);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown, true);
-      previouslyFocusedRef.current?.focus?.();
-    };
-  }, [isOpen, close, selectNext, selectPrevious]);
-
-  if (!isOpen || !activeImage) return null;
+  if (!activeImage) return null;
 
   return (
     <div className="image_modal" role="presentation" onMouseDown={(event) => {

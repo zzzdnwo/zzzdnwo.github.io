@@ -6,8 +6,8 @@ test('시연 영상은 확대할 때만 로드하고 닫으면 제거한다', ()
     images: [{ src: 'demo.mp4', thumbnail: 'demo.webp', label: '화면', isVideo: true }],
     setSelectedIndex: jest.fn(),
   };
-  const { container, rerender } = render(<ImageModal {...props} selectedIndex={null} />);
-  expect(container.querySelector('video')).toBeNull();
+  const { rerender } = render(<ImageModal {...props} selectedIndex={null} />);
+  expect(screen.queryByLabelText('화면 영상')).not.toBeInTheDocument();
   rerender(<ImageModal {...props} selectedIndex={0} />);
   const video = screen.getByLabelText('화면 영상');
   expect(video).toHaveAttribute('src', 'demo.mp4');

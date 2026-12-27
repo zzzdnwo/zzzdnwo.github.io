@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import ImageModal from './ImageModal';
+import React from 'react';
 import ProjectAccordion from './ProjectAccordion';
 import ProjectGallery from './ProjectGallery';
 import projectDetails from '../data/projectDetails';
@@ -11,7 +10,6 @@ export default function ProjectDetail({ project }) {
     ...section,
     items: prioritize(section.items, project.focus),
   }));
-  const [selectedIndex, setSelectedIndex] = useState(null);
   const hasScreens = detail.screens?.length > 0;
 
   return (
@@ -43,16 +41,7 @@ export default function ProjectDetail({ project }) {
       </section>
 
       <ProjectAccordion sections={sections} />
-      {hasScreens && (
-        <>
-          <ProjectGallery screens={detail.screens} onSelect={setSelectedIndex} />
-          <ImageModal
-            images={detail.screens}
-            selectedIndex={selectedIndex}
-            setSelectedIndex={setSelectedIndex}
-          />
-        </>
-      )}
+      {hasScreens && <ProjectGallery screens={detail.screens} showHeading />}
     </article>
   );
 }

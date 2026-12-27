@@ -38,6 +38,16 @@ button{border: none; outline: none; cursor: pointer; padding: 0; user-select: no
 
 hr{border: none; margin: 0; padding: 0;}
 a{color: inherit; text-decoration: none;}
+
+// 프로젝트 상세와 이력서에서 썸네일이 로드되기 전에도 같은 공간을 확보합니다.
+.gridBox .screen_item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
 // 변수 정의 (색상, 폰트 크기 등)
 $primary-color: #007bff;
 $secondary-color: #6c757d;

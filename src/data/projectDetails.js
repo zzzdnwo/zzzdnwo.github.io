@@ -1,32 +1,47 @@
 import nzBoard1 from '../assets/images/nzBoard_screen1.png';
+import nzBoard1Thumb from '../assets/images/optimized/nzBoard-preview-1.webp';
 import nzBoard2 from '../assets/images/nzBoard_screen2.png';
+import nzBoard2Thumb from '../assets/images/optimized/nzBoard-preview-2.webp';
 import nzBoard3 from '../assets/images/nzBoard_screen3.png';
+import nzBoard3Thumb from '../assets/images/optimized/nzBoard-preview-3.webp';
 import nzBoard4 from '../assets/images/nzBoard_screen4.png';
+import nzBoard4Thumb from '../assets/images/optimized/nzBoard-preview-4.webp';
 import nzBoard5 from '../assets/images/nzBoard_screen5.png';
+import nzBoard5Thumb from '../assets/images/optimized/nzBoard-preview-5.webp';
 import nzBoard6 from '../assets/images/nzBoard_screen6.png';
+import nzBoard6Thumb from '../assets/images/optimized/nzBoard-preview-6.webp';
 import nzBoard7 from '../assets/images/nzBoard_screen7.png';
+import nzBoard7Thumb from '../assets/images/optimized/nzBoard-preview-7.webp';
 import nzBoard8 from '../assets/images/nzBoard_screen8.png';
+import nzBoard8Thumb from '../assets/images/optimized/nzBoard-preview-8.webp';
 import nzBoard9 from '../assets/images/nzBoard_screen9.png';
+import nzBoard9Thumb from '../assets/images/optimized/nzBoard-preview-9.webp';
 import nzBoard10 from '../assets/images/nzBoard_screenGif1.mp4';
 import nzBoard10Thumb from '../assets/images/nzBoard_screenGif1.webp';
 import zReport1 from '../assets/images/zReport_screen1.png';
 import zReport1Thumb from '../assets/images/zReport_screen1.webp';
 import zReport2 from '../assets/images/zReport_screen2.png';
+import zReport2Thumb from '../assets/images/optimized/zReport-preview-2.webp';
 import zReport3 from '../assets/images/zReport_screen3.png';
+import zReport3Thumb from '../assets/images/optimized/zReport-preview-3.webp';
 import zReport4 from '../assets/images/zReport_screenGif.mp4';
 import zReport4Thumb from '../assets/images/zReport_screenGif.webp';
 import beyond1 from '../assets/images/beyond_screen1.jpg';
-import beyond1Thumb from '../assets/images/beyond_screen1Thumb.png';
+import beyond1Thumb from '../assets/images/optimized/beyond-preview-1.webp';
 import beyond2 from '../assets/images/beyond_screen2.jpg';
-import beyond2Thumb from '../assets/images/beyond_screen2Thumb.png';
+import beyond2Thumb from '../assets/images/optimized/beyond-preview-2.webp';
 import beyond3 from '../assets/images/beyond_screen3.png';
+import beyond3Thumb from '../assets/images/optimized/beyond-preview-3.webp';
 import bizbooks1 from '../assets/images/bizbooks_screen1.png';
+import bizbooks1Thumb from '../assets/images/optimized/bizbooks-preview-1.webp';
 import bizbooks2 from '../assets/images/bizbooks_screenGif1.mp4';
 import bizbooks2Thumb from '../assets/images/bizbooks_screenGif1.webp';
 import bizbooks3 from '../assets/images/bizbooks_screen2.png';
+import bizbooks3Thumb from '../assets/images/optimized/bizbooks-preview-2.webp';
 import bizbooks4 from '../assets/images/bizbooks_screenGif2.mp4';
 import bizbooks4Thumb from '../assets/images/bizbooks_screenGif2.webp';
 import bizbooks5 from '../assets/images/bizbooks_screen3.png';
+import bizbooks5Thumb from '../assets/images/optimized/bizbooks-preview-3.webp';
 import nzHome1 from '../assets/images/nzHome_screen1.mp4';
 import nzHome1Thumb from '../assets/images/nzHome_screen1.webp';
 import nzHome2 from '../assets/images/nzHome_screen2.mp4';
@@ -36,15 +51,15 @@ import nzHome3Thumb from '../assets/images/nzHome_screen3Thumb.webp';
 import nzHome4 from '../assets/images/nzHome_screen4.mp4';
 import nzHome4Thumb from '../assets/images/nzHome_screen4.webp';
 import nzHome5 from '../assets/images/nzHome_screen5.png';
-import nzHome5Thumb from '../assets/images/nzHome_screen5Thumb.jpg';
+import nzHome5Thumb from '../assets/images/optimized/nzHome-preview-5.webp';
 import nzHome6 from '../assets/images/nzHome_screen6.png';
-import nzHome6Thumb from '../assets/images/nzHome_screen6Thumb.jpg';
+import nzHome6Thumb from '../assets/images/optimized/nzHome-preview-6.webp';
 import nzHome7 from '../assets/images/nzHome_screen7.jpg';
-import nzHome7Thumb from '../assets/images/nzHome_screen7Thumb.png';
+import nzHome7Thumb from '../assets/images/optimized/nzHome-preview-7.webp';
 
 const feature = (id, title, bullets) => ({ id, title, bullets });
 const stack = (name, category) => ({ name, category });
-const screen = (src, label, thumbnail = src) => ({ src, thumbnail, label });
+const screen = (src, label, thumbnail) => ({ src, thumbnail, label });
 
 const video = (src, label, thumbnail) => ({ src, label, thumbnail, isVideo: true });
 
@@ -116,9 +131,9 @@ const projectDetails = {
       },
     ],
     screens: [
-      screen(nzBoard1, '로그인'), screen(nzBoard2, '메인'), screen(nzBoard3, '메인 (사이드 바)'),
-      screen(nzBoard4, '메인 (검색 기능)'), screen(nzBoard5, '검색 결과'), screen(nzBoard6, '글 작성'),
-      screen(nzBoard7, '글 수정'), screen(nzBoard8, '카테고리 편집'), screen(nzBoard9, 'PDF 다운로드'), video(nzBoard10, 'PDF 다운로드 시연', nzBoard10Thumb),
+      screen(nzBoard1, '로그인', nzBoard1Thumb), screen(nzBoard2, '메인', nzBoard2Thumb), screen(nzBoard3, '메인 (사이드 바)', nzBoard3Thumb),
+      screen(nzBoard4, '메인 (검색 기능)', nzBoard4Thumb), screen(nzBoard5, '검색 결과', nzBoard5Thumb), screen(nzBoard6, '글 작성', nzBoard6Thumb),
+      screen(nzBoard7, '글 수정', nzBoard7Thumb), screen(nzBoard8, '카테고리 편집', nzBoard8Thumb), screen(nzBoard9, 'PDF 다운로드', nzBoard9Thumb), video(nzBoard10, 'PDF 다운로드 시연', nzBoard10Thumb),
     ],
   },
   zReport: {
@@ -145,7 +160,7 @@ const projectDetails = {
         ],
       },
     ],
-    screens: [screen(zReport1, '편집모드 1', zReport1Thumb), screen(zReport2, '텍스트 편집'), screen(zReport3, '스크립트 편집'), video(zReport4, '제트리포트 시연', zReport4Thumb)],
+    screens: [screen(zReport1, '편집모드 1', zReport1Thumb), screen(zReport2, '텍스트 편집', zReport2Thumb), screen(zReport3, '스크립트 편집', zReport3Thumb), video(zReport4, '제트리포트 시연', zReport4Thumb)],
   },
   beyond: {
     summary: ['비욘드 재무보고서 (업체 재무 데이터 대시보드) 구축 프로젝트', '재무 데이터를 웹 페이지에서 조회할 수 있도록 대시보드 형태로 구현하고 데이터 시각화를 통해 재무 정보 조회 편의성과 데이터 가시성을 향상.'],
@@ -170,7 +185,7 @@ const projectDetails = {
         feature('responsive-report', '재무보고서 웹 페이지 반응형 UI 개선', ['**[문제점]** 재무보고서 페이지가 PC 화면 중심으로 구성되어 있어 모바일 환경에서는 차트와 데이터 테이블의 가독성이 떨어지는 문제가 발생', '**[해결]** SCSS 기반 반응형 레이아웃을 적용하고 화면 크기에 따라 차트와 테이블 구조를 재구성하여 PC와 모바일 환경 모두에서 재무 데이터를 확인할 수 있도록 UI를 개선', '**[회고]** 데이터 중심 화면에서는 단순 레이아웃 축소가 아닌 정보 구조와 가독성을 함께 고려한 반응형 설계가 중요하다는 것을 경험했습니다.']),
       ] },
     ],
-    screens: [screen(beyond1, '재무보고서 PC', beyond1Thumb), screen(beyond2, '재무보고서 모바일', beyond2Thumb), screen(beyond3, '재무보고서 OZReport')],
+    screens: [screen(beyond1, '재무보고서 PC', beyond1Thumb), screen(beyond2, '재무보고서 모바일', beyond2Thumb), screen(beyond3, '재무보고서 OZReport', beyond3Thumb)],
   },
   bizbooks: {
     summary: ['비즈북스 (세무 비즈니스 플랫폼) 서비스 운영 및 UI 고도화', '신규 메뉴 및 기능 화면 퍼블리싱과 UI 리뉴얼 작업을 통해 서비스 화면 구조 확장 및 유지보수 효율 개선.'],
@@ -193,7 +208,7 @@ const projectDetails = {
         feature('grid-tooltip', 'Toast Grid 셀 인터랙션 및 툴팁 표시 문제', ['**[문제점]** Toast Grid 셀 내부에 버튼, Select 메뉴 등의 UI 요소를 추가하고 마우스 오버 시 툴팁을 표시하는 과정에서 셀 위치와 맞지 않거나 이벤트가 정상적으로 동작하지 않는 문제가 발생', '**[해결]** 셀 렌더링 구조와 이벤트 동작 방식을 확인한 후 마우스 이벤트 위치를 기준으로 툴팁 위치를 계산하도록 처리하여 셀 UI와 인터랙션이 정상적으로 동작하도록 수정', '**[회고]** 그리드 라이브러리 내부 구조를 이해하고 셀 단위 UI 인터랙션을 처리하는 과정에서 라이브러리 기반 UI 커스터마이징 경험을 쌓을 수 있었습니다.']),
       ] },
     ],
-    screens: [screen(bizbooks1, '상담관리'), video(bizbooks2, '상담관리 테스트', bizbooks2Thumb), screen(bizbooks3, '신고관리'), video(bizbooks4, '월결산보고서 시연', bizbooks4Thumb), screen(bizbooks5, '오류접수')],
+    screens: [screen(bizbooks1, '상담관리', bizbooks1Thumb), video(bizbooks2, '상담관리 테스트', bizbooks2Thumb), screen(bizbooks3, '신고관리', bizbooks3Thumb), video(bizbooks4, '월결산보고서 시연', bizbooks4Thumb), screen(bizbooks5, '오류접수', bizbooks5Thumb)],
   },
   nzHome: {
     summary: ['대표 홈페이지와 다수의 프로그램 마이크로사이트를 제작 및 유지보수', 'UI 인터랙션 구현과 SEO 개선 작업을 통해 사용자 경험과 웹 품질을 지속적으로 개선'],
@@ -230,7 +245,7 @@ const projectDetails = {
     ],
     stacks: [
       stack('React', 'frontend'), stack('React Router', 'frontend'), stack('SCSS', 'styling'),
-      stack('Jest', 'quality'), stack('React Testing Library', 'quality'), stack('Spline', 'interaction'),
+      stack('Jest', 'quality'), stack('React Testing Library', 'quality'), stack('Three.js', 'interaction'),
       stack('Figma', 'collaboration'), stack('Git', 'collaboration'), stack('GitHub', 'collaboration'),
       stack('GitHub Pages', 'collaboration'), stack('Codex', 'aiTools'),
     ],
@@ -258,7 +273,7 @@ const projectDetails = {
             '공통 컴포넌트와 커스텀 Hook으로 구조를 정리하고 라우팅·프로젝트 상세 인터랙션·클립보드 동작을 자동 테스트로 검증',
           ]),
           feature('performance-testing', '성능 최적화 및 자동 테스트', [
-            '용량이 큰 Spline 3D 요소와 프로젝트 상세 화면을 필요 시점에 불러오고 이미지에 지연 로딩을 적용해 초기 로딩 부담을 줄임',
+            'Spline 원본을 바탕으로 구현한 Three.js 배경과 프로젝트 상세 화면을 필요 시점에 불러오고 이미지에 지연 로딩을 적용해 초기 로딩 부담을 줄임',
             '라우팅, 상세 화면 인터랙션, 프로젝트 카드, 클립보드 동작을 자동 테스트로 검증하고 프로덕션 빌드로 배포 전 동작을 확인',
           ]),
         ],
@@ -272,7 +287,7 @@ const projectDetails = {
           ]),
           feature('lazy-loading', '초기 로딩 리소스 관리', [
             '**[문제점]** 첫 화면의 3D 요소와 프로젝트별 이미지·상세 모듈을 동시에 로드하면 초기 진입 시 불필요한 리소스가 포함될 수 있었음',
-            '**[해결]** `React.lazy`와 `Suspense`로 Spline과 프로젝트 상세 화면을 필요 시점에 로드하고 이미지에 `loading="lazy"`를 적용',
+            '**[해결]** `React.lazy`와 `Suspense`로 Three.js 배경과 프로젝트 상세 화면을 필요 시점에 로드하고 이미지에 `loading="lazy"`를 적용',
             '**[회고]** 초기 화면에 반드시 필요한 리소스와 이후에 필요한 리소스를 구분해 로딩 전략을 설계하는 것이 체감 성능 개선에 중요함을 경험했습니다.',
           ]),
           feature('interaction-accessibility', '카드·모달 인터랙션 접근성 보완', [

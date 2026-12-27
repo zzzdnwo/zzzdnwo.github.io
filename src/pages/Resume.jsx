@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import ResumeProjectList from '../components/ResumeProjectList';
 import ResumeNav from '../components/ResumeNav';
+import { email, githubUrl } from '../data/contact';
 import { employmentHistory } from '../data/experiences';
 import '../assets/scss/pages/resume.scss';
 
@@ -41,7 +42,7 @@ export default function Resume({ profile }) {
           <div className="resume_profile">
             <span className="profile_job">{job}</span>
             <h1 className="profile_name"><span>신우재</span></h1>
-            <span className="profile_mail">seosson@naver.com</span>
+            <span className="profile_mail">{email}</span>
           </div>
         </div>
         <ResumeNav />
@@ -98,7 +99,7 @@ export default function Resume({ profile }) {
             <div className="section_content">
               <h3>URL</h3>
               <div className="urlBox">
-                <span className="url_Item"><a href="https://github.com/zzzdnwo">Github</a></span>
+                <span className="url_Item"><a href={githubUrl}>Github</a></span>
                 <span className="url_Item"><a href={profile.portfolio}>{profile.showJob && `${job} `}포트폴리오</a></span>
               </div>
             </div>

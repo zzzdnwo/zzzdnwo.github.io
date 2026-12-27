@@ -20,6 +20,9 @@ test('프로젝트 카드의 어느 영역을 눌러도 상세 열기 동작은 
     </ul>,
   );
 
+  const thumbnail = screen.getByAltText(project.title);
+  expect(thumbnail).toHaveAttribute('src', 'nzBoard-card-640.webp');
+  expect(thumbnail).toHaveAttribute('srcset', 'nzBoard-card-640.webp 640w, nzBoard-card-1200.webp 1200w');
   fireEvent.click(screen.getByRole('button', { name: '샘플 프로젝트 자세히 보기' }));
 
   expect(onOpen).toHaveBeenCalledTimes(1);
