@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkswj_portfolio=self.webpackChunkswj_portfolio||[]).push([[574],{6574:(e,s,l)=>{l.r(s),l.d(s,{default:()=>t});var n=l(5201),o=l(1268),r=l(579);function t(e){var s;let{projectId:l}=e;const t=null===(s=n.A[l])||void 0===s?void 0:s.screens;return null!==t&&void 0!==t&&t.length?(0,r.jsx)(o.A,{screens:t}):(0,r.jsx)("p",{children:"\ub4f1\ub85d\ub41c \uc791\uc5c5 \ud654\uba74\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."})}}}]);
+//# sourceMappingURL=574.1b9780e9.chunk.js.map
