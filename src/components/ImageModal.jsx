@@ -1,8 +1,13 @@
-import { useCallback } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import useDialog from '../hooks/useDialog';
+import useSwipe from '../hooks/useSwipe';
+import { prefersReducedMotion } from '../utils/motion';
 import Button from './Button';
+import ViewerImage from './ViewerImage';
+import '../assets/scss/_image-modal.scss';
 
 export default function ImageModal({ images, selectedIndex, setSelectedIndex }) {
+  const contentRef = useRef(null);
   const activeImage = images[selectedIndex];
   const close = useCallback(() => setSelectedIndex(null), [setSelectedIndex]);
   const selectPrevious = useCallback(() => {
@@ -29,10 +34,17 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
     capture: true,
   });
 
+  const swipeRef = useSwipe({ onPrevious: selectPrevious, onNext: selectNext });
+
+  // 긴 이미지를 내려 보다가 넘겨도 다음 화면은 맨 위부터 보여 준다.
+  useLayoutEffect(() => {
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+  }, [selectedIndex]);
+
   if (!activeImage) return null;
 
   return (
-    <div className="image_modal" role="presentation" onMouseDown={(event) => {
+    <div ref={swipeRef} className="image_modal" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) close();
     }}>
       <div
@@ -42,7 +54,7 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
         aria-modal="true"
         aria-label={`${activeImage.label} 확대 보기`}
       >
-        <div className="image_modal_content">
+        <div className="image_modal_content" ref={contentRef}>
           <Button className="btn_modalClose" onClick={close} aria-label="확대 화면 닫기">
             ✕
           </Button>
@@ -56,19 +68,23 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
               playsInline
               muted
               loop
-              autoPlay={!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+              autoPlay={!prefersReducedMotion()}
             />
           ) : (
-            <img src={activeImage.src} alt={`${activeImage.label} 확대 이미지`} decoding="async" />
+            <ViewerImage
+              key={activeImage.src}
+              screen={activeImage}
+              nextScreen={images[(selectedIndex + 1) % images.length]}
+            />
           )}
         </div>
 
-        <Button className="btn_prev" onClick={selectPrevious} aria-label="이전 작업 화면">
-          이전으로
-        </Button>
-        <Button className="btn_next" onClick={selectNext} aria-label="다음 작업 화면">
-          다음으로
-        </Button>
+        <Button className="btn_prev" onClick={selectPrevious} aria-label="이전 작업 화면" />
+        <p className="image_caption" aria-live="polite">
+          <span className="image_label">{activeImage.label}</span>
+          <span className="image_count">{selectedIndex + 1} / {images.length}</span>
+        </p>
+        <Button className="btn_next" onClick={selectNext} aria-label="다음 작업 화면" />
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 @charset "utf-8";
 
+@use '../font';
 @use '../breakpoints' as *;
 
 .resumeCont{ width: 100%; display: flex; justify-content: center; background: #f1f2f3;
@@ -96,7 +97,7 @@
             .cert_list{ display: flex; flex-flow: column; gap: 2rem 0;
               li{ display: flex; flex-flow: column; gap: 0.2rem 0;
                 .cert_name{font-size: 1.8rem; font-weight: bold;}
-                .cert_agency{font-size: 1.3rem; color: #999;}
+                .cert_agency{font-size: 1.3rem; color: #666;}
                 .cert_date{font-size: 1.3rem; font-weight: 500; color: #555; margin-top: 0.4rem;}
               }
             }
@@ -232,6 +233,7 @@
 
 .resumeCont {
   --resume-accent: #275ac1;
+  --focus-ring: var(--focus-on-light);
   .resume_nav {
     position: sticky;
     top: 0;

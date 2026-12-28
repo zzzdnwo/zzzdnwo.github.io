@@ -2,8 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import ProjectCard from './ProjectCard';
 
 const project = {
-  id: 'sample',
-  file: 'nzBoard',
+  id: 'nzBoard',
   title: '샘플 프로젝트',
   label: '프로젝트 설명',
   period: '2026.01',
@@ -20,10 +19,10 @@ test('프로젝트 카드의 어느 영역을 눌러도 상세 열기 동작은 
     </ul>,
   );
 
-  const thumbnail = screen.getByAltText(project.title);
+  const thumbnail = screen.getByAltText('');
   expect(thumbnail).toHaveAttribute('src', 'nzBoard-card-640.webp');
   expect(thumbnail).toHaveAttribute('srcset', 'nzBoard-card-640.webp 640w, nzBoard-card-1200.webp 1200w');
-  fireEvent.click(screen.getByRole('button', { name: '샘플 프로젝트 자세히 보기' }));
+  fireEvent.click(screen.getByRole('button', { name: /샘플 프로젝트 프로젝트 설명 React 2026.01 자세히 보기/ }));
 
   expect(onOpen).toHaveBeenCalledTimes(1);
   expect(onOpen).toHaveBeenCalledWith(project);

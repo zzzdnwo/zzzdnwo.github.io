@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import registerDialog from '../utils/dialogHistory';
 
 const focusableSelector = 'button:not([disabled]), video[controls], a[href], [tabindex]:not([tabindex="-1"])';
 
@@ -19,6 +20,17 @@ function trapTab(event, dialog, initialFocus) {
 
 export default function useDialog({ isOpen, onClose, initialFocusRef, onKeyDown, capture = false }) {
   const dialogRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // 모바일의 뒤로가기로도 페이지를 벗어나지 않고 대화상자를 닫는다.
+  useEffect(() => {
+    if (!isOpen) return;
+    return registerDialog(() => onCloseRef.current());
+  }, [isOpen]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

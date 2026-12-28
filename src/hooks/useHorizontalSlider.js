@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getScrollBehavior } from '../utils/motion';
+import throttleToFrame from '../utils/throttleToFrame';
 
 export default function useHorizontalSlider({ enabled, itemCount }) {
   const sliderRef = useRef(null);
@@ -13,8 +15,7 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
 
     // 가운데 정렬된 경력 목록도 첫 카드의 시작점을 0으로 맞춥니다.
     const left = item.offsetLeft - slider.firstElementChild.offsetLeft;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    slider.scrollTo({ left, behavior: reducedMotion ? 'auto' : 'smooth' });
+    slider.scrollTo({ left, behavior: getScrollBehavior() });
   }, [enabled]);
 
   const goToPrevious = useCallback(() => {
@@ -28,10 +29,8 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
   useEffect(() => {
     const slider = sliderRef.current;
     if (!enabled || !slider) return undefined;
-    let frame;
 
     const updateIndex = () => {
-      frame = null;
       const items = slider.children;
       if (!items.length) return;
       const left = slider.scrollLeft + items[0].offsetLeft;
@@ -45,9 +44,7 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
     };
 
     // 스크롤 도중 터치나 키보드 포커스가 이동해도 실제 보이는 카드를 기준으로 합니다.
-    const scheduleUpdate = () => {
-      if (frame == null) frame = window.requestAnimationFrame(updateIndex);
-    };
+    const scheduleUpdate = throttleToFrame(updateIndex);
 
     updateIndex();
     slider.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -57,7 +54,7 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
       slider.removeEventListener('scroll', scheduleUpdate);
       slider.removeEventListener('scrollend', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
-      if (frame != null) window.cancelAnimationFrame(frame);
+      scheduleUpdate.cancel();
     };
   }, [enabled, itemCount]);
 

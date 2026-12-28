@@ -1,39 +1,17 @@
-import { useLayoutEffect, useRef } from 'react';
+import CareerSummary from '../components/CareerSummary';
 import ResumeProjectList from '../components/ResumeProjectList';
 import ResumeNav from '../components/ResumeNav';
+import useProfile from '../hooks/useProfile';
+import useRevealOnce from '../hooks/useRevealOnce';
+import certifications from '../data/certifications';
 import { email, githubUrl } from '../data/contact';
 import { employmentHistory } from '../data/experiences';
 import '../assets/scss/pages/resume.scss';
 
-const certifications = [
-  { name: '컴퓨터그래픽스운용기능사', agency: '한국산업인력관리공단', date: '2020.10' },
-  { name: '웹디자인기능사', agency: '한국산업인력관리공단', date: '2020.09' },
-  { name: 'GTQ 1급', agency: '한국생산성본부', date: '2020.08' },
-];
-
-export default function Resume({ profile }) {
+export default function Resume({ profileId }) {
+  const profile = useProfile(profileId, '이력서');
   const { job, introduction, resumeSkills, experiences } = profile;
-  const resumeRef = useRef(null);
-
-  useLayoutEffect(() => {
-    if (!window.IntersectionObserver || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add('is-revealed');
-        observer.unobserve(target);
-      }
-    });
-    // 첫 화면은 그리기 전에 시작하고 이후 항목은 화면에 들어올 때 한 번만 실행합니다.
-    const targets = resumeRef.current.querySelectorAll('[data-reveal]');
-    for (const target of targets) {
-      const { top, bottom } = target.getBoundingClientRect();
-      if (top < window.innerHeight && bottom > 0) target.classList.add('is-revealed');
-      else observer.observe(target);
-    }
-    return () => observer.disconnect();
-  }, []);
+  const resumeRef = useRevealOnce();
 
   return (
     <div className="resumeCont" ref={resumeRef}>
@@ -65,13 +43,9 @@ export default function Resume({ profile }) {
           <section className="career" id="career" tabIndex={-1} aria-labelledby="career-title">
             <h2 className="section_title" id="career-title">경력</h2>
             <dl className="section_content" data-reveal>
-              {employmentHistory.map(({ company, department, period, current }, index) => (
-                <div className="career_item" key={company} data-current={current} style={{ '--order': index }}>
-                  <dt>
-                    {company}
-                    {department && <span className="career_department">{department}</span>}
-                  </dt>
-                  <dd>{period}</dd>
+              {employmentHistory.map((career, index) => (
+                <div className="career_item" key={career.company} data-current={career.current} style={{ '--order': index }}>
+                  <CareerSummary career={career} />
                 </div>
               ))}
             </dl>

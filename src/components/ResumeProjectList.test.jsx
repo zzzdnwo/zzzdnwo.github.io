@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import ResumeProjectList from './ResumeProjectList';
 import experiences from '../data/experiences';
 
@@ -29,7 +29,7 @@ test('이력서에서 작업 화면을 펼쳐 확대하고 닫으면 미리보�
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   const preview = await screen.findByRole('button', { name: '상담관리 확대 보기' });
-  expect(screen.getByAltText('상담관리 작업 화면')).toHaveAttribute('src', 'bizbooks-preview-1.webp');
+  expect(within(preview).getByAltText('')).toHaveAttribute('src', 'bizbooks-preview-1.webp');
   preview.focus();
   fireEvent.click(preview);
   expect(screen.getByRole('dialog')).toHaveAccessibleName('상담관리 확대 보기');

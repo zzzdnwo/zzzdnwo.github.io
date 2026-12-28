@@ -1,6 +1,9 @@
 @use 'breakpoints' as *;
 
 .image_modal {
+  --viewer-width: 60vw;
+  --viewer-height: calc(90vh - 5rem);
+  --focus-ring: var(--focus-on-dark);
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
@@ -11,31 +14,26 @@
   .image_modal_content {
     position: relative;
     overflow: auto;
-    max-width: 60vw;
-    max-height: 90vh;
+    max-width: var(--viewer-width);
+    max-height: var(--viewer-height);
     height: auto;
+    border-radius: 0.8rem;
     video {
       display: block;
       max-width: 100%;
-      max-height: 90vh;
+      max-height: var(--viewer-height);
       border-radius: 0.8rem;
-    }
-    .btn_modalClose { z-index: 1; }
-    img {
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.6);
-      border-radius: 0.8rem;
+      // 영상은 밝기가 일정하지 않아 흰색과 검은색 모두에서 보이는 색을 안쪽에 그린다.
+      &:focus-visible { outline-color: var(--focus-on-light); outline-offset: -0.2rem; }
     }
     .btn_modalClose {
-      position: absolute;
-      right: 1rem;
+      // 긴 이미지를 스크롤해도 닫기 버튼이 남도록 공간을 차지하지 않는 sticky로 둔다.
+      position: sticky;
+      z-index: 2;
       top: 1rem;
       width: 3rem;
       height: 3rem;
+      margin: 0 1rem -3rem auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -44,9 +42,62 @@
       color: #fff;
       font-size: 1.5rem;
       line-height: 0;
+      // 이미지 색과 겹치지 않도록 어두운 버튼 안쪽에 그린다.
+      &:focus-visible { outline-offset: -0.3rem; }
     }
     &::-webkit-scrollbar { width: 0; height: 0; }
   }
+  .viewer_image {
+    img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: var(--viewer-width);
+    }
+    // 큰 이미지를 받는 동안 이미 불러온 미리보기를 같은 자리에 표시한다.
+    &:is(.loading, .error) {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: var(--viewer-width);
+      max-height: var(--viewer-height);
+      aspect-ratio: 16 / 9;
+      background: #232323 top / cover no-repeat;
+      &::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); }
+      img { position: absolute; inset: 0; opacity: 0; }
+    }
+  }
+  .viewer_loading {
+    position: relative;
+    width: 4rem;
+    height: 4rem;
+    border: 0.4rem solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    // 금방 열리는 이미지에서는 로딩 표시가 깜빡이지 않게 한다.
+    animation: viewer-show 0.2s 0.2s backwards, viewer-spin 0.9s linear infinite;
+  }
+  .viewer_error {
+    position: relative;
+    padding: 1.2rem 1.6rem;
+    border-radius: 0.8rem;
+    background: #20232a;
+    color: #fff;
+    font-size: 1.4rem;
+  }
+  .image_caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1.4rem;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .image_count { flex: none; color: #c8c8c8; font-size: 1.3rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
   .modal_contents_arrowWrap {
     position: relative;
     .btn_prev,
@@ -60,6 +111,8 @@
       text-indent: -9999px;
       border: none;
       cursor: pointer;
+      // 옆 이미지에 걸치지 않도록 화살표 둘레에 원으로 그린다.
+      &:focus-visible { border-radius: 50%; outline-offset: -0.4rem; }
     }
     .btn_prev {
       left: -6rem;
@@ -71,24 +124,41 @@
       background: url('../images/icon_galleryNext.png') center no-repeat;
       background-size: 3rem 3rem;
     }
-    @media (max-width: $mobile) {
-      .btn_prev,
-      .btn_next {
-        padding: 2.2rem;
-        background-color: rgba(0, 0, 0, 0.55);
-        border-radius: 50%;
-        background-size: 2rem;
-      }
-      .btn_prev { left: 0; }
-      .btn_next { right: 0; }
-    }
   }
 }
 
 @media screen and (max-width: $mobile) {
-  .image_modal .image_modal_content { max-width: 80vw; }
+  .image_modal {
+    --viewer-width: 94vw;
+    --viewer-height: calc(100vh - 14rem);
+    @supports (height: 100dvh) { --viewer-height: calc(100dvh - 14rem); }
+    // 이미지를 가리지 않도록 화살표를 제목과 함께 아래에 둔다.
+    .modal_contents_arrowWrap {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      row-gap: 1.4rem;
+      .image_modal_content { grid-column: 1 / -1; justify-self: center; }
+      .btn_prev,
+      .btn_next {
+        position: static;
+        width: 4.4rem;
+        height: 4.4rem;
+        padding: 0;
+        transform: none;
+      }
+    }
+    .image_caption { padding: 0 0.8rem; }
+  }
 }
 
-@media screen and (max-width: 432px) {
-  .image_modal .image_modal_content { max-width: 90vw; }
+@media (prefers-reduced-motion: reduce) {
+  .image_modal .viewer_loading { animation: none; }
+}
+
+@keyframes viewer-show {
+  from { opacity: 0; }
+}
+@keyframes viewer-spin {
+  to { transform: rotate(1turn); }
 }

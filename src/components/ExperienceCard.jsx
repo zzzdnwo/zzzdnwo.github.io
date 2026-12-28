@@ -1,16 +1,3 @@
-import React from 'react';
-
-function Achievement({ children }) {
-  const lines = children.split('\n');
-
-  return lines.map((line, index) => (
-    <React.Fragment key={`${line}-${index}`}>
-      {line}
-      {index < lines.length - 1 && <br />}
-    </React.Fragment>
-  ));
-}
-
 export default function ExperienceCard({ experience }) {
   return (
     <li>
@@ -18,7 +5,7 @@ export default function ExperienceCard({ experience }) {
         <tbody>
           <tr><th>업무명</th><td>{experience.title}</td></tr>
           <tr><th>기간</th><td>{experience.period}</td></tr>
-          <tr><th>성과</th><td><Achievement>{experience.achievement}</Achievement></td></tr>
+          <tr><th>성과</th><td>{experience.achievement}</td></tr>
           <tr>
             <th>역할</th>
             <td>

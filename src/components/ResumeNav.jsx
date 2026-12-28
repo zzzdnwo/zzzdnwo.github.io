@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import watchViewport, { isAtPageEnd } from '../utils/watchViewport';
 
 const sections = [
   ['intro', '소개'],
@@ -13,25 +14,13 @@ export default function ResumeNav() {
 
   useEffect(() => {
     const targets = sections.map(([id]) => document.getElementById(id));
-    let frame;
     function update() {
-      frame = null;
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const visible = targets.filter(el => el.getBoundingClientRect().top <= 100);
-      const current = atEnd ? targets[targets.length - 1] : visible[visible.length - 1];
+      const current = isAtPageEnd() ? targets[targets.length - 1] : visible[visible.length - 1];
       setActive(current?.id || targets[0].id);
     }
-    function scheduleUpdate() {
-      if (frame == null) frame = requestAnimationFrame(update);
-    }
-    update();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-    };
+
+    return watchViewport(update);
   }, []);
 
   return (

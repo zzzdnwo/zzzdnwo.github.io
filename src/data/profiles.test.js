@@ -1,7 +1,7 @@
 import profiles from './profiles';
 import projectDetails from './projectDetails';
 
-test.each(profiles)('$job 프로젝트와 경력이 올바른 상세 데이터에 연결된다', profile => {
+test.each(Object.values(profiles))('$job 프로젝트와 경력이 올바른 상세 데이터에 연결된다', profile => {
   const projectIds = profile.projects.map(project => project.id);
   const experienceIds = profile.experiences.map(experience => experience.id);
   expect(new Set(projectIds).size).toBe(projectIds.length);

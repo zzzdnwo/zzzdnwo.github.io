@@ -40,3 +40,15 @@ test('changes images with arrow controls', () => {
   const updateSelectedIndex = setSelectedIndex.mock.calls[0][0];
   expect(updateSelectedIndex(0)).toBe(1);
 });
+
+test('이미지를 불러오지 못하면 안내하고 다른 화면으로 넘길 수 있다', () => {
+  const props = { images, setSelectedIndex: jest.fn() };
+  const { rerender } = render(<ImageModal {...props} selectedIndex={0} />);
+  expect(screen.getByRole('status')).toHaveTextContent('불러오는 중');
+  fireEvent.error(screen.getByRole('img', { name: '첫 번째 화면 확대 이미지' }));
+  expect(screen.getByRole('alert')).toHaveTextContent('이미지를 불러오지 못했습니다.');
+  rerender(<ImageModal {...props} selectedIndex={1} />);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('img', { name: '두 번째 화면 확대 이미지' })).toHaveAttribute('src', 'second.png');
+  expect(screen.getByText('2 / 2')).toBeInTheDocument();
+});

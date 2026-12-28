@@ -30,10 +30,10 @@ function ScreenGrid({ screens, onSelect }) {
           type="button"
           className="screen_item"
           onClick={() => onSelect(index)}
-          aria-label={`${screen.label} ${screen.isVideo ? '영상 보기' : '확대 보기'}`}
         >
-          <img src={screen.thumbnail} alt={`${screen.label} 작업 화면`} loading="lazy" decoding="async" />
-          <span className="item_title">{screen.isVideo && '▶ '}{screen.label}</span>
+          <img src={screen.thumbnail} alt="" loading="lazy" decoding="async" />
+          <span className="item_title">{screen.isVideo && <span aria-hidden="true">▶ </span>}{screen.label}</span>
+          <span className="sr-only">{screen.isVideo ? '영상 보기' : '확대 보기'}</span>
         </button>
       ))}
     </div>

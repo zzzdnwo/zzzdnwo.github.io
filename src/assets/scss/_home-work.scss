@@ -1,5 +1,6 @@
 @use 'breakpoints' as *;
 @use 'reveal' as *;
+@use 'skill-colors' as *;
 
 .mainCont section.work {
   padding: 10rem 4rem 4rem;
@@ -13,13 +14,13 @@
     flex-direction: column;
     gap: 1rem 0;
     button {
-      font-family: 'Poppins' !important;
+      font-family: 'Poppins', sans-serif;
       font-size: 5.2rem;
       font-weight: bold;
-      color: #373737;
+      color: #999;
       line-height: 1;
       text-align: left;
-      &.on { color: #fff; }
+      &.on, &:hover, &:focus-visible { color: #fff; }
     }
   }
   .work_right {
@@ -61,29 +62,8 @@
               border-radius: 0.6rem;
             }
           }
-          &.frontend {
-            .skill { background: rgba(255, 250, 152, 0.3); }
-          }
-          &.styling {
-            .skill { background: rgba(172, 255, 152, 0.3); }
-          }
-          &.api {
-            .skill { background: rgba(152, 255, 222, 0.3); }
-          }
-          &.dataUi {
-            .skill { background: rgba(152, 217, 255, 0.3); }
-          }
-          &.quality {
-            .skill { background: rgba(152, 172, 255, 0.3); }
-          }
-          &.interaction {
-            .skill { background: rgba(198, 152, 255, 0.3); }
-          }
-          &.collaboration {
-            .skill { background: rgba(238, 152, 255, 0.3); }
-          }
-          &.aiTools {
-            .skill { background: rgba(255, 152, 186, 0.3); }
+          @each $category, $color in $skill-tints {
+            &.#{$category} .skill { background: $color; }
           }
         }
       }
@@ -93,23 +73,6 @@
       height: auto;
       padding-top: 14rem;
       padding-bottom: 10rem;
-      .work_category {
-        width: fit-content;
-        display: flex;
-        gap: 0 1rem;
-        padding: 1rem 0.5rem;
-        background: #373737;
-        border-radius: 9999px;
-        button {
-          font-size: 1.6rem;
-          color: #fff;
-          height: 4rem;
-          padding: 0 2rem;
-          border-radius: 9999px;
-          &:hover { color: #fff; background: #4e4e4e; }
-          &.on { color: #000; background: #fff; }
-        }
-      }
       ul {
         display: flex;
         flex-wrap: wrap;
@@ -121,11 +84,12 @@
           max-width: 56rem;
           height: 40rem;
           .project_trigger {
+            position: relative;
             display: block;
             width: 100%;
             height: 100%;
             text-align: left;
-            &:focus-visible { outline: 0.3rem solid #ddecff; outline-offset: 0.4rem; }
+            border-radius: 2rem;
           }
           .project_wrap {
             display: block;
@@ -386,7 +350,7 @@
       padding: 3rem 0;
       background: #1d1d1d;
       z-index: 10;
-      button { font-size: min(6vw, 2.4rem); }
+      button { font-size: min(6vw, 2.4rem); min-height: 2.4rem; }
     }
     .work_right {
       .project_cont ul,
@@ -408,15 +372,16 @@
         ul {
           width: 100%;
           gap: 1.6rem 0;
-          padding: 0;
-          margin: 0;
+          // 가로 스크롤 영역에서 카드의 포커스 테두리 위아래가 잘리지 않을 만큼만 넓힌다.
+          padding: 0.4rem 0;
+          margin: -0.4rem 0;
           -webkit-overflow-scrolling: touch;
           li {
             width: 100%;
             max-width: unset;
             height: 66vw;
             min-height: 31rem;
-            .project_trigger { max-width: 78vw; margin: 0 auto; border-radius: 2rem; }
+            .project_trigger { max-width: 78vw; margin: 0 auto; }
             .project_wrap {
               .project_details {
                 .project_title { font-size: 2rem; }
@@ -439,10 +404,10 @@
       }
       .exp_cont .exp_list { width: 78vw; margin: 0 auto; }
       .project_slider_wrap,
-      .exp_slider_wrap { position: relative; }
+      .exp_slider_wrap { display: flow-root; position: relative; }
       .arrow {
         position: absolute;
-        top: 50%;
+        top: calc(50% - 1.6rem);
         transform: translateY(-50%);
         width: 3.6rem;
         height: 3.6rem;
@@ -466,15 +431,24 @@
       .dots {
         display: flex;
         justify-content: center;
-        gap: 0.6rem;
-        margin-top: 1.2rem;
         button {
-          transition: 1s ease all;
-          width: 0.7rem;
-          height: 0.7rem;
+          display: grid;
+          place-items: center;
+          width: 3.2rem;
+          height: 3.2rem;
           border-radius: 50%;
-          background: #777;
-          &.on { background: #fff; transform: scale(1.4); }
+          &::before {
+            content: '';
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: #858585;
+            @media (prefers-reduced-motion: no-preference) {
+              transition: transform 200ms, background-color 200ms;
+            }
+          }
+          &.on::before { background: #fff; transform: scale(1.4); }
+          &:focus-visible { outline-offset: -0.6rem; }
         }
       }
       .stack_cont {

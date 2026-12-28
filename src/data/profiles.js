@@ -30,15 +30,15 @@ const publisherStacks = prioritize(stacks, publisherOrder).map(stack => {
 });
 
 const projectOrder = publishingWork.map(work => work.id);
+const workById = new Map(publishingWork.map(work => [work.id, work]));
 const publisher = {
   ...routes.publisher,
-  showJob: true,
   projects: prioritize(projects, projectOrder).map(project => {
-    const { experience, ...card } = publishingWork.find(work => work.id === project.id) || {};
+    const { experience, ...card } = workById.get(project.id) ?? {};
     return { ...project, ...card };
   }),
   experiences: prioritize(experiences, projectOrder).map(original => {
-    const experience = publishingWork.find(work => work.id === original.id)?.experience;
+    const experience = workById.get(original.id)?.experience;
     return experience ? { ...original, ...experience, resumeAchievement: experience.achievement } : original;
   }),
   introduction: {
@@ -56,5 +56,5 @@ const publisher = {
   ])],
 };
 
-const profiles = [frontend, publisher];
+const profiles = { frontend, publisher };
 export default profiles;

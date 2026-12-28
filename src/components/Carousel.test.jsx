@@ -64,6 +64,23 @@ test('모션 감소 설정에서는 선택 버튼과 이전 버튼 모두 애니
   expect(list.scrollTo).toHaveBeenLastCalledWith({ left: 300, behavior: 'auto' });
 });
 
+test('키보드로 양 끝에 도달하면 사라지는 화살표에서 해당 선택 버튼으로 포커스가 이동한다', async () => {
+  const { list } = setupSlider();
+  const next = screen.getByRole('button', { name: '다음 프로젝트' });
+  next.focus();
+  list.scrollLeft = 300;
+  fireEvent.scroll(list);
+  await waitFor(() => expect(screen.getByRole('button', { name: '두 번째 카드 보기' })).toHaveAttribute('aria-current', 'true'));
+  expect(next).toHaveFocus();
+  list.scrollLeft = 600;
+  fireEvent.scroll(list);
+  await waitFor(() => expect(screen.getByRole('button', { name: '마지막 카드 보기' })).toHaveFocus());
+  screen.getByRole('button', { name: '이전 프로젝트' }).focus();
+  list.scrollLeft = 0;
+  fireEvent.scroll(list);
+  await waitFor(() => expect(screen.getByRole('button', { name: '첫 카드 보기' })).toHaveFocus());
+});
+
 test('회전으로 카드 간격이 바뀌거나 모바일로 돌아오면 현재 스크롤 위치를 기준으로 선택한다', async () => {
   const { list, setLayout, setMobile } = setupSlider();
   list.scrollLeft = 580;

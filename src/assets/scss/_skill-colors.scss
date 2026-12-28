@@ -1,0 +1,23 @@
+// 기술 분류별 배경색. 키는 data/stacks.js의 id와 같다.
+$skill-tints: (
+  'frontend': rgba(255, 250, 152, 0.3),
+  'styling': rgba(172, 255, 152, 0.3),
+  'api': rgba(152, 255, 222, 0.3),
+  'dataUi': rgba(152, 217, 255, 0.3),
+  'quality': rgba(152, 172, 255, 0.3),
+  'interaction': rgba(198, 152, 255, 0.3),
+  'collaboration': rgba(238, 152, 255, 0.3),
+  'aiTools': rgba(255, 152, 186, 0.3),
+);
+
+// 흰 배경의 프로젝트 상세에서 사용하는 색상
+$skill-badges: (
+  'frontend': #fbf9d2,
+  'styling': #e7f7de,
+  'api': #dbf2eb,
+  'dataUi': #d4ebf9,
+  'quality': #dae1fb,
+  'interaction': #eaddf9,
+  'collaboration': #f6dffa,
+  'aiTools': #fadfe9,
+);

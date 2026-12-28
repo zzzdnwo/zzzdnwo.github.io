@@ -1,16 +1,28 @@
 @charset "UTF-8";
 
-// 폰트 설정
-@use 'font.scss' as *;
+@use 'reset-css/sass/reset';
 
-// 기본 스타일 초기화 설정
-@import url('https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css');
+* { box-sizing: border-box; }
+button, input, textarea, select { font-family: inherit; }
 
-*{font-family: 'Pretendard' !important; box-sizing: border-box; user-select: none;}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 html{font-size: 10px; letter-spacing: -1px;}
 
 body {
+  --body-font: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  // 키보드 포커스 테두리. 밝은 영역에서는 --focus-ring을 --focus-on-light로 바꾼다.
+  --focus-on-dark: #ddecff;
+  --focus-on-light: #275ac1;
+  --focus-ring: var(--focus-on-dark);
+  font-family: var(--body-font);
   margin: 0;
   padding: 0;
   background-color: #000104;
@@ -30,9 +42,11 @@ body {
 }
 
 :is(button, a, video):focus-visible {
-  outline: 0.3rem solid #549cff;
+  outline: 0.2rem solid var(--focus-ring);
   outline-offset: 0.2rem;
 }
+// 모서리가 각진 글자 버튼에서도 테두리를 부드럽게 한다. 요소에 지정한 모서리가 있으면 그대로 따른다.
+:where(button, a):where(:focus-visible) { border-radius: 0.4rem; }
 
 button{border: none; outline: none; cursor: pointer; padding: 0; user-select: none; background: transparent;}
 
@@ -40,6 +54,7 @@ hr{border: none; margin: 0; padding: 0;}
 a{color: inherit; text-decoration: none;}
 
 // 프로젝트 상세와 이력서에서 썸네일이 로드되기 전에도 같은 공간을 확보합니다.
+.gridBox .screen_item { position: relative; }
 .gridBox .screen_item img {
   display: block;
   width: 100%;
@@ -48,34 +63,5 @@ a{color: inherit; text-decoration: none;}
   object-position: top;
 }
 
-// 변수 정의 (색상, 폰트 크기 등)
-$primary-color: #007bff;
-$secondary-color: #6c757d;
-
-@mixin flex-center() {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@mixin text-ellipsis() {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-@mixin fake-border($px, $color) {
-  box-shadow: 0 0 0 $px $color inset;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;  
-}
-
 .por{position: relative;}
-.flex{display: flex;}
-.flex-col{flex-flow: column;}
-.gap-04{gap: 0.4rem;}
 

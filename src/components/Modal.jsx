@@ -4,8 +4,9 @@ import useDialog from '../hooks/useDialog';
 import Button from './Button';
 
 export default function Modal({ isOpen, onClose, children, project }) {
-  const contentRef = useRef(null);
-  const dialogRef = useDialog({ isOpen, onClose, initialFocusRef: contentRef });
+  // 열자마자 방향키와 PageDown으로 읽을 수 있도록 스크롤되는 본문에 포커스를 둔다.
+  const bodyRef = useRef(null);
+  const dialogRef = useDialog({ isOpen, onClose, initialFocusRef: bodyRef });
 
   if (!isOpen) return null;
 
@@ -23,8 +24,8 @@ export default function Modal({ isOpen, onClose, children, project }) {
       aria-labelledby="project-modal-title"
     >
       <div className="modal_wrapper" onMouseDown={closeOnBackdrop}>
-        <div className="modal_content" ref={contentRef} tabIndex={-1}>
-          <header className={`detail_header ${project?.file || 'default'}`}>
+        <div className="modal_content">
+          <header className={`detail_header ${project?.id || 'default'}`}>
             <div className="project_tag">
               {project?.tag?.map(tag => <span key={tag} className="tag_item">{tag}</span>)}
             </div>
@@ -35,7 +36,7 @@ export default function Modal({ isOpen, onClose, children, project }) {
               <p className="info_member">{project?.member}</p>
             </div>
           </header>
-          <div className="modal_body">{children}</div>
+          <div className="modal_body" ref={bodyRef} tabIndex={-1}>{children}</div>
         </div>
         <div className="modal_snb">
           <Button className="btn_modalClose" onClick={onClose}>모달 닫기</Button>

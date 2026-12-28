@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary';
 import useMediaQuery from '../hooks/useMediaQuery';
+import { reducedMotionQuery } from '../utils/motion';
 
 const ThreeCanvas = lazy(() => import('./hero/ThreeCanvas'));
 
 function AnimatedBackground({ visible }) {
   const [ready, setReady] = useState(false);
-  const [tabActive, setTabActive] = useState(() => !document.hidden);
+  const [tabActive, setTabActive] = useState(() => typeof document !== 'undefined' && !document.hidden);
   const playing = visible && tabActive;
 
   useEffect(() => {
@@ -17,12 +18,8 @@ function AnimatedBackground({ visible }) {
 
   useEffect(() => {
     if (!playing || ready) return;
-    const start = () => setReady(true);
-    if (window.requestIdleCallback) {
-      const id = window.requestIdleCallback(start, { timeout: 1000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = window.setTimeout(start, 100);
+    // 제목과 본문 로딩을 우선하고 배경 마스크가 열리기 전에 장면을 준비한다.
+    const timer = window.setTimeout(() => setReady(true), 550);
     return () => window.clearTimeout(timer);
   }, [playing, ready]);
 
@@ -36,7 +33,7 @@ function AnimatedBackground({ visible }) {
 }
 
 export default function ThreeBackground({ visible }) {
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reducedMotion = useMediaQuery(reducedMotionQuery);
 
   return (
     <>

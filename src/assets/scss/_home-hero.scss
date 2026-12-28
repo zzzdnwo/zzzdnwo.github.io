@@ -1,14 +1,17 @@
 @use 'breakpoints' as *;
 
-.mainCont main {
+// 본문이 로드되기 전에도 PC의 세로 스크롤바를 유지한다.
+@media screen and (min-width: $mobile + 1px) {
+  body:has(.mainCont) { overflow-y: scroll; }
+}
+
+.mainCont .hero {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100lvh;
   .pos { position: absolute; inset: 0; overflow: hidden; }
-  .three_background { display: block; width: 100%; height: 100%; }
-  .three_background,
-  .spline_background { position: absolute; inset: 0; z-index: 1; }
+  .three_background { display: block; width: 100%; height: 100%; position: absolute; inset: 0; z-index: 1; }
 
   .main_bg {
     position: absolute;
@@ -24,26 +27,30 @@
     inset: 0;
     z-index: 2;
     background: #000;
+    animation: revealBg 2.4s ease 1.6s forwards;
+
+    @keyframes revealBg {
+      from { opacity: 1; }
+      to { opacity: 0; display: none; }
+    }
   }
   .myname_wrap {
     position: absolute;
     left: 50%;
     top: 45%;
-
     transform: translate(-50%, -50%);
-
-    overflow: hidden;
-
     z-index: 3;
     .myname {
       width: 80vw;
-      opacity: 0;
+      // 첫 프레임부터 제목 전체가 보이도록 이동 중에도 자르지 않는다.
+      animation: mainNameAni 1.6s ease;
       margin: 0;
       line-height: 1.15;
       .hero_job {
         // 직무명은 한 줄을 차지하되 이름이 h1 안의 익명 블록으로 분리되지 않게 한다.
         float: left;
         width: 100%;
+        font-family: var(--body-font);
         font-size: clamp(1.5rem, 1.4vw, 2rem);
         line-height: 1.4;
         font-weight: 500;
@@ -51,68 +58,55 @@
         margin-bottom: 1.2rem;
         color: #e8e8e8;
       }
-      font-family: 'Poppins' !important;
+      font-family: 'Poppins', sans-serif;
       font-weight: 700;
       font-size: 6vw;
       color: #fff;
       text-align: center;
-      img { width: 100%; object-fit: cover; }
     }
   }
-  &.hero_start {
-    .intro_mask {
-      animation: revealBg 2.4s ease forwards;
-      animation-delay: 1.2s;
-
-      @keyframes revealBg {
-        0% { opacity: 1; }
-        100% { opacity: 0; display: none; }
-      }
-      transition: 2.4s ease all;
-    }
-    .myname {
-      // forwards로 변환을 유지하면 Chrome이 등장한 제목을 LCP 후보에서 누락한다.
-      animation: mainNameAni 1.6s;
-      transition: 1.6s ease all;
-      opacity: 1;
-      @keyframes mainNameAni {
-        0% { transform: translateY(120%); opacity: 0; }
-        50% { opacity: 0.5; }
-        100% { transform: translateY(0%); opacity: 1; }
-      }
-    }
+  @keyframes mainNameAni {
+    from { transform: translateY(0.55em); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
   }
 }
 
 @media screen and (max-width: 896px) {
-  .mainCont main .myname_wrap .myname { font-size: 7.2vw; }
+  .mainCont .hero .myname_wrap .myname { font-size: 7.2vw; }
 }
 
 @media (pointer: coarse) {
-  .mainCont main .three_background,
-  .mainCont main .spline_background { pointer-events: none; }
+  .mainCont .hero .three_background { pointer-events: none; }
 }
 
 @media screen and (max-width: $mobile) {
-  .mainCont main {
+  .mainCont .hero {
     position: relative;
     isolation: isolate;
     min-height: var(--hero-screen-height, 0px);
+    .intro_mask { animation-delay: 1.2s; }
     .myname_wrap {
-      .myname { font-size: 8vw; }
+      .myname {
+        font-size: 8vw;
+        // 모바일은 첫 프레임부터 제목 전체를 읽을 수 있게 한다.
+        animation: mobileNameAni 0.7s ease-out;
+        @keyframes mobileNameAni {
+          from { transform: translateY(0.35em); opacity: 0.55; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+      }
     }
   }
 }
 
 @media screen and (max-width: 432px) {
-  .mainCont main .myname_wrap .myname { font-size: 8.4vw; }
+  .mainCont .hero .myname_wrap .myname { font-size: 8.4vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mainCont main,
-  .mainCont main.hero_start {
+  .mainCont .hero {
     .intro_mask { display: none; animation: none; transition: none; }
-    .myname {
+    .myname_wrap .myname {
       opacity: 1;
       transform: none;
       animation: none;

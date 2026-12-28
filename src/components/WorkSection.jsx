@@ -1,37 +1,41 @@
-import { useRef } from 'react';
+import { workItems } from '../data/homeSections';
 import Button from './Button';
 import Carousel from './Carousel';
 import ExperienceCard from './ExperienceCard';
 import ProjectCard from './ProjectCard';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
-import useWorkNavigation from '../hooks/useWorkNavigation';
 
 export default function WorkSection({
-  profile, isMobile, stackRef, projectRef, expRef, onOpen, onPreload,
+  profile, isMobile, refs, activeSection, onNavigate, onOpen, onPreload,
 }) {
   const { stacks, projects, experiences } = profile;
-  const workRef = useRef(null);
   const stackAniRef = useRevealOnScroll({ threshold: 0.06 });
   const projectAniRef = useRevealOnScroll({ threshold: 0.06 });
   const expAniRef = useRevealOnScroll({ threshold: 0.06 });
-  const { activeNav, scrollTo } = useWorkNavigation({ workRef, stackRef, projectRef, expRef });
 
   return (
-    <section className="work" ref={workRef}>
+    <section className="work">
       <nav className="work_nav" aria-label="작업 기록 탐색">
-        <Button id="stack" className={activeNav === 'stack' ? 'on' : ''} onClick={() => scrollTo('stack')}>
-          {isMobile ? 'Stack' : 'Tech Stack'}
-        </Button>
-        <Button id="project" className={activeNav === 'project' ? 'on' : ''} onClick={() => scrollTo('project')}>Project</Button>
-        <Button id="exp" className={activeNav === 'exp' ? 'on' : ''} onClick={() => scrollTo('exp')}>Experience</Button>
+        {workItems.map(({ id, label }) => (
+          <Button
+            key={id}
+            id={id}
+            className={activeSection === id ? 'on' : ''}
+            aria-current={activeSection === id ? 'location' : undefined}
+            onClick={() => onNavigate(id)}
+          >
+            {isMobile && id === 'stack' ? 'Stack' : label}
+          </Button>
+        ))}
       </nav>
       <div className="work_right">
-        <div className="stack_cont" ref={stackRef}>
+        <div className="stack_cont" ref={refs.stack}>
+          <h2 className="sr-only">Tech Stack</h2>
           <div className="stack_ani" ref={stackAniRef}>
             <ul className="stack_list">
               {stacks.map((stack) => (
                 <li key={stack.id} className={`stack_item ${stack.id}`}>
-                  <div className="stack_title">{stack.title}</div>
+                  <h3 className="stack_title">{stack.title}</h3>
                   <div className="stack_skill">
                     {stack.item?.map((item) => <span key={item} className="skill">{item}</span>)}
                   </div>
@@ -40,7 +44,8 @@ export default function WorkSection({
             </ul>
           </div>
         </div>
-        <div className="project_cont" ref={projectRef}>
+        <div className="project_cont" ref={refs.project}>
+          <h2 className="sr-only">Project</h2>
           <div className="project_ani" ref={projectAniRef}>
             <Carousel
               className="project_slider_wrap"
@@ -53,7 +58,8 @@ export default function WorkSection({
             />
           </div>
         </div>
-        <div className="exp_cont" ref={expRef}>
+        <div className="exp_cont" ref={refs.exp}>
+          <h2 className="sr-only">Experience</h2>
           <div className="exp_ani" ref={expAniRef}>
             <Carousel
               className="exp_slider_wrap"

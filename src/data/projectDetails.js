@@ -1,4 +1,4 @@
-import nzBoard1 from '../assets/images/nzBoard_screen1.png';
+import nzBoard1 from '../assets/images/optimized/nzBoard-full-1.webp';
 import nzBoard1Thumb from '../assets/images/optimized/nzBoard-preview-1.webp';
 import nzBoard2 from '../assets/images/nzBoard_screen2.png';
 import nzBoard2Thumb from '../assets/images/optimized/nzBoard-preview-2.webp';
@@ -18,7 +18,7 @@ import nzBoard9 from '../assets/images/nzBoard_screen9.png';
 import nzBoard9Thumb from '../assets/images/optimized/nzBoard-preview-9.webp';
 import nzBoard10 from '../assets/images/nzBoard_screenGif1.mp4';
 import nzBoard10Thumb from '../assets/images/nzBoard_screenGif1.webp';
-import zReport1 from '../assets/images/zReport_screen1.png';
+import zReport1 from '../assets/images/optimized/zReport-full-1.webp';
 import zReport1Thumb from '../assets/images/zReport_screen1.webp';
 import zReport2 from '../assets/images/zReport_screen2.png';
 import zReport2Thumb from '../assets/images/optimized/zReport-preview-2.webp';
@@ -26,9 +26,14 @@ import zReport3 from '../assets/images/zReport_screen3.png';
 import zReport3Thumb from '../assets/images/optimized/zReport-preview-3.webp';
 import zReport4 from '../assets/images/zReport_screenGif.mp4';
 import zReport4Thumb from '../assets/images/zReport_screenGif.webp';
-import beyond1 from '../assets/images/beyond_screen1.jpg';
+import beyond1Part1 from '../assets/images/optimized/beyond-full-1-1.webp';
+import beyond1Part2 from '../assets/images/optimized/beyond-full-1-2.webp';
+import beyond1Part3 from '../assets/images/optimized/beyond-full-1-3.webp';
 import beyond1Thumb from '../assets/images/optimized/beyond-preview-1.webp';
-import beyond2 from '../assets/images/beyond_screen2.jpg';
+import beyond2Part1 from '../assets/images/optimized/beyond-full-2-1.webp';
+import beyond2Part2 from '../assets/images/optimized/beyond-full-2-2.webp';
+import beyond2Part3 from '../assets/images/optimized/beyond-full-2-3.webp';
+import beyond2Part4 from '../assets/images/optimized/beyond-full-2-4.webp';
 import beyond2Thumb from '../assets/images/optimized/beyond-preview-2.webp';
 import beyond3 from '../assets/images/beyond_screen3.png';
 import beyond3Thumb from '../assets/images/optimized/beyond-preview-3.webp';
@@ -46,21 +51,22 @@ import nzHome1 from '../assets/images/nzHome_screen1.mp4';
 import nzHome1Thumb from '../assets/images/nzHome_screen1.webp';
 import nzHome2 from '../assets/images/nzHome_screen2.mp4';
 import nzHome2Thumb from '../assets/images/nzHome_screen2.webp';
-import nzHome3 from '../assets/images/nzHome_screen3.jpg';
+import nzHome3 from '../assets/images/optimized/nzHome-full-3.webp';
 import nzHome3Thumb from '../assets/images/nzHome_screen3Thumb.webp';
 import nzHome4 from '../assets/images/nzHome_screen4.mp4';
 import nzHome4Thumb from '../assets/images/nzHome_screen4.webp';
-import nzHome5 from '../assets/images/nzHome_screen5.png';
+import nzHome5 from '../assets/images/optimized/nzHome-full-5.webp';
 import nzHome5Thumb from '../assets/images/optimized/nzHome-preview-5.webp';
-import nzHome6 from '../assets/images/nzHome_screen6.png';
+import nzHome6 from '../assets/images/optimized/nzHome-full-6.webp';
 import nzHome6Thumb from '../assets/images/optimized/nzHome-preview-6.webp';
-import nzHome7 from '../assets/images/nzHome_screen7.jpg';
+import nzHome7 from '../assets/images/optimized/nzHome-full-7.webp';
 import nzHome7Thumb from '../assets/images/optimized/nzHome-preview-7.webp';
 
 const feature = (id, title, bullets) => ({ id, title, bullets });
 const stack = (name, category) => ({ name, category });
 const screen = (src, label, thumbnail) => ({ src, thumbnail, label });
-
+// 세로로 매우 긴 화면은 같은 크기로 나눈 조각을 위에서부터 이어 붙입니다. size는 조각 하나의 [너비, 높이]입니다.
+const tallScreen = (parts, [width, height], label, thumbnail) => ({ src: parts[0], parts, width, height, thumbnail, label });
 const video = (src, label, thumbnail) => ({ src, label, thumbnail, isVideo: true });
 
 const projectDetails = {
@@ -185,7 +191,11 @@ const projectDetails = {
         feature('responsive-report', '재무보고서 웹 페이지 반응형 UI 개선', ['**[문제점]** 재무보고서 페이지가 PC 화면 중심으로 구성되어 있어 모바일 환경에서는 차트와 데이터 테이블의 가독성이 떨어지는 문제가 발생', '**[해결]** SCSS 기반 반응형 레이아웃을 적용하고 화면 크기에 따라 차트와 테이블 구조를 재구성하여 PC와 모바일 환경 모두에서 재무 데이터를 확인할 수 있도록 UI를 개선', '**[회고]** 데이터 중심 화면에서는 단순 레이아웃 축소가 아닌 정보 구조와 가독성을 함께 고려한 반응형 설계가 중요하다는 것을 경험했습니다.']),
       ] },
     ],
-    screens: [screen(beyond1, '재무보고서 PC', beyond1Thumb), screen(beyond2, '재무보고서 모바일', beyond2Thumb), screen(beyond3, '재무보고서 OZReport', beyond3Thumb)],
+    screens: [
+      tallScreen([beyond1Part1, beyond1Part2, beyond1Part3], [1920, 4908], '재무보고서 PC', beyond1Thumb),
+      tallScreen([beyond2Part1, beyond2Part2, beyond2Part3, beyond2Part4], [1068, 7840], '재무보고서 모바일', beyond2Thumb),
+      screen(beyond3, '재무보고서 OZReport', beyond3Thumb),
+    ],
   },
   bizbooks: {
     summary: ['비즈북스 (세무 비즈니스 플랫폼) 서비스 운영 및 UI 고도화', '신규 메뉴 및 기능 화면 퍼블리싱과 UI 리뉴얼 작업을 통해 서비스 화면 구조 확장 및 유지보수 효율 개선.'],

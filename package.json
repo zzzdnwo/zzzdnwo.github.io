@@ -4,34 +4,49 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@splinetool/react-spline": "^4.1.0",
-    "@splinetool/runtime": "^1.12.87",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "gh-pages": "^6.3.0",
+    "@fontsource/poppins": "5.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^6.30.6",
     "react-scripts": "5.0.1",
+    "reset-css": "5.0.2",
     "sass": "^1.89.2",
-    "three": "0.180.0",
-    "web-vitals": "^2.1.4"
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.0",
+    "@babel/plugin-transform-modules-commonjs": "7.27.1",
+    "@babel/preset-react": "7.27.1",
+    "@babel/register": "7.28.3",
+    "@playwright/test": "1.56.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "axe-core": "4.10.3",
+    "compression": "^1.8.1",
+    "express": "^4.21.2",
+    "gh-pages": "^6.3.0"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "postbuild": "node scripts/build-pages.cjs",
     "test": "react-scripts test",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/preview.cjs",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build && copy build\\index.html build\\404.html",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
+    "extends": "react-app",
+    "overrides": [
+      {
+        "files": [
+          "src/**/*.{js,jsx}"
+        ],
+        "extends": "react-app/jest"
+      }
     ]
   },
   "browserslist": {

@@ -26,22 +26,23 @@ function renderPage(path) {
 test.each([
   ['/portfolio', '/resume', '프론트엔드 개발자', '포트폴리오 사이트', '뉴젠보드', 'Frontend Development'],
   ['/publisher/', '/publisher/resume', '웹퍼블리셔', '대표 홈페이지', '대표 홈페이지', 'Markup & Styling'],
-])('%s에서 직무별 순서와 전체 기술 목록을 유지한다', (path, resume, job, project, experience, stack) => {
+])('%s에서 직무별 순서와 전체 기술 목록을 유지한다', async (path, resume, job, project, experience, stack) => {
   const { unmount } = renderPage(path);
-  const hero = screen.getByRole('heading', { level: 1 });
+  const hero = await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
   expect(hero).toHaveTextContent(path === '/portfolio' ? /^SHIN WOO JAE$/ : /웹퍼블리셔/);
+  await screen.findByText(stack, {}, { timeout: 5000 });
   const stackList = screen.getAllByRole('list').find(list => within(list).queryByText(stack));
   expect(within(stackList).getAllByRole('listitem')[0]).toHaveTextContent(stack);
   for (const skill of stacks.flatMap(group => group.item)) {
     expect(within(stackList).getByText(skill)).toBeInTheDocument();
   }
-  expect(screen.getAllByRole('button', { name: /자세히 보기/ })[0]).toHaveAccessibleName(`${project} 자세히 보기`);
+  expect(screen.getAllByRole('button', { name: /자세히 보기/ })[0]).toHaveAccessibleName(new RegExp(`^${project} .*자세히 보기$`));
   const link = screen.getByRole('link', { name: '이력서 열기' });
   expect(link).toHaveAttribute('href', resume);
   unmount();
 
   renderPage(resume);
-  expect(screen.getByText(job)).toBeInTheDocument();
+  expect(await screen.findByText(job, {}, { timeout: 5000 })).toBeInTheDocument();
   expect(screen.getAllByRole('heading', { level: 3 })[1]).toHaveTextContent(experience);
   const skillList = screen.getAllByRole('list').find(list => within(list).queryByText('HTML5'));
   for (const skill of resumeSkills) {
@@ -52,7 +53,7 @@ test.each([
 
 async function openBoardDetail(path) {
   renderPage(path);
-  const card = screen.getByRole('button', { name: '뉴젠보드 자세히 보기' });
+  const card = await screen.findByRole('button', { name: /^뉴젠보드 .*자세히 보기$/ });
   card.focus();
   fireEvent.click(card);
   const detail = screen.getByRole('dialog', { name: '뉴젠보드' });
@@ -121,8 +122,9 @@ test('모바일 상세에서 본문을 눌러도 유지되고 배경을 누르�
   expect(card).toHaveFocus();
 });
 
-test('IntersectionObserver가 없어도 인터뷰, 프로젝트, 경력이 표시된다', () => {
+test('IntersectionObserver가 없어도 인터뷰, 프로젝트, 경력이 표시된다', async () => {
   renderPage('/portfolio');
+  await screen.findByText('Interview');
   for (const section of ['qna_ani', 'project_ani', 'exp_ani']) {
     expect(screen.getByText((_, element) => element.classList.contains(section))).toHaveClass('show');
   }
@@ -131,6 +133,7 @@ test('IntersectionObserver가 없어도 인터뷰, 프로젝트, 경력이 표�
 test.each(['프로젝트', '경력'])('모바일 %s 이동 시 해당 목록의 선택 표시와 화살표만 바뀐다', async label => {
   useMediaQuery.mockImplementation(query => query === '(max-width: 768px)');
   renderPage('/portfolio');
+  await screen.findByLabelText(`${label} 슬라이드 선택`);
   const cardRole = label === '프로젝트' ? 'button' : 'table';
   const slider = screen.getAllByRole('list').find(list =>
     list.classList.contains('slider') && within(list).queryAllByRole(cardRole).length > 0

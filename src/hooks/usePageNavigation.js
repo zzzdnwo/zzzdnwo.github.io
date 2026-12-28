@@ -1,63 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useMemo, useState } from 'react';
+import { sectionIds } from '../data/homeSections';
+import { getScrollBehavior } from '../utils/motion';
+import watchViewport, { isAtPageEnd } from '../utils/watchViewport';
 
-export default function usePageNavigation({ aboutRef, stackRef, projectRef, expRef, contactRef }) {
+export default function usePageNavigation() {
+  const refs = useMemo(() => Object.fromEntries(sectionIds.map(id => [id, createRef()])), []);
   const [showGnb, setShowGnb] = useState(true);
   const [activeSection, setActiveSection] = useState('main');
   const [gnbTheme, setGnbTheme] = useState('dark');
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    let animationFrame;
+    let lastY = window.scrollY;
 
-    const updateNavigation = () => {
-      const currentScrollY = window.scrollY;
-      setShowGnb(currentScrollY <= 0 || currentScrollY <= lastScrollY.current);
-      lastScrollY.current = currentScrollY;
+    function update() {
+      const y = window.scrollY;
+      if (y !== lastY) setShowGnb(y <= 0 || y < lastY);
+      lastY = y;
 
-      const trigger = window.innerHeight * 0.35;
-      const aboutTop = aboutRef.current?.getBoundingClientRect().top;
-      const stackTop = stackRef.current?.getBoundingClientRect().top;
-      const projectTop = projectRef.current?.getBoundingClientRect().top;
-      const expTop = expRef.current?.getBoundingClientRect().top;
-      const contactTop = contactRef.current?.getBoundingClientRect().top;
-
-      if (aboutTop === undefined || aboutTop > trigger) {
-        setActiveSection('main');
-        setGnbTheme('dark');
-      } else if (stackTop > trigger) {
-        setActiveSection('about');
-        setGnbTheme('light');
-      } else if (projectTop > trigger) {
-        setActiveSection('stack');
-        setGnbTheme('dark');
-      } else if (expTop > trigger) {
-        setActiveSection('project');
-        setGnbTheme('dark');
-      } else if (contactTop > trigger) {
-        setActiveSection('exp');
-        setGnbTheme('dark');
-      } else {
-        setActiveSection('contact');
-        setGnbTheme('dark');
+      // 짧은 연락처 영역은 페이지 끝에서도 기준선에 닿지 않을 수 있습니다.
+      const atEnd = y > 0 && isAtPageEnd();
+      const trigger = Math.max(100, window.innerHeight * 0.35);
+      let current = 'main';
+      for (const id of sectionIds) {
+        const rect = refs[id].current?.getBoundingClientRect();
+        if (!rect) continue;
+        if (rect.top <= trigger) current = id;
+        // 메뉴 색상은 활성 섹션과 별개로 고정 메뉴 바로 아래의 배경에 맞춥니다.
+        if (id === 'about') setGnbTheme(rect.top <= 50 && rect.bottom > 50 ? 'light' : 'dark');
       }
-    };
+      setActiveSection(atEnd ? 'contact' : current);
+    }
 
-    const handleScroll = () => {
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = undefined;
-        updateNavigation();
-      });
-    };
+    return watchViewport(update, sectionIds.map(id => refs[id].current).filter(Boolean));
+  }, [refs]);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    updateNavigation();
+  function scrollToSection(id) {
+    const behavior = getScrollBehavior();
+    if (id === 'main') window.scrollTo({ top: 0, behavior });
+    else refs[id]?.current?.scrollIntoView({ behavior, block: 'start' });
+  }
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    };
-  }, [aboutRef, stackRef, projectRef, expRef, contactRef]);
-
-  return { activeSection, gnbTheme, showGnb };
+  return { refs, activeSection, gnbTheme, showGnb, scrollToSection };
 }

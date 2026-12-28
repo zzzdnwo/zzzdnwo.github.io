@@ -1,12 +1,16 @@
 @charset "utf-8";
+@use 'font';
 @use 'breakpoints' as *;
-@use 'home-hero';
 @use 'home-about';
 @use 'home-work';
 @use 'home-contact';
 
 .mainCont {
+  @media (min-width: $mobile + 1px) {
+    .about, .stack_cont { scroll-margin-top: 9rem; }
+  }
   .gnbInitWrap {
+    top: 0;
     display: inline-block;
     opacity: 0;
     position: absolute;
@@ -57,7 +61,7 @@
         display: flex;
         gap: 4.6rem;
         button {
-          font-family: 'Poppins' !important;
+          font-family: 'Poppins', sans-serif;
           font-weight: 400;
           &:hover { font-weight: 500; }
           &.on { font-weight: 500; }
@@ -65,11 +69,12 @@
       }
       .right {
         .contactBtn {
-          font-family: 'Poppins' !important;
+          font-family: 'Poppins', sans-serif;
           font-weight: 500;
           background: linear-gradient(90deg, #e8ea86, #cacaca);
           border-radius: 0.2rem;
           padding: 0.4rem 0.8rem;
+          &[aria-current] { box-shadow: 0 0 0 2px #fff; }
         }
       }
     }
@@ -82,22 +87,24 @@
     &:has(:focus-visible) { transition: none; }
     &.dark {
       .gnb_inner {
+        background: rgba(32, 34, 39, 0.76);
         .menu {
           button {
-            color: #999 !important;
-            &:hover { color: #fff !important; }
-            &.on { color: #fff !important; }
+            color: #ccc;
+            &:hover, &.on { color: #fff; }
           }
         }
       }
     }
     &.light {
+      --focus-ring: var(--focus-on-light);
       .gnb_inner {
+        background: rgba(255, 255, 255, 0.9);
+        .logo { filter: brightness(0.2); }
         .menu {
           button {
-            color: #999 !important;
-            &:hover { color: #121212 !important; }
-            &.on { color: #121212 !important; }
+            color: #555;
+            &:hover, &.on { color: #121212; }
           }
         }
       }
@@ -110,7 +117,7 @@
   opacity: 0;
   position: fixed;
   z-index: 20;
-  right: 2rem;
+  right: 1.6rem;
   bottom: 2rem;
   display: flex;
   flex-direction: column;
@@ -151,7 +158,8 @@
     background: #fff;
     box-shadow: 0 0px 10px 1px rgba(0, 0, 0, 0.08);
     &:hover { opacity: 0.8; }
-    svg { display: block; }
+    // 뒤쪽 배경이 계속 바뀌므로 흰 버튼 안쪽에 테두리를 그린다.
+    &:focus-visible { outline-color: var(--focus-on-light); outline-offset: -0.4rem; }
   }
   animation: revealFloat 2.4s ease forwards;
   animation-delay: 1.2s;
@@ -163,6 +171,30 @@
   transition: 2.4s ease all;
 }
 
+// 화면이 좁아지면 본문 오른쪽 여백도 줄어든다. 그 안에 들어가는 크기로 두어 글자를 가리지 않게 한다.
+@media screen and (max-width: $laptop) {
+  .floating {
+    right: 0.6rem;
+    :is(button, a) { width: 4.4rem; height: 4.4rem; }
+  }
+}
+
+@media screen and (max-width: 896px) {
+  .floating {
+    right: 0.4rem;
+    :is(button, a) { width: 4rem; height: 4rem; }
+  }
+}
+
 @media screen and (max-width: $mobile) {
   .mainCont .gnb { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainCont .gnbInitWrap, .floating {
+    animation: none;
+    transition: none;
+    opacity: 1;
+  }
+  .mainCont .gnb { transition: none; }
 }

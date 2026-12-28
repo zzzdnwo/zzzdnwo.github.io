@@ -31,7 +31,7 @@ test('자동 복사 실패 시 직접 복사할 주소를 안내하고 텍스트
   expect(notice).toHaveTextContent('직접 복사해 주세요.');
   expect(notice).toHaveTextContent(email);
 
-  const button = screen.getByRole('button', { name: '연락처 이메일 복사' });
+  const button = screen.getByRole('button', { name: `${email} 이메일 복사` });
   const selection = window.getSelection();
   selection.selectAllChildren(button);
   try {

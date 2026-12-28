@@ -1,9 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import ThreeBackground from './ThreeBackground';
 
 export default function HeroSection({ job, isMobile }) {
   const heroRef = useRef(null);
-  const [heroStart, setHeroStart] = useState(false);
   const [showScene, setShowScene] = useState(true);
 
   useLayoutEffect(() => {
@@ -30,13 +29,8 @@ export default function HeroSection({ job, isMobile }) {
     };
   }, [isMobile]);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setHeroStart(true), 400);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
-    <main ref={heroRef} className={heroStart ? 'hero_start' : ''}>
+    <div ref={heroRef} className="hero">
       <div className="pos">
         <ThreeBackground visible={showScene} />
         <div className="intro_mask" />
@@ -47,6 +41,6 @@ export default function HeroSection({ job, isMobile }) {
           </h1>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
