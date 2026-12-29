@@ -1,19 +1,22 @@
 {
   "files": {
-    "main.css": "/static/css/main.49980e23.css",
-    "main.js": "/static/js/main.db6c9546.js",
-    "static/css/537.704fab2a.chunk.css": "/static/css/537.704fab2a.chunk.css",
-    "static/js/537.6fe88403.chunk.js": "/static/js/537.6fe88403.chunk.js",
-    "static/css/73.9b492fe7.chunk.css": "/static/css/73.9b492fe7.chunk.css",
-    "static/js/73.6b6fb7d1.chunk.js": "/static/js/73.6b6fb7d1.chunk.js",
+    "main.css": "/static/css/main.7fc4a5cd.css",
+    "main.js": "/static/js/main.ac9af60a.js",
+    "static/css/870.ddfec0cf.chunk.css": "/static/css/870.ddfec0cf.chunk.css",
+    "static/js/870.3f8dab29.chunk.js": "/static/js/870.3f8dab29.chunk.js",
+    "static/css/884.24c6457e.chunk.css": "/static/css/884.24c6457e.chunk.css",
+    "static/js/884.e0712dea.chunk.js": "/static/js/884.e0712dea.chunk.js",
     "static/js/779.46b52c28.chunk.js": "/static/js/779.46b52c28.chunk.js",
-    "static/css/66.b7b686a8.chunk.css": "/static/css/66.b7b686a8.chunk.css",
-    "static/js/66.787d7cee.chunk.js": "/static/js/66.787d7cee.chunk.js",
-    "static/css/196.b7b686a8.chunk.css": "/static/css/196.b7b686a8.chunk.css",
-    "static/js/196.15e07999.chunk.js": "/static/js/196.15e07999.chunk.js",
+    "static/js/877.1d394779.chunk.js": "/static/js/877.1d394779.chunk.js",
+    "static/js/584.2451128d.chunk.js": "/static/js/584.2451128d.chunk.js",
+    "static/js/36.a153dc4f.chunk.js": "/static/js/36.a153dc4f.chunk.js",
+    "static/css/457.b7b686a8.chunk.css": "/static/css/457.b7b686a8.chunk.css",
+    "static/js/457.684d5efd.chunk.js": "/static/js/457.684d5efd.chunk.js",
+    "static/css/251.b7b686a8.chunk.css": "/static/css/251.b7b686a8.chunk.css",
+    "static/js/251.a3d5a99b.chunk.js": "/static/js/251.a3d5a99b.chunk.js",
+    "static/js/252.1a047a3f.chunk.js": "/static/js/252.1a047a3f.chunk.js",
     "static/js/437.85d12301.chunk.js": "/static/js/437.85d12301.chunk.js",
-    "static/js/210.29a0bcf0.chunk.js": "/static/js/210.29a0bcf0.chunk.js",
-    "static/js/680.8d6526c5.chunk.js": "/static/js/680.8d6526c5.chunk.js",
+    "static/js/193.5f5b8e2f.chunk.js": "/static/js/193.5f5b8e2f.chunk.js",
     "static/media/zReport_screenGif.mp4": "/static/media/zReport_screenGif.d32a6c31c69003a215a5.mp4",
     "static/media/nzHome_screen4.mp4": "/static/media/nzHome_screen4.8ce278b0a6d4c6b3a02e.mp4",
     "static/media/nzHome_screen1.mp4": "/static/media/nzHome_screen1.31574fcad1c75bfd0d49.mp4",
@@ -103,7 +106,7 @@
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.49980e23.css",
-    "static/js/main.db6c9546.js"
+    "static/css/main.7fc4a5cd.css",
+    "static/js/main.ac9af60a.js"
   ]
 }
