@@ -75,11 +75,11 @@
           background: url('../images/icon_copy.png') center no-repeat;
           background-size: 2rem;
         }
-        &:hover {
-          color: #ddecff;
-          .copyBtn {
-            background: transparent url('../images/icon_copy_on.png') center no-repeat;
-            background-size: cover;
+        // 휴대폰에서는 누른 뒤에도 hover가 남으므로 마우스를 쓰는 기기에만 적용한다.
+        @media (hover: hover) {
+          &:hover {
+            color: #ddecff;
+            .copyBtn { background-image: url('../images/icon_copy_on.png'); }
           }
         }
       }

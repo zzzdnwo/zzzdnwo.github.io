@@ -46,6 +46,7 @@
       animation: mainNameAni 1.6s ease;
       margin: 0;
       line-height: 1.15;
+      letter-spacing: -1px;
       .hero_job {
         // 직무명은 한 줄을 차지하되 이름이 h1 안의 익명 블록으로 분리되지 않게 한다.
         float: left;

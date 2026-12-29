@@ -1,13 +1,14 @@
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useLocale } from '../locales/LocaleContext';
 import ErrorBoundary from './ErrorBoundary';
 
-const ResumeGallery = lazy(() => import('./ResumeGallery'));
-
 function ProjectPreview({ project }) {
+  const { messages, ResumeGallery } = useLocale();
+  const { resume } = messages;
   // 최초로 펼칠 때만 로드하고 접는 동안에도 미리보기의 높이를 유지합니다.
   const [expanded, setExpanded] = useState(null);
   const galleryId = `screens-${project.id}`;
-  const label = expanded ? '작업 화면 접기' : '작업 화면 보기';
+  const label = expanded ? resume.hideScreens : resume.showScreens;
 
   return (
     <div className="resume_preview">
@@ -29,8 +30,8 @@ function ProjectPreview({ project }) {
       <div id={galleryId} className="preview_panel" aria-hidden={!expanded} inert={!expanded}>
         <div className="preview_content">
           {expanded !== null && (
-            <ErrorBoundary fallback={<p role="alert">작업 화면을 불러오지 못했습니다.</p>}>
-              <Suspense fallback={<p role="status">작업 화면을 불러오는 중입니다.</p>}>
+            <ErrorBoundary fallback={<p role="alert">{resume.screensError}</p>}>
+              <Suspense fallback={<p role="status">{resume.screensLoading}</p>}>
                 <ResumeGallery projectId={project.id} />
               </Suspense>
             </ErrorBoundary>

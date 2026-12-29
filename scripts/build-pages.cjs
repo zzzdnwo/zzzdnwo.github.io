@@ -54,27 +54,37 @@ function portfolioTemplate(route) {
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
 }
 
+const getUrl = route => `${homepage}${route}/`;
+
+// 같은 내용의 다른 언어 페이지를 서로 알려 준다.
+function getAlternates(profile, key) {
+  const translation = routes[profile.translation];
+  if (!translation) return '';
+  return [profile, translation]
+    .map(({ locale, [key]: route }) => `<link rel="alternate" hreflang="${locale}" href="${getUrl(route)}">`)
+    .join('');
+}
+
 // GitHub Pages와 링크 미리보기 봇은 각 경로의 첫 HTML을 읽는다.
-const descriptions = {
-  frontend: '신우재의 프론트엔드 개발 경험을 소개합니다. React와 TypeScript로 구현한 매뉴얼 검색, 상태 관리, API 연동과 데이터 시각화 사례를 담았습니다.',
-  publisher: '웹퍼블리셔 신우재의 대표 홈페이지, 리포트 에디터, 반응형 대시보드 작업을 소개합니다. 화면별 마크업, 인터랙션과 레이아웃 개선 과정을 담았습니다.',
-};
 for (const [id, profile] of Object.entries(routes)) {
-  for (const [key, label] of [['portfolio', '포트폴리오'], ['resume', '이력서']]) {
+  const meta = require(`../src/locales/${profile.locale}/meta`);
+  for (const key of ['portfolio', 'resume']) {
     const route = profile[key];
-    const title = `신우재 | ${profile.job} ${label}`;
-    const description = key === 'resume'
-      ? `신우재의 ${profile.job} 이력서입니다. 기술 스택과 경력, 프로젝트별 역할 및 성과를 확인하세요.`
-      : descriptions[id];
+    const title = meta.getTitle(profile.job, key);
+    const description = key === 'resume' ? meta.getResumeDescription(profile.job) : meta.descriptions[id];
+    if (!description) throw new Error(`${id}의 페이지 설명이 없습니다.`);
     const dir = path.join(build, route);
     const page = key === 'portfolio' ? portfolioTemplate(route) : template;
     const html = page
+      .replace('<html lang="ko">', `<html lang="${profile.locale}">`)
+      .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${meta.ogLocale}"`)
+      .replace(/<noscript>.*?<\/noscript>/, `<noscript>${meta.noscript}</noscript>`)
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
       .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, `$1${description}"`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
-      .replace('</head>', `<meta property="og:url" content="${homepage}${route}/">` +
+      .replace('</head>', `<meta property="og:url" content="${getUrl(route)}">` +
         `<meta property="og:image" content="${homepage}/ogThumb.png">` +
-        '<meta property="og:image:alt" content="신우재 포트폴리오 대표 이미지"></head>');
+        `<meta property="og:image:alt" content="${meta.imageAlt}">${getAlternates(profile, key)}</head>`);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
   }

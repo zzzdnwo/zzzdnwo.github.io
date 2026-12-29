@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const routes = require('../../src/data/routes.json');
+const messages = require('./messages');
 
 test('기본 주소와 404는 앱이나 프로필을 불러오지 않는다', async ({ page }) => {
   const scripts = [];
@@ -16,7 +17,8 @@ test('기본 주소와 404는 앱이나 프로필을 불러오지 않는다', as
   expect(scripts).toEqual([]);
 });
 
-for (const { portfolio, job } of Object.values(routes)) {
+for (const { portfolio, job, locale } of Object.values(routes)) {
+  const { navigation, shortcuts } = messages[locale];
   test(`${job} 상단과 작업 메뉴는 같은 항목을 가리키고 제목을 가리지 않는다`, async ({ page }) => {
     await page.goto(portfolio);
     expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
@@ -27,7 +29,7 @@ for (const { portfolio, job } of Object.values(routes)) {
     await page.locator('.work_nav').waitFor();
     await page.evaluate(() => document.fonts.ready);
     const header = page.locator('.gnb');
-    const work = page.getByRole('navigation', { name: '작업 기록 탐색' });
+    const work = page.getByRole('navigation', { name: navigation.work });
     const current = '[aria-current="location"]';
     await header.getByRole('button', { name: 'Contact' }).click();
     await expect(header.locator(current)).toHaveText('Contact');
@@ -50,7 +52,7 @@ for (const { portfolio, job } of Object.values(routes)) {
     });
     await expect(header.locator(current)).toHaveText('Tech Stack');
     await expect(work.locator(current)).toHaveText('Tech Stack');
-    await page.getByRole('button', { name: '맨 위로 이동' }).click();
+    await page.getByRole('button', { name: shortcuts.top }).click();
     await expect(header.locator(current)).toHaveText('Main');
     await expect(page.locator('.three_background')).toHaveCount(0);
   });

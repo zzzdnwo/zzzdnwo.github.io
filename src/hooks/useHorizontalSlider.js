@@ -58,5 +58,5 @@ export default function useHorizontalSlider({ enabled, itemCount }) {
     };
   }, [enabled, itemCount]);
 
-  return { goToNext, goToPrevious, index, scrollToIndex, sliderRef };
+  return { goToNext, goToPrevious, index, sliderRef };
 }

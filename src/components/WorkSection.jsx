@@ -4,10 +4,12 @@ import Carousel from './Carousel';
 import ExperienceCard from './ExperienceCard';
 import ProjectCard from './ProjectCard';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
+import { useLocale } from '../locales/LocaleContext';
 
 export default function WorkSection({
   profile, isMobile, refs, activeSection, onNavigate, onOpen, onPreload,
 }) {
+  const { navigation, carousel } = useLocale().messages;
   const { stacks, projects, experiences } = profile;
   const stackAniRef = useRevealOnScroll({ threshold: 0.06 });
   const projectAniRef = useRevealOnScroll({ threshold: 0.06 });
@@ -15,7 +17,7 @@ export default function WorkSection({
 
   return (
     <section className="work">
-      <nav className="work_nav" aria-label="작업 기록 탐색">
+      <nav className="work_nav" aria-label={navigation.work}>
         {workItems.map(({ id, label }) => (
           <Button
             key={id}
@@ -49,7 +51,7 @@ export default function WorkSection({
           <div className="project_ani" ref={projectAniRef}>
             <Carousel
               className="project_slider_wrap"
-              label="프로젝트"
+              label={carousel.projects}
               isMobile={isMobile}
               items={projects}
               renderItem={project => (
@@ -64,7 +66,7 @@ export default function WorkSection({
             <Carousel
               className="exp_slider_wrap"
               listClassName="exp_list"
-              label="경력"
+              label={carousel.experiences}
               isMobile={isMobile}
               items={experiences}
               renderItem={experience => <ExperienceCard key={experience.id} experience={experience} />}

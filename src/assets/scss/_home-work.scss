@@ -42,7 +42,7 @@
           .stack_title {
             font-size: 2rem;
             font-weight: bold;
-            letter-spacing: -0.06rem;
+            letter-spacing: var(--tracking, -0.06rem);
             color: #fff;
           }
           .stack_skill {
@@ -57,7 +57,7 @@
               padding: 0 1.4rem;
               font-size: 1.7em;
               font-weight: 600;
-              letter-spacing: -0.06rem;
+              letter-spacing: var(--tracking, -0.06rem);
               color: #fff;
               border-radius: 0.6rem;
             }
@@ -133,7 +133,7 @@
                   color: #fff;
                   font-size: 1.2rem;
                   font-weight: 400;
-                  letter-spacing: -0.06rem;
+                  letter-spacing: var(--tracking, -0.06rem);
                   padding: 0.4rem 0.8rem;
                   border-radius: 0.5rem;
                   margin-right: 0.6rem;
@@ -407,7 +407,7 @@
       .exp_slider_wrap { display: flow-root; position: relative; }
       .arrow {
         position: absolute;
-        top: calc(50% - 1.6rem);
+        top: 50%;
         transform: translateY(-50%);
         width: 3.6rem;
         height: 3.6rem;
@@ -427,30 +427,6 @@
           background-size: 1.4rem;
         }
       }
-
-      .dots {
-        display: flex;
-        justify-content: center;
-        button {
-          display: grid;
-          place-items: center;
-          width: 3.2rem;
-          height: 3.2rem;
-          border-radius: 50%;
-          &::before {
-            content: '';
-            width: 0.7rem;
-            height: 0.7rem;
-            border-radius: 50%;
-            background: #858585;
-            @media (prefers-reduced-motion: no-preference) {
-              transition: transform 200ms, background-color 200ms;
-            }
-          }
-          &.on::before { background: #fff; transform: scale(1.4); }
-          &:focus-visible { outline-offset: -0.6rem; }
-        }
-      }
       .stack_cont {
         padding-top: 10rem;
         .stack_list {
@@ -463,7 +439,7 @@
                 padding: 0 1.2rem;
                 font-size: 1.5em;
                 font-weight: 600;
-                letter-spacing: -0.1rem;
+                letter-spacing: var(--tracking, -0.1rem);
                 color: #fff;
                 border-radius: 0.6rem;
               }

@@ -15,12 +15,13 @@ import useClipboard from '../hooks/useClipboard';
 import useNearViewport from '../hooks/useNearViewport';
 import usePageNavigation from '../hooks/usePageNavigation';
 import useProfile from '../hooks/useProfile';
-import lazyWithPreload from '../utils/lazyWithPreload';
+import { useLocale } from '../locales/LocaleContext';
+import withLocale from '../locales/withLocale';
 
-const ProjectDetail = lazyWithPreload(() => import('../components/ProjectDetail'));
-
-export default function Home({ profileId, job, isMobile }) {
-  const profile = useProfile(profileId, '포트폴리오');
+function Home({ profileId, job, isMobile }) {
+  const profile = useProfile(profileId, 'portfolio');
+  const { messages, ProjectDetail } = useLocale();
+  const { shortcuts } = messages;
   const [activeProject, setActiveProject] = useState(null);
   const closeProject = useCallback(() => setActiveProject(null), []);
   const { copy, status: copyStatus } = useClipboard();
@@ -32,17 +33,18 @@ export default function Home({ profileId, job, isMobile }) {
   const nearProjects = useNearViewport(refs.project);
   useEffect(() => {
     if (nearProjects) ProjectDetail.preload();
-  }, [nearProjects]);
+  }, [nearProjects, ProjectDetail]);
 
   return (
     <>
       <HeaderNavigation
+        profile={profile}
         activeSection={activeSection}
         gnbTheme={gnbTheme}
         showGnb={showGnb}
         onNavigate={scrollToSection}
       />
-      <AboutSection aboutRef={refs.about} job={job} qnaList={profile.qnaList} />
+      <AboutSection aboutRef={refs.about} job={job} profile={profile} />
       <WorkSection
         profile={profile}
         isMobile={isMobile}
@@ -54,29 +56,31 @@ export default function Home({ profileId, job, isMobile }) {
       />
       <ContactSection contactRef={refs.contact} copyStatus={copyStatus} onCopy={copyEmail} />
       <div className="floating">
-        <div className="resume">
-          <Button id="goResume" to={profile.resume} target="_blank" aria-label="이력서 열기">
+        <div className="resume" data-tip={shortcuts.resumeTip}>
+          <Button id="goResume" to={profile.resume} target="_blank" aria-label={shortcuts.resume}>
             <img width="20" height="20" src={require('../assets/images/icon_resume.png')} alt="" />
           </Button>
         </div>
-        <div className="copyMail">
-          <Button id="copyMail" onClick={copyEmail} aria-label="메일 주소 복사" aria-describedby="copy-feedback">
+        <div className="copyMail" data-tip={shortcuts.mailTip}>
+          <Button id="copyMail" onClick={copyEmail} aria-label={shortcuts.mail} aria-describedby="copy-feedback">
             <img width="20" height="20" src={require('../assets/images/icon_mail.png')} alt="" />
           </Button>
         </div>
         <div className="goTop">
-          <Button id="goTop" onClick={() => scrollToSection('main')} aria-label="맨 위로 이동">
+          <Button id="goTop" onClick={() => scrollToSection('main')} aria-label={shortcuts.top}>
             <img width="20" height="20" src={require('../assets/images/icon_goTop.png')} alt="" />
           </Button>
         </div>
       </div>
       <Modal isOpen={!!activeProject} onClose={closeProject} project={activeProject}>
-        <ErrorBoundary>
+        <ErrorBoundary fallback={<div role="alert">{messages.error}</div>}>
           <Suspense fallback={<div className="modal-loading" />}>
-            {activeProject && <ProjectDetail project={activeProject} />}
+            {activeProject && <ProjectDetail projectId={activeProject.id} project={activeProject} />}
           </Suspense>
         </ErrorBoundary>
       </Modal>
     </>
   );
 }
+
+export default withLocale(Home);

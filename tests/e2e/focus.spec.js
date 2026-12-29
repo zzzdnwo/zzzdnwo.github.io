@@ -35,6 +35,22 @@ test('마우스로 누른 버튼에는 테두리가 나타나지 않는다', asy
   await expect(mail).toHaveCSS('outline-style', 'none');
 });
 
+test('이력서 메뉴로 이동한 섹션에는 테두리가 나타나지 않고 키보드 탐색은 그 위치에서 이어진다', async ({ page }) => {
+  await page.goto(frontend.resume);
+  const links = page.locator('.resume_nav a');
+  await links.first().waitFor();
+  for (let index = 0; index < await links.count(); index++) {
+    await links.nth(index).press('Enter');
+    const target = page.locator(await links.nth(index).getAttribute('href'));
+    await expect(target).toBeFocused();
+    await expect(target).toHaveCSS('outline-style', 'none');
+  }
+  await links.nth(3).press('Enter');
+  await expect(page.locator('#projects')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.preview_toggle').first()).toBeFocused();
+});
+
 test('모바일 카드의 테두리가 가로 스크롤 영역에서 잘리지 않는다', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto(frontend.portfolio);

@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useLocale } from '../locales/LocaleContext';
 
 const getParts = screen => screen.parts ?? [screen.src];
 
 export default function ViewerImage({ screen, nextScreen }) {
+  const { viewer } = useLocale().messages;
   const [status, setStatus] = useState('loading');
   const { label, thumbnail, width, height } = screen;
   const ready = status === 'ready';
@@ -22,16 +24,16 @@ export default function ViewerImage({ screen, nextScreen }) {
       style={ready ? undefined : { backgroundImage: `url("${thumbnail}")` }}
     >
       {status === 'loading' && (
-        <p className="viewer_loading" role="status"><span className="sr-only">이미지를 불러오는 중입니다.</span></p>
+        <p className="viewer_loading" role="status"><span className="sr-only">{viewer.loading}</span></p>
       )}
       {status === 'error' && (
-        <p className="viewer_error" role="alert">이미지를 불러오지 못했습니다.</p>
+        <p className="viewer_error" role="alert">{viewer.error}</p>
       )}
       {status !== 'error' && parts.map((src, index) => (
         <img
           key={src}
           src={src}
-          alt={index === 0 ? `${label} 확대 이미지` : ''}
+          alt={index === 0 ? viewer.image(label) : ''}
           width={width}
           height={height}
           style={width && { width: `min(var(--viewer-width), ${width}px)` }}

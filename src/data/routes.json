@@ -1,13 +1,23 @@
 {
   "frontend": {
+    "locale": "ko",
     "job": "프론트엔드 개발자",
     "portfolio": "/portfolio",
-    "resume": "/resume"
+    "resume": "/resume",
+    "translation": "frontendEn"
   },
   "publisher": {
+    "locale": "ko",
     "job": "웹퍼블리셔",
     "showJob": true,
     "portfolio": "/publisher",
     "resume": "/publisher/resume"
+  },
+  "frontendEn": {
+    "locale": "en",
+    "job": "Frontend Developer",
+    "portfolio": "/en/portfolio",
+    "resume": "/en/resume",
+    "translation": "frontend"
   }
 }

@@ -11,11 +11,15 @@ export default function usePageNavigation() {
 
   useEffect(() => {
     let lastY = window.scrollY;
+    let lastHeight = document.documentElement.scrollHeight;
 
     function update() {
       const y = window.scrollY;
-      if (y !== lastY) setShowGnb(y <= 0 || y < lastY);
+      const height = document.documentElement.scrollHeight;
+      // 언어를 바꿔 글 길이가 달라지면 읽던 위치로 다시 맞추므로, 직접 스크롤한 것으로 보지 않는다.
+      if (y !== lastY && height === lastHeight) setShowGnb(y <= 0 || y < lastY);
       lastY = y;
+      lastHeight = height;
 
       // 짧은 연락처 영역은 페이지 끝에서도 기준선에 닿지 않을 수 있습니다.
       const atEnd = y > 0 && isAtPageEnd();

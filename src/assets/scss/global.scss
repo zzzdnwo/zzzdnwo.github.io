@@ -14,7 +14,9 @@ button, input, textarea, select { font-family: inherit; }
   white-space: nowrap;
 }
 
-html{font-size: 10px; letter-spacing: -1px;}
+// 자간은 한글에 맞춰 좁게 둔다. 영어는 글자가 붙어 보이지 않도록 --tracking으로 화면 전체의 자간을 넓힌다.
+html{font-size: 10px; letter-spacing: var(--tracking, -1px);}
+html:lang(en) { --tracking: -0.01em; }
 
 body {
   --body-font: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
@@ -47,6 +49,9 @@ body {
 }
 // 모서리가 각진 글자 버튼에서도 테두리를 부드럽게 한다. 요소에 지정한 모서리가 있으면 그대로 따른다.
 :where(button, a):where(:focus-visible) { border-radius: 0.4rem; }
+
+// 메뉴로 이동한 섹션처럼 코드로만 포커스를 옮기는 영역에는 테두리를 그리지 않는다.
+[tabindex='-1']:focus { outline: none; }
 
 button{border: none; outline: none; cursor: pointer; padding: 0; user-select: none; background: transparent;}
 

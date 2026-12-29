@@ -1,0 +1,67 @@
+@use 'breakpoints' as *;
+
+.language {
+  // 배경에 맞춰 화면별로 바꾸는 색. current는 지금 보고 있는 언어다.
+  --language-color: #b4b9c4;
+  --language-current: #fff;
+  display: flex;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 3.2rem;
+    height: 2.8rem;
+    color: var(--language-color);
+    &:hover, &[aria-current] { color: var(--language-current); }
+    &[aria-current] { font-weight: 700; }
+    & + a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 1px;
+      height: 1.1rem;
+      background: currentColor;
+      opacity: 0.5;
+    }
+  }
+}
+
+.mainCont {
+  .gnb .right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    // 언어 링크만큼 메뉴가 왼쪽으로 밀리지 않게 자리를 차지하지 않도록 한다.
+    .language { margin-left: -7.6rem; }
+  }
+  .gnb.light .language {
+    --language-color: #5c5c5c;
+    --language-current: #121212;
+  }
+  .language.on_hero { display: none; }
+
+  // 여유 공간이 없는 너비에서는 자리를 내주고 메뉴 간격을 줄인다.
+  @media screen and (max-width: 896px) {
+    .gnb .right .language { margin-left: 0; }
+    .gnb .gnb_inner:has(.language) .menu { gap: 2.8rem; }
+  }
+
+  @media screen and (max-width: $mobile) {
+    .gnbInitWrap { left: 0; width: 100%; }
+    .language.on_hero {
+      display: flex;
+      position: absolute;
+      top: 1.6rem;
+      right: 1.6rem;
+      padding: 0 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1rem;
+      background: rgba(32, 34, 39, 0.76);
+      a { min-width: 4rem; height: 3.6rem; }
+    }
+  }
+}

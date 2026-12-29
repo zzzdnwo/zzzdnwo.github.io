@@ -3,31 +3,31 @@
 @use '../font';
 @use '../breakpoints' as *;
 
-.resumeCont{ width: 100%; display: flex; justify-content: center; background: #f1f2f3;
-  main{ width: 100%; max-width: $laptop-min; background: #fff;
-    &>div{padding: 6rem; background: #fff;
-      &.resume_header{ display: flex; justify-content: start; padding-bottom: 3.2rem;
+.resumeCont{ width: 100%; display: flex; justify-content: center; background: var(--dark-page, #f1f2f3); color: var(--dark-text, #000);
+  main{ width: 100%; max-width: $laptop-min; background: var(--dark-surface, #fff);
+    &>div{padding: 6rem; background: var(--dark-surface, #fff);
+      &.resume_header{ position: relative; z-index: 6; display: flex; justify-content: start; padding-bottom: 3.2rem;
         .resume_profile{ display: flex; flex-flow: column; justify-content: center; align-items: start; gap: 1.2rem;
-          .profile_job{ font-size: 2.4rem; color: #000;}
+          .profile_job{ font-size: 2.4rem;}
           .profile_name{ font-size: 4.0rem; font-weight: bold; margin-left: -0.2rem; overflow: hidden;
             span { display: block; }
           }
-          .profile_mail{ font-size: 1.3rem; font-weight: 400; letter-spacing: -0.04rem; color: #666; -webkit-user-select: text; user-select: text;}
+          .profile_mail{ font-size: 1.3rem; font-weight: 400; letter-spacing: -0.04rem; color: var(--dark-muted, #666); -webkit-user-select: text; user-select: text;}
         }
       }
-      &.resume_content{ padding-top: 4rem; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -0.5px; word-break: keep-all;
+      &.resume_content{ padding-top: 4rem; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: var(--tracking, -0.5px); word-break: keep-all;
         section{padding: 0 0 7.2rem 0; display: flex; gap: 0 6rem; scroll-margin-top: 8rem;
-          .section_title{ font-size: 1.4rem; font-weight: 600; color: #626b79; width: 12rem;}
+          .section_title{ font-size: 1.4rem; font-weight: 600; color: var(--dark-muted, #626b79); width: 12rem;}
           .section_content{width: calc(100% - 18rem);}
           &.introduce{
             .section_content{ display: flex; flex-flow: column; gap: 0.6rem 0;
               h3{ font-weight: bold; font-size: 1.125em; line-height: 1.5; text-wrap: balance;}
-              p{ margin: 0.4rem 0; line-height: 1.7; color: #323844;}
+              p{ margin: 0.4rem 0; line-height: 1.7; color: var(--dark-soft, #323844);}
             }            
           }
           &.skill{
             .skill_list{ display: flex; gap: 0.8rem; flex-wrap: wrap;
-              li{font-size: 1.5rem; font-weight: 500; line-height: 1; color: #222; padding: 1rem 1.6rem; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 10rem; }
+              li{font-size: 1.5rem; font-weight: 500; line-height: 1; color: var(--dark-text, #222); padding: 1rem 1.6rem; display: flex; align-items: center; justify-content: center; border: 1px solid var(--dark-border, #ddd); border-radius: 10rem; }
             }
           }
           &.career{
@@ -49,7 +49,7 @@
                 padding-bottom: 3.2rem;
                 &::after {
                   height: 100%;
-                  background: linear-gradient(#749bf0, #cbd5e1) center / 2px 100% no-repeat;
+                  background: linear-gradient(var(--dark-career-start, #749bf0), var(--dark-border, #cbd5e1)) center / 2px 100% no-repeat;
                   transform-origin: top;
                 }
               }
@@ -57,35 +57,35 @@
                 z-index: 1;
                 height: var(--marker-size);
                 translate: 0 -50%;
-                border: 2px solid #95a4ba;
+                border: 2px solid var(--dark-marker, #95a4ba);
                 border-radius: 50%;
-                background: #fff;
+                background: var(--dark-surface, #fff);
               }
               &[data-current]::before {
                 background: var(--resume-accent);
                 border-color: var(--resume-accent);
-                box-shadow: 0 0 0 4px #e8f0ff;
+                box-shadow: 0 0 0 4px var(--dark-tint, #e8f0ff);
               }
               dt{display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1rem; font-size: 1.8rem; font-weight: 700;}
-              .career_department{font-size: 1.4rem; font-weight: 500; color: #555;}
-              dd{margin: 0.4rem 0 0; font-size: 1.4rem; color: #666; letter-spacing: 0; font-variant-numeric: tabular-nums;}
+              .career_department{font-size: 1.4rem; font-weight: 500; color: var(--dark-soft, #555);}
+              dd{margin: 0.4rem 0 0; font-size: 1.4rem; color: var(--dark-muted, #666); letter-spacing: 0; font-variant-numeric: tabular-nums;}
             }
           }
           &.project{ margin-top: 0.4rem;
             .project_list{ display: flex; flex-flow: column; gap: 12rem 0; margin-top: 2.1rem;
               .project_item{
                 .project_name{font-size: 1.8rem; font-weight: bold; position: relative;
-                  &::before{content: ''; position: absolute; left: 0; top: -2rem; display: block; width: 2.5rem; height: 0.3rem; background: #b6b6b6;}
+                  &::before{content: ''; position: absolute; left: 0; top: -2rem; display: block; width: 2.5rem; height: 0.3rem; background: var(--dark-marker, #b6b6b6);}
                 }
-                .project_period{margin: 0.4rem 0; font-size: 1.3rem; color: #626b79;}
-                .project_result{margin: 1.2rem 0 0 0; font-size: 1.5rem; font-weight: 600; color: #454545;}
-                hr{display: block; height: 0.1rem; background: transparent; border-bottom: 0.1rem solid #dcdcdc; margin: 2.4rem 0;}
+                .project_period{margin: 0.4rem 0; font-size: 1.3rem; color: var(--dark-muted, #626b79);}
+                .project_result{margin: 1.2rem 0 0 0; font-size: 1.5rem; font-weight: 600; color: var(--dark-soft, #454545);}
+                hr{display: block; height: 0.1rem; background: transparent; border-bottom: 0.1rem solid var(--dark-line, #dcdcdc); margin: 2.4rem 0;}
                 .project_role{display: flex; flex-flow: column; gap: 2.0rem 0;
                   &>li{
                     span{display: block; font-size: 1.5rem; font-weight: 500; margin-bottom: 0.3rem;}
-                    ul{ display: flex; flex-flow: column; gap: 0.2rem 0; font-size: 1.4rem; color: #444;
+                    ul{ display: flex; flex-flow: column; gap: 0.2rem 0; font-size: 1.4rem; color: var(--dark-soft, #444);
                         li{ padding-left: 1.9rem; position: relative; word-break: keep-all;
-                            &::before{content: ''; display: block; position: absolute; left: 1rem; top: 1rem; width: 0.4rem; height: 0.4rem; background: #000; border-radius: 50%;}
+                            &::before{content: ''; display: block; position: absolute; left: 1rem; top: 1rem; width: 0.4rem; height: 0.4rem; background: var(--dark-soft, #000); border-radius: 50%;}
                         }
                     }
                   }
@@ -97,8 +97,8 @@
             .cert_list{ display: flex; flex-flow: column; gap: 2rem 0;
               li{ display: flex; flex-flow: column; gap: 0.2rem 0;
                 .cert_name{font-size: 1.8rem; font-weight: bold;}
-                .cert_agency{font-size: 1.3rem; color: #666;}
-                .cert_date{font-size: 1.3rem; font-weight: 500; color: #555; margin-top: 0.4rem;}
+                .cert_agency{font-size: 1.3rem; color: var(--dark-muted, #666);}
+                .cert_date{font-size: 1.3rem; font-weight: 500; color: var(--dark-soft, #555); margin-top: 0.4rem;}
               }
             }
           }
@@ -112,9 +112,9 @@
                   gap: 1rem;
                   font-size: 1.5rem;
                   padding: 1rem 2rem;
-                  border: 1px solid #e4e8ef;
+                  border: 1px solid var(--dark-line, #e4e8ef);
                   border-radius: 0.6rem;
-                  background: linear-gradient(#eaf1ff, #eaf1ff) left center / 0% 100% no-repeat #f8f9fa;
+                  background: linear-gradient(var(--dark-tint, #eaf1ff), var(--dark-tint, #eaf1ff)) left center / 0% 100% no-repeat var(--dark-raised, #f8f9fa);
                   &::before {
                     content: '';
                     width: 1.6rem;
@@ -125,7 +125,7 @@
                   &:is(:hover, :focus-visible) {
                     background-size: 100% 100%;
                     color: var(--resume-accent);
-                    border-color: #b6cbf6;
+                    border-color: var(--dark-accent-border, #b6cbf6);
                   }
                 }
               }
@@ -231,9 +231,34 @@
   }
 }
 
+// iOS Safari의 상태바와 화면 끝을 당겼을 때 보이는 색
+body:has(.resumeCont) { background-color: #fff; }
+
 .resumeCont {
   --resume-accent: #275ac1;
   --focus-ring: var(--focus-on-light);
+  .resume_tools {
+    position: absolute;
+    top: 1.6rem;
+    right: min(6rem, 6.2vw);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .language {
+    --language-color: var(--dark-muted, #626b79);
+    --language-current: var(--resume-accent);
+    a { height: 3.6rem; }
+  }
+  .theme_toggle {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    color: var(--dark-muted, #626b79);
+    &:hover { color: var(--resume-accent); }
+  }
+
   .resume_nav {
     position: sticky;
     top: 0;
@@ -241,13 +266,30 @@
     display: flex;
     align-items: center;
     gap: 3.2rem;
-    margin-inline: min(6rem, 6.2vw);
-    background: #fff;
-    border-bottom: 1px solid #e4e8ef;
-    color: #596375;
+    // iOS 26 Safari는 화면 너비의 90%보다 좁은 고정 메뉴를 상태바 영역까지 이어 칠하지 않으므로,
+    // 메뉴는 전체 너비로 두고 안쪽 여백으로 글자와 선의 위치를 맞춘다.
+    --nav-inset: min(6rem, 6.2vw);
+    padding: 0 var(--nav-inset) 1px;
+    background: var(--dark-surface, #fff);
+    color: var(--dark-muted, #596375);
     font-size: 1.5rem;
     font-weight: 600;
-    letter-spacing: -0.04rem;
+    letter-spacing: var(--tracking, -0.04rem);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: auto var(--nav-inset) 0;
+      height: 1px;
+      background: var(--dark-line, #e4e8ef);
+    }
+    // 고정된 메뉴 위의 상태바 영역으로 본문이 비치지 않게 가린다. 고정되기 전에는 이력서 머리글 뒤에 있다.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 100%;
+      height: 10rem;
+      background: inherit;
+    }
     a {
       position: relative;
       display: grid;
@@ -289,7 +331,7 @@
       padding: 0 1.3rem;
       min-height: 4rem;
       border-radius: 0.8rem;
-      background: #eff4ff;
+      background: var(--dark-accent-surface, #eff4ff);
       color: var(--resume-accent);
       font-size: 1.4rem;
       font-weight: 600;
@@ -302,7 +344,7 @@
         border-width: 0 1.5px 1.5px 0;
         transform: rotate(45deg);
       }
-      &:hover, &[aria-expanded="true"] { background: #dfeaff; }
+      &:hover, &[aria-expanded="true"] { background: var(--dark-tint, #dfeaff); }
       &[aria-expanded="true"]::after { transform: translateY(0.3rem) rotate(225deg); }
     }
     .gridBox {
@@ -314,11 +356,11 @@
     }
     .screen_item {
       align-self: start;
-      color: #4c586b;
+      color: var(--dark-muted, #4c586b);
       font-size: 1.3rem;
       line-height: 1.4;
       img {
-        border: 1px solid #dce1ea;
+        border: 1px solid var(--dark-border, #dce1ea);
         border-radius: 0.7rem;
         margin-bottom: 0.7rem;
       }
@@ -327,6 +369,31 @@
         img { border-color: currentColor; box-shadow: 0 4px 12px #1833631a; }
       }
     }
+  }
+}
+
+// 색상마다 var(--dark-이름, 라이트 색)으로 적어, 어두운 색이 없으면 라이트 색을 그대로 쓴다.
+// screen에서만 정의하므로 다크 모드에서 인쇄해도 라이트 색으로 나온다.
+@media screen {
+  html:has(.resumeCont[data-theme='dark']) { color-scheme: dark; }
+  body:has(.resumeCont[data-theme='dark']) { background-color: #171b21; }
+  .resumeCont[data-theme='dark'] {
+    --dark-page: #0f1216;
+    --dark-surface: #171b21;
+    --dark-raised: #1c2129;
+    --dark-text: #e6e9ee;
+    --dark-soft: #c6cdd7;
+    --dark-muted: #a3adba;
+    --dark-line: #2c333d;
+    --dark-border: #3a434f;
+    --dark-marker: #6b7a90;
+    --dark-accent-surface: #1f2a40;
+    --dark-accent-border: #3d5687;
+    --dark-tint: #283756;
+    --dark-career-start: #5f83cf;
+    --dark-pulse: #8fb4ff3d;
+    --resume-accent: #8fb4ff;
+    --focus-ring: var(--focus-on-dark);
   }
 }
 
@@ -346,8 +413,8 @@
     @media (hover: hover) {
       .skill .skill_list.is-revealed li:hover {
         translate: 0 -3px;
-        background-color: #eff4ff;
-        border-color: #adc6fa;
+        background-color: var(--dark-accent-surface, #eff4ff);
+        border-color: var(--dark-accent-border, #adc6fa);
         color: var(--resume-accent);
       }
     }
@@ -399,7 +466,7 @@
   from { transform: scale(0); }
 }
 @keyframes resume-pulse {
-  from { box-shadow: 0 0 0 4px #275ac13d; }
+  from { box-shadow: 0 0 0 4px var(--dark-pulse, #275ac13d); }
   to { box-shadow: 0 0 0 12px #275ac100; }
 }
 @keyframes resume-line {
@@ -411,7 +478,7 @@
 
 @media print {
   .resumeCont {
-    .resume_nav, .resume_preview { display: none; }
+    .resume_nav, .resume_preview, .resume_tools { display: none; }
     &, main > div.resume_content .project_list { display: block; }
     .project_item + .project_item { margin-top: 5rem; }
     .project_role > li, .cert_list > li { break-inside: avoid; }

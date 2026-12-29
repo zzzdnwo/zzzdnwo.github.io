@@ -11,11 +11,13 @@ export default class ErrorBoundary extends React.Component {
   componentDidCatch(error, info) {
     console.error('ErrorBoundary caught', error, info);
   }
+  componentDidUpdate(previous) {
+    // 다른 주소로 이동하면 이전 주소의 오류 안내를 지운다.
+    if (this.state.hasError && previous.resetKey !== this.props.resetKey) this.setState({ hasError: false });
+  }
   render() {
     if (this.state.hasError) {
-      return this.props.fallback !== undefined
-        ? this.props.fallback
-        : <div>문제가 발생했습니다. 새로고침 해보세요.</div>;
+      return this.props.fallback;
     }
     return this.props.children;
   }

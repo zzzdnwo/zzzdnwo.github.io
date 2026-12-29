@@ -43,7 +43,7 @@
           font-size: 1.4rem;
           font-weight: 500;
           color: #d3d3d3;
-          letter-spacing: -0.04em;
+          letter-spacing: var(--tracking, -0.04em);
         }
       }
       .about_careers {
@@ -60,13 +60,13 @@
           font-weight: 600;
           line-height: 1.4;
           color: #f2f2f2;
-          letter-spacing: -0.04em;
+          letter-spacing: var(--tracking, -0.04em);
         }
         .career_department {
           font-size: 1.4rem;
           font-weight: 500;
           color: #d3d3d3;
-          letter-spacing: -0.05rem;
+          letter-spacing: var(--tracking, -0.05rem);
         }
         dd {
           margin: 0.4rem 0 0;

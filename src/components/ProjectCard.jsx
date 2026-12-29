@@ -1,7 +1,9 @@
 import { useRef } from 'react';
+import { useLocale } from '../locales/LocaleContext';
 import Button from './Button';
 
 export default function ProjectCard({ project, onOpen, onPreload }) {
+  const { messages } = useLocale();
   const startedInGap = useRef(false);
   const thumbnail = require(`../assets/images/optimized/${project.id}-card-640.webp`);
   const largeThumbnail = require(`../assets/images/optimized/${project.id}-card-1200.webp`);
@@ -46,7 +48,7 @@ export default function ProjectCard({ project, onOpen, onPreload }) {
             <span className="project_period">{project.period}</span>
           </span>
         </span>
-        <span className="sr-only">자세히 보기</span>
+        <span className="sr-only">{messages.project.open}</span>
         <span className="project_actions" aria-hidden="true">
           <span className="por">
             <span className="project_action_title">{project.title}</span>

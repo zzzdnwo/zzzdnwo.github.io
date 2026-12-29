@@ -1,13 +1,17 @@
+import { useLocale } from '../locales/LocaleContext';
+
 export default function ExperienceCard({ experience }) {
+  const labels = useLocale().messages.experience;
+
   return (
     <li>
       <table>
         <tbody>
-          <tr><th>업무명</th><td>{experience.title}</td></tr>
-          <tr><th>기간</th><td>{experience.period}</td></tr>
-          <tr><th>성과</th><td>{experience.achievement}</td></tr>
+          <tr><th>{labels.title}</th><td>{experience.title}</td></tr>
+          <tr><th>{labels.period}</th><td>{experience.period}</td></tr>
+          <tr><th>{labels.achievement}</th><td>{experience.achievement}</td></tr>
           <tr>
-            <th>역할</th>
+            <th>{labels.roles}</th>
             <td>
               <ul className="role">
                 {experience.roles.map((role) => (
@@ -20,7 +24,7 @@ export default function ExperienceCard({ experience }) {
             </td>
           </tr>
           <tr>
-            <th>기술</th>
+            <th>{labels.skills}</th>
             <td>
               <ul className="skills">
                 {experience.skills.map((skill) => <li key={skill}>{skill}</li>)}

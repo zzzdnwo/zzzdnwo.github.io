@@ -1,12 +1,16 @@
 import routes from './routes.json';
 import projects from './projects';
-import experiences, { resumeSkills } from './experiences';
+import experiences, { employmentHistory, resumeSkills } from './experiences';
 import stacks from './stacks';
 import qnaList, { publisherQuestions } from './qna';
 import publishingWork from './publishingWork';
+import certifications from './certifications';
 import prioritize from './prioritize';
 
+const person = { name: '신우재', employmentHistory, certifications };
+
 const frontend = {
+  ...person,
   ...routes.frontend,
   projects,
   experiences,
@@ -32,6 +36,7 @@ const publisherStacks = prioritize(stacks, publisherOrder).map(stack => {
 const projectOrder = publishingWork.map(work => work.id);
 const workById = new Map(publishingWork.map(work => [work.id, work]));
 const publisher = {
+  ...person,
   ...routes.publisher,
   projects: prioritize(projects, projectOrder).map(project => {
     const { experience, ...card } = workById.get(project.id) ?? {};

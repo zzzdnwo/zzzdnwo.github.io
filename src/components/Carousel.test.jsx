@@ -51,53 +51,52 @@ function setupSlider({ reduceMotion = false } = {}) {
   return { list, setLayout, setMobile };
 }
 
-test('모션 감소 설정에서는 선택 버튼과 이전 버튼 모두 애니메이션 없이 이동한다', async () => {
+const expectPosition = number => waitFor(() =>
+  expect(screen.getByRole('status')).toHaveTextContent(`프로젝트 3개 중 ${number}번째`));
+
+test('모션 감소 설정에서는 이전과 다음 버튼 모두 애니메이션 없이 이동한다', async () => {
   const { list } = setupSlider({ reduceMotion: true });
-  const last = screen.getByRole('button', { name: '마지막 카드 보기' });
-  fireEvent.click(last);
-  expect(list.scrollTo).toHaveBeenCalledWith({ left: 600, behavior: 'auto' });
+  fireEvent.click(screen.getByRole('button', { name: '다음 프로젝트' }));
+  expect(list.scrollTo).toHaveBeenCalledWith({ left: 300, behavior: 'auto' });
 
   list.scrollLeft = 600;
   fireEvent.scroll(list);
-  await waitFor(() => expect(last).toHaveAttribute('aria-current', 'true'));
+  await expectPosition(3);
   fireEvent.click(screen.getByRole('button', { name: '이전 프로젝트' }));
   expect(list.scrollTo).toHaveBeenLastCalledWith({ left: 300, behavior: 'auto' });
 });
 
-test('키보드로 양 끝에 도달하면 사라지는 화살표에서 해당 선택 버튼으로 포커스가 이동한다', async () => {
+test('키보드로 양 끝에 도달하면 사라지는 화살표에서 남은 화살표로 포커스가 이동한다', async () => {
   const { list } = setupSlider();
   const next = screen.getByRole('button', { name: '다음 프로젝트' });
   next.focus();
   list.scrollLeft = 300;
   fireEvent.scroll(list);
-  await waitFor(() => expect(screen.getByRole('button', { name: '두 번째 카드 보기' })).toHaveAttribute('aria-current', 'true'));
+  await expectPosition(2);
   expect(next).toHaveFocus();
   list.scrollLeft = 600;
   fireEvent.scroll(list);
-  await waitFor(() => expect(screen.getByRole('button', { name: '마지막 카드 보기' })).toHaveFocus());
-  screen.getByRole('button', { name: '이전 프로젝트' }).focus();
+  await waitFor(() => expect(screen.getByRole('button', { name: '이전 프로젝트' })).toHaveFocus());
   list.scrollLeft = 0;
   fireEvent.scroll(list);
-  await waitFor(() => expect(screen.getByRole('button', { name: '첫 카드 보기' })).toHaveFocus());
+  await waitFor(() => expect(screen.getByRole('button', { name: '다음 프로젝트' })).toHaveFocus());
 });
 
 test('회전으로 카드 간격이 바뀌거나 모바일로 돌아오면 현재 스크롤 위치를 기준으로 선택한다', async () => {
   const { list, setLayout, setMobile } = setupSlider();
   list.scrollLeft = 580;
   fireEvent.scroll(list);
-  const last = screen.getByRole('button', { name: '마지막 카드 보기' });
-  await waitFor(() => expect(last).toHaveAttribute('aria-current', 'true'));
+  await expectPosition(3);
 
   setLayout(80, 550);
   fireEvent(window, new Event('resize'));
-  const second = screen.getByRole('button', { name: '두 번째 카드 보기' });
-  await waitFor(() => expect(second).toHaveAttribute('aria-current', 'true'));
+  await expectPosition(2);
 
   setMobile(false);
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
   expect(screen.getAllByRole('listitem')).toHaveLength(items.length);
   list.scrollLeft = 0;
   setMobile(true);
-  expect(screen.getByRole('button', { name: '첫 카드 보기' })).toHaveAttribute('aria-current', 'true');
+  await expectPosition(1);
   expect(screen.queryByRole('button', { name: '이전 프로젝트' })).not.toBeInTheDocument();
 });

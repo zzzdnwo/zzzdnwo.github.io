@@ -129,7 +129,7 @@
         font-size: 1.2rem;
         color: #fff;
         line-height: 1;
-        letter-spacing: -0.04rem;
+        letter-spacing: var(--tracking, -0.04rem);
         background: rgba(35, 35, 35, 0.8);
         padding: 0.6rem 1rem;
         display: flex;
@@ -144,8 +144,7 @@
         transform: translateY(-50%);
       }
       &.goTop::before { display: none; }
-      &.copyMail::before { content: '메일복사'; }
-      &.resume::before { content: '이력서이동'; }
+      &[data-tip]::before { content: attr(data-tip); }
     }
   }
   :is(button, a) {

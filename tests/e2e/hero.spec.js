@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
-const { frontend, publisher } = require('../../src/data/routes.json');
+const routes = require('../../src/data/routes.json');
 
-for (const profile of [frontend, publisher]) {
+for (const profile of Object.values(routes)) {
   test(`${profile.job} PC에서 제목이 첫 프레임부터 잘리지 않고 보인다`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // 브라우저 속도에 따라 검사 시점이 달라지지 않도록 제목 모션만 시작점에서 멈춘다.
@@ -73,7 +73,7 @@ test('모션이 켜져 있어도 WebGL 2 초기화에 실패하면 배경과 탐
       return getContext.call(this, type, ...args);
     };
   });
-  await page.goto(frontend.portfolio);
+  await page.goto(routes.frontend.portfolio);
   await page.waitForFunction(() => window.webglAttempted);
   await expect(page.locator('.three_background')).toHaveCount(0);
   await expect(page.locator('.main_bg')).toBeVisible();

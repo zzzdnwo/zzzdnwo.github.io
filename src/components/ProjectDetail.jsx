@@ -1,11 +1,11 @@
 import React from 'react';
 import ProjectAccordion from './ProjectAccordion';
 import ProjectGallery from './ProjectGallery';
-import projectDetails from '../data/projectDetails';
 import prioritize from '../data/prioritize';
+import { useLocale } from '../locales/LocaleContext';
 
-export default function ProjectDetail({ project }) {
-  const detail = projectDetails[project.id];
+export default function ProjectDetail({ project, detail }) {
+  const messages = useLocale().messages.project;
   const sections = detail.sections.map(section => ({
     ...section,
     items: prioritize(section.items, project.focus),
@@ -25,14 +25,14 @@ export default function ProjectDetail({ project }) {
       </h2>
 
       <section>
-        <h3>📍 프로젝트 설명</h3>
+        <h3>📍 {messages.description}</h3>
         <ul>
           {detail.description.map((item) => <li key={item}>{item}</li>)}
         </ul>
       </section>
 
       <section className="skillCont">
-        <h3>🛠️ 기술 스택</h3>
+        <h3>🛠️ {messages.stacks}</h3>
         <div className="flexBox">
           {detail.stacks.map((item) => (
             <span key={item.name} className={`item ${item.category}`}>{item.name}</span>

@@ -1,12 +1,14 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import useDialog from '../hooks/useDialog';
 import useSwipe from '../hooks/useSwipe';
+import { useLocale } from '../locales/LocaleContext';
 import { prefersReducedMotion } from '../utils/motion';
 import Button from './Button';
 import ViewerImage from './ViewerImage';
 import '../assets/scss/_image-modal.scss';
 
 export default function ImageModal({ images, selectedIndex, setSelectedIndex }) {
+  const { viewer } = useLocale().messages;
   const contentRef = useRef(null);
   const activeImage = images[selectedIndex];
   const close = useCallback(() => setSelectedIndex(null), [setSelectedIndex]);
@@ -52,10 +54,10 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
         className="modal_contents_arrowWrap"
         role="dialog"
         aria-modal="true"
-        aria-label={`${activeImage.label} 확대 보기`}
+        aria-label={viewer.dialog(activeImage.label)}
       >
         <div className="image_modal_content" ref={contentRef}>
-          <Button className="btn_modalClose" onClick={close} aria-label="확대 화면 닫기">
+          <Button className="btn_modalClose" onClick={close} aria-label={viewer.close}>
             ✕
           </Button>
           {activeImage.isVideo ? (
@@ -63,7 +65,7 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
               key={activeImage.src}
               src={activeImage.src}
               poster={activeImage.thumbnail}
-              aria-label={`${activeImage.label} 영상`}
+              aria-label={viewer.video(activeImage.label)}
               controls
               playsInline
               muted
@@ -79,12 +81,12 @@ export default function ImageModal({ images, selectedIndex, setSelectedIndex }) 
           )}
         </div>
 
-        <Button className="btn_prev" onClick={selectPrevious} aria-label="이전 작업 화면" />
+        <Button className="btn_prev" onClick={selectPrevious} aria-label={viewer.previous} />
         <p className="image_caption" aria-live="polite">
           <span className="image_label">{activeImage.label}</span>
           <span className="image_count">{selectedIndex + 1} / {images.length}</span>
         </p>
-        <Button className="btn_next" onClick={selectNext} aria-label="다음 작업 화면" />
+        <Button className="btn_next" onClick={selectNext} aria-label={viewer.next} />
       </div>
     </div>
   );

@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import '../assets/scss/modal.scss';
 import useDialog from '../hooks/useDialog';
+import { useLocale } from '../locales/LocaleContext';
 import Button from './Button';
 
 export default function Modal({ isOpen, onClose, children, project }) {
   // 열자마자 방향키와 PageDown으로 읽을 수 있도록 스크롤되는 본문에 포커스를 둔다.
   const bodyRef = useRef(null);
+  const messages = useLocale().messages.project;
   const dialogRef = useDialog({ isOpen, onClose, initialFocusRef: bodyRef });
 
   if (!isOpen) return null;
@@ -39,19 +41,19 @@ export default function Modal({ isOpen, onClose, children, project }) {
           <div className="modal_body" ref={bodyRef} tabIndex={-1}>{children}</div>
         </div>
         <div className="modal_snb">
-          <Button className="btn_modalClose" onClick={onClose}>모달 닫기</Button>
+          <Button className="btn_modalClose" onClick={onClose}>{messages.close}</Button>
           {project?.goUrl && (
             <div className="btnWrap">
               <Button
                 className="btn_modalGo"
-                aria-label={`${project.title} 사이트 열기 (새 탭)`}
+                aria-label={messages.openSite(project.title)}
                 onClick={onClose}
                 href={project.goUrl}
                 target="_blank"
               >
-                사이트 열기
+                {messages.site}
               </Button>
-              <p className="btn_text">링크 이동</p>
+              <p className="btn_text">{messages.link}</p>
             </div>
           )}
         </div>

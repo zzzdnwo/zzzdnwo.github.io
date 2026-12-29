@@ -130,39 +130,36 @@ test('IntersectionObserver가 없어도 인터뷰, 프로젝트, 경력이 표�
   }
 });
 
-test.each(['프로젝트', '경력'])('모바일 %s 이동 시 해당 목록의 선택 표시와 화살표만 바뀐다', async label => {
+test.each(['프로젝트', '경력'])('모바일 %s 이동 시 해당 목록의 위치 안내와 화살표만 바뀐다', async label => {
   useMediaQuery.mockImplementation(query => query === '(max-width: 768px)');
   renderPage('/portfolio');
-  await screen.findByLabelText(`${label} 슬라이드 선택`);
+  await screen.findByRole('button', { name: `다음 ${label}` });
   const cardRole = label === '프로젝트' ? 'button' : 'table';
   const slider = screen.getAllByRole('list').find(list =>
     list.classList.contains('slider') && within(list).queryAllByRole(cardRole).length > 0
   );
   const cards = within(slider).getAllByRole('listitem').filter(item => within(item).queryByRole(cardRole));
-  const dots = within(screen.getByLabelText(`${label} 슬라이드 선택`)).getAllByRole('button');
+  const getPosition = name => screen.getAllByRole('status').find(status => status.textContent.startsWith(name)).textContent;
   const other = label === '프로젝트' ? '경력' : '프로젝트';
-  const otherDots = within(screen.getByLabelText(`${other} 슬라이드 선택`)).getAllByRole('button');
+  const otherPosition = getPosition(other);
   // jsdom에는 레이아웃이 없으므로 카드 간격과 부모 기준의 시작 위치를 지정합니다.
   cards.forEach((item, index) => {
     Object.defineProperty(item, 'offsetLeft', { value: 20 + 320 * index });
   });
   slider.scrollTo = jest.fn();
-  const first = dots[0];
-  const last = dots[dots.length - 1];
   fireEvent.click(screen.getByRole('button', { name: `다음 ${label}` }));
   expect(slider.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ left: 320 }));
 
   // Shift+Tab 등으로 마지막 카드로 이동한 경우 scrollend 없이도 동기화됩니다.
   slider.scrollLeft = 320 * (cards.length - 1);
   fireEvent.scroll(slider);
-  await waitFor(() => expect(last).toHaveAttribute('aria-current', 'true'));
+  await waitFor(() => expect(getPosition(label)).toBe(`${label} ${cards.length}개 중 ${cards.length}번째`));
   expect(screen.queryByRole('button', { name: `다음 ${label}` })).not.toBeInTheDocument();
-  expect(first).not.toHaveAttribute('aria-current');
-  expect(otherDots[0]).toHaveAttribute('aria-current', 'true');
+  expect(getPosition(other)).toBe(otherPosition);
 
   slider.scrollLeft = 0;
   fireEvent(slider, new Event('scrollend'));
-  await waitFor(() => expect(first).toHaveAttribute('aria-current', 'true'));
+  await waitFor(() => expect(getPosition(label)).toBe(`${label} ${cards.length}개 중 1번째`));
   expect(screen.queryByRole('button', { name: `이전 ${label}` })).not.toBeInTheDocument();
 });
 
