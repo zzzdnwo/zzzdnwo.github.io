@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'hover' as *;
 
 .language {
   // 배경에 맞춰 화면별로 바꾸는 색. current는 지금 보고 있는 언어다.
@@ -16,8 +17,8 @@
     min-width: 3.2rem;
     height: 2.8rem;
     color: var(--language-color);
-    &:hover, &[aria-current] { color: var(--language-current); }
-    &[aria-current] { font-weight: 700; }
+    &[aria-current] { color: var(--language-current); font-weight: 700; }
+    @include hover { color: var(--language-current); }
     & + a::before {
       content: '';
       position: absolute;

@@ -13,7 +13,8 @@ require('@babel/register')({
   plugins: ['@babel/plugin-transform-modules-commonjs'],
   cache: false,
 });
-const App = require('../src/App').default;
+const { default: App, notices } = require('../src/App');
+const { storageKey } = require('../src/hooks/useTheme');
 
 const build = path.resolve(__dirname, '../build');
 const template = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
@@ -54,6 +55,32 @@ function portfolioTemplate(route) {
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
 }
 
+// 이력서 파일은 앱 스크립트를 실행한 뒤에야 요청하므로, 빌드 결과에서 찾아 HTML을 읽을 때 함께 받게 한다.
+const mainScript = fs.readFileSync(path.join(build, files['main.js']), 'utf8');
+function getResumeFiles(locale) {
+  const loader = mainScript.match(new RegExp(`\\b${locale}:\\(\\)=>(.+?)\\.then\\(`))?.[1] ?? '';
+  const localeFiles = [...loader.matchAll(/\.e\((\d+)\)/g)]
+    .map(([, id]) => Object.values(files).find(file => file.startsWith(`/static/js/${id}.`)));
+  const list = [files['resume.css'], files['resume.js'], ...localeFiles];
+  if (!localeFiles.length || list.includes(undefined)) throw new Error('이력서에 필요한 파일을 찾지 못했습니다.');
+  return list;
+}
+
+// 저장한 선택이나 기기 설정에 맞춰, 이력서가 나타나기 전부터 같은 배경을 보여 준다.
+const loadingTheme = `<script>(function(){var t;try{t=localStorage.getItem('${storageKey}')}catch(e){}` +
+  "if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';" +
+  'document.documentElement.dataset.loadingTheme=t})()</script>';
+
+function resumeTemplate(locale) {
+  const preloads = getResumeFiles(locale)
+    .map(file => `<link rel="preload" as="${file.endsWith('.css') ? 'style' : 'script'}" href="${file}">`)
+    .join('');
+  return template
+    .replace(styleLink, () => loadingTheme + styleLink + preloads)
+    .replace('<div id="root"></div>', `<div id="root"><div class="access_notice" role="status">${notices[locale].loading}</div></div>` +
+      '<noscript><style>.access_notice{display:none}</style></noscript>');
+}
+
 const getUrl = route => `${homepage}${route}/`;
 
 // 같은 내용의 다른 언어 페이지를 서로 알려 준다.
@@ -74,7 +101,7 @@ for (const [id, profile] of Object.entries(routes)) {
     const description = key === 'resume' ? meta.getResumeDescription(profile.job) : meta.descriptions[id];
     if (!description) throw new Error(`${id}의 페이지 설명이 없습니다.`);
     const dir = path.join(build, route);
-    const page = key === 'portfolio' ? portfolioTemplate(route) : template;
+    const page = key === 'portfolio' ? portfolioTemplate(route) : resumeTemplate(profile.locale);
     const html = page
       .replace('<html lang="ko">', `<html lang="${profile.locale}">`)
       .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${meta.ogLocale}"`)

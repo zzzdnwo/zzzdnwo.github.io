@@ -1,0 +1,11 @@
+// 휴대폰에서는 누른 뒤에도 hover가 남으므로 마우스를 쓰는 기기에만 적용한다.
+@mixin hover {
+  @media (hover: hover) {
+    &:hover { @content; }
+  }
+}
+
+@mixin hover-focus {
+  &:focus-visible { @content; }
+  @include hover { @content; }
+}

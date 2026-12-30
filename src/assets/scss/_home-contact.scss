@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'hover' as *;
 
 .mainCont section.contact {
   height: 38rem;
@@ -28,7 +29,7 @@
   .contact_info p a,
   .mail_address,
   .copy_feedback span { -webkit-user-select: text; user-select: text; cursor: text; }
-  .contact_info p a { cursor: pointer; &:hover { color: #ddecff; } }
+  .contact_info p a { cursor: pointer; @include hover { color: #ddecff; } }
   .contact_contents {
     text-align: center;
     position: absolute;
@@ -75,12 +76,9 @@
           background: url('../images/icon_copy.png') center no-repeat;
           background-size: 2rem;
         }
-        // 휴대폰에서는 누른 뒤에도 hover가 남으므로 마우스를 쓰는 기기에만 적용한다.
-        @media (hover: hover) {
-          &:hover {
-            color: #ddecff;
-            .copyBtn { background-image: url('../images/icon_copy_on.png'); }
-          }
+        @include hover {
+          color: #ddecff;
+          .copyBtn { background-image: url('../images/icon_copy_on.png'); }
         }
       }
     }

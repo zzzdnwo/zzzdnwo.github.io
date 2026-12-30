@@ -8,6 +8,8 @@ async function openDetail(page, name) {
   await page.getByRole('button', { name: new RegExp(`^${name} .*자세히 보기$`) }).click();
   const detail = page.getByRole('dialog', { name, exact: true });
   await expect(detail.getByRole('heading', { level: 2 })).toBeVisible();
+  // 안내 문구는 제목에 포함하지 않는다.
+  await expect(detail.getByRole('heading', { name: '💻 작업 화면', exact: true })).toBeAttached();
   return detail;
 }
 

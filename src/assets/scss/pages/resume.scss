@@ -1,7 +1,7 @@
 @charset "utf-8";
 
-@use '../font';
 @use '../breakpoints' as *;
+@use '../hover' as *;
 
 .resumeCont{ width: 100%; display: flex; justify-content: center; background: var(--dark-page, #f1f2f3); color: var(--dark-text, #000);
   main{ width: 100%; max-width: $laptop-min; background: var(--dark-surface, #fff);
@@ -122,7 +122,7 @@
                     background: currentColor;
                     mask: url('../../images/icon_link.svg') center / contain no-repeat;
                   }
-                  &:is(:hover, :focus-visible) {
+                  @include hover-focus {
                     background-size: 100% 100%;
                     color: var(--resume-accent);
                     border-color: var(--dark-accent-border, #b6cbf6);
@@ -256,7 +256,7 @@ body:has(.resumeCont) { background-color: #fff; }
     width: 3.6rem;
     height: 3.6rem;
     color: var(--dark-muted, #626b79);
-    &:hover { color: var(--resume-accent); }
+    @include hover { color: var(--resume-accent); }
   }
 
   .resume_nav {
@@ -296,7 +296,8 @@ body:has(.resumeCont) { background-color: #fff; }
       place-items: center;
       height: 5.2rem;
       white-space: nowrap;
-      &:hover, &[aria-current] { color: var(--resume-accent); }
+      &[aria-current] { color: var(--resume-accent); }
+      @include hover { color: var(--resume-accent); }
       &[aria-current]::after {
         content: '';
         position: absolute;
@@ -344,7 +345,8 @@ body:has(.resumeCont) { background-color: #fff; }
         border-width: 0 1.5px 1.5px 0;
         transform: rotate(45deg);
       }
-      &:hover, &[aria-expanded="true"] { background: var(--dark-tint, #dfeaff); }
+      &[aria-expanded="true"] { background: var(--dark-tint, #dfeaff); }
+      @include hover { background: var(--dark-tint, #dfeaff); }
       &[aria-expanded="true"]::after { transform: translateY(0.3rem) rotate(225deg); }
     }
     .gridBox {
@@ -364,7 +366,7 @@ body:has(.resumeCont) { background-color: #fff; }
         border-radius: 0.7rem;
         margin-bottom: 0.7rem;
       }
-      &:is(:hover, :focus-visible) {
+      @include hover-focus {
         color: var(--resume-accent);
         img { border-color: currentColor; box-shadow: 0 4px 12px #1833631a; }
       }
@@ -410,8 +412,8 @@ body:has(.resumeCont) { background-color: #fff; }
       animation: resume-chip 360ms var(--reveal-ease) min(calc(var(--order) * 40ms), 720ms) backwards;
       transition: translate 180ms ease, background-color 180ms, border-color 180ms, color 180ms;
     }
-    @media (hover: hover) {
-      .skill .skill_list.is-revealed li:hover {
+    .skill .skill_list.is-revealed li {
+      @include hover {
         translate: 0 -3px;
         background-color: var(--dark-accent-surface, #eff4ff);
         border-color: var(--dark-accent-border, #adc6fa);
@@ -449,7 +451,11 @@ body:has(.resumeCont) { background-color: #fff; }
     .resume_nav a, .preview_toggle, .screen_item img, .preview_toggle::after {
       transition: color 180ms, background-color 180ms, border-color 180ms, transform 180ms;
     }
-    .screen_item:is(:hover, :focus-visible) img { transform: translateY(-3px); }
+    .screen_item {
+      @include hover-focus {
+        img { transform: translateY(-3px); }
+      }
+    }
   }
 }
 

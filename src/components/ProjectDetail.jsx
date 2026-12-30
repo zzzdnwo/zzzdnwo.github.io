@@ -14,15 +14,17 @@ export default function ProjectDetail({ project, detail }) {
 
   return (
     <article className="project_detail">
-      <h2>
-        {project.summary || detail.summary.map((line, index) => (
-          <React.Fragment key={line}>
-            {index > 0 && <br />}
-            {line}
-          </React.Fragment>
-        ))}
+      <header>
+        <h2>
+          {project.summary || detail.summary.map((line, index) => (
+            <React.Fragment key={line}>
+              {index > 0 && <br />}
+              {line}
+            </React.Fragment>
+          ))}
+        </h2>
         <hr />
-      </h2>
+      </header>
 
       <section>
         <h3>📍 {messages.description}</h3>

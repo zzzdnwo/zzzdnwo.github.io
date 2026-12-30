@@ -11,10 +11,10 @@ export default function ProjectGallery({ screens, showHeading = false }) {
     <>
       {showHeading ? (
         <section className="project_screen">
-          <h3>
-            💻 {gallery.title}
+          <hgroup>
+            <h3>💻 {gallery.title}</h3>
             <p>{gallery.guide}<br />{gallery.copyright}</p>
-          </h3>
+          </hgroup>
           {grid}
         </section>
       ) : grid}

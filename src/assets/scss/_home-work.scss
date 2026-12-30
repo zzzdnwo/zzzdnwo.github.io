@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'hover' as *;
 @use 'reveal' as *;
 @use 'skill-colors' as *;
 
@@ -20,7 +21,8 @@
       color: #999;
       line-height: 1;
       text-align: left;
-      &.on, &:hover, &:focus-visible { color: #fff; }
+      &.on { color: #fff; }
+      @include hover-focus { color: #fff; }
     }
   }
   .work_right {
@@ -150,7 +152,7 @@
             }
           }
           .project_actions { display: none; opacity: 0; }
-          &:hover {
+          @include hover {
             position: relative;
             .project_thumbnail {
               img { display: none; }
@@ -392,7 +394,7 @@
                 .project_period { font-size: 1.2rem; }
               }
             }
-            &:hover {
+            @include hover {
               position: relative;
               .project_thumbnail {
                 img { display: block; }

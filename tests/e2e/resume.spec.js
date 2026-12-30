@@ -2,6 +2,26 @@ const { test, expect } = require('@playwright/test');
 const routes = require('../../src/data/routes.json');
 const messages = require('./messages');
 
+test('이력서에서 포트폴리오로 새로고침 없이 이동하고, 뒤로 가면 보던 위치로 돌아온다', async ({ page }) => {
+  for (const { resume, portfolio } of [routes.frontend, routes.publisher]) {
+    await page.goto(resume);
+    const link = page.locator(`.url_Item a[href="${portfolio}"]`);
+    await link.scrollIntoViewIfNeeded();
+    const position = await page.evaluate(() => { window.samePage = true; return window.scrollY; });
+    expect(position).toBeGreaterThan(1000);
+
+    await link.click();
+    await expect(page.locator('.about_name')).toBeAttached();
+    await expect(page).toHaveURL(portfolio);
+    expect(await page.evaluate(() => [window.samePage, window.scrollY])).toEqual([true, 0]);
+    await expect(page.locator('.myname')).toBeInViewport();
+
+    await page.goBack();
+    await expect(link).toBeInViewport();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(position, -1);
+  }
+});
+
 test('모바일 고정 메뉴는 화면 전체 너비로 상단에 붙고 위쪽 상태바 영역까지 가린다', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto(routes.frontend.resume);

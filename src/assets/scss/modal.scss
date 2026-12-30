@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'hover' as *;
 @use 'skill-colors' as *;
 
 .modal_overlay {
@@ -105,10 +106,14 @@
             font-weight: bold;
             margin: 0 0 1.6rem 0;
             line-height: 3.2rem;
+          }
+          // 제목 아래에 안내 문구가 있는 영역
+          hgroup {
+            margin: 0 0 1.6rem;
+            h3 { margin: 0; }
             p {
               font-size: 1.4rem;
               line-height: 2rem;
-              font-weight: 400;
               color: #666;
               margin-top: 0.8rem;
             }
@@ -155,7 +160,7 @@
                   text-align: left;
                   padding: 0.8rem 1.2rem;
                   background: #efeff1;
-                  &:hover { background: #e1e1e1; cursor: pointer; }
+                  @include hover { background: #e1e1e1; }
                 }
                 .item_text { display: none; padding: 0.8rem 1.2rem; }
                 &.open {
@@ -178,7 +183,7 @@
                 text-align: inherit;
                 img { max-width: 100%; height: auto; border: 1px solid #dbdbdb; }
                 .item_title { font-size: 1.1rem; color: #666; margin: 1.2rem 0 1.4rem; }
-                &:hover {
+                @include hover {
                   img { opacity: 0.8; }
                 }
               }
@@ -282,6 +287,9 @@
           font-size: 2.2rem;
           margin: 0 0 1.4rem 0;
           line-height: 3rem;
+        }
+        hgroup {
+          margin: 0 0 1.4rem;
           p { font-size: 1.3rem; line-height: 1.8rem; margin-top: 0.6rem; }
         }
         section.skillCont .flexBox {
@@ -349,10 +357,8 @@
         article {
           gap: 4rem 0;
           h2 { font-size: 1.4rem; }
-          h3 {
-            font-size: 2rem;
-            p { font-size: 1.1rem; line-height: 1.6rem; margin-top: 0.5rem; }
-          }
+          h3 { font-size: 2rem; }
+          hgroup p { font-size: 1.1rem; line-height: 1.6rem; margin-top: 0.5rem; }
           code { font-size: 1.3rem; padding: 0.2rem 0.3rem; }
           ul { gap: 0.2rem 0; }
           section {
@@ -389,7 +395,7 @@
       article {
         gap: 3rem 0;
         h2 { font-size: 1.3rem; line-height: 1.6; }
-        h3 { margin: 0 0 1rem 0; }
+        h3, hgroup { margin: 0 0 1rem 0; }
         hr { margin: 3rem 0 0; }
         section .flexBox .itemBox .item_title { font-size: 1.5rem; }
         section.skillCont .flexBox .item { font-size: 1.3rem; }

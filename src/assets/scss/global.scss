@@ -43,6 +43,14 @@ body {
   h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.6; font-weight: 600; }
 }
 
+// 이력서를 불러오는 동안에도 이력서와 같은 배경을 보여 준다. build-pages.cjs에서 정하고 이력서가 나타나면 지운다.
+html[data-loading-theme] {
+  --loading-surface: #fff;
+  --loading-text: #596375;
+  &[data-loading-theme='dark'] { --loading-surface: #171b21; --loading-text: #a3adba; }
+  body, .access_notice { background: var(--loading-surface); color: var(--loading-text); }
+}
+
 :is(button, a, video):focus-visible {
   outline: 0.2rem solid var(--focus-ring);
   outline-offset: 0.2rem;

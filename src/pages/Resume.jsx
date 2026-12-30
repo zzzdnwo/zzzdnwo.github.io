@@ -1,3 +1,4 @@
+import Button from '../components/Button';
 import CareerSummary from '../components/CareerSummary';
 import ResumeProjectList from '../components/ResumeProjectList';
 import ResumeNav from '../components/ResumeNav';
@@ -83,7 +84,7 @@ function Resume({ profileId }) {
               <h3>URL</h3>
               <div className="urlBox">
                 <span className="url_Item"><a href={githubUrl}>Github</a></span>
-                <span className="url_Item"><a href={profile.portfolio}>{profile.showJob && `${job} `}{messages.portfolio}</a></span>
+                <span className="url_Item"><Button to={profile.portfolio}>{profile.showJob && `${job} `}{messages.portfolio}</Button></span>
               </div>
             </div>
           </section>
