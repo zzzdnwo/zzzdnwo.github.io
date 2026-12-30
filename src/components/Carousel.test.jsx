@@ -47,7 +47,7 @@ function setupSlider({ reduceMotion = false } = {}) {
     });
   }
   setLayout(40, 300);
-  list.scrollTo = jest.fn();
+  list.scrollTo = vi.fn();
   return { list, setLayout, setMobile };
 }
 

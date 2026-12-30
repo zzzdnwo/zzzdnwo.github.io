@@ -254,8 +254,8 @@ const projectDetails = {
       '개발 프로젝트와 업무 경험, 기술 역량, 문제 해결 과정을 한 곳에서 소개하고 이후 작업 기록을 같은 형식으로 확장할 수 있도록 제작한 개인 웹사이트',
     ],
     stacks: [
-      stack('React', 'frontend'), stack('React Router', 'frontend'), stack('SCSS', 'styling'),
-      stack('Jest', 'quality'), stack('React Testing Library', 'quality'), stack('Three.js', 'interaction'),
+      stack('React', 'frontend'), stack('React Router', 'frontend'), stack('Vite', 'frontend'), stack('SCSS', 'styling'),
+      stack('Vitest', 'quality'), stack('React Testing Library', 'quality'), stack('Three.js', 'interaction'),
       stack('Figma', 'collaboration'), stack('Git', 'collaboration'), stack('GitHub', 'collaboration'),
       stack('GitHub Pages', 'collaboration'), stack('Codex', 'aiTools'),
     ],

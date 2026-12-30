@@ -2,11 +2,14 @@ import { useRef } from 'react';
 import { useLocale } from '../locales/LocaleContext';
 import Button from './Button';
 
+const thumbnails = import.meta.glob('../assets/images/optimized/*-card-*.webp', { eager: true, import: 'default' });
+const getThumbnail = (id, width) => thumbnails[`../assets/images/optimized/${id}-card-${width}.webp`];
+
 export default function ProjectCard({ project, onOpen, onPreload }) {
   const { messages } = useLocale();
   const startedInGap = useRef(false);
-  const thumbnail = require(`../assets/images/optimized/${project.id}-card-640.webp`);
-  const largeThumbnail = require(`../assets/images/optimized/${project.id}-card-1200.webp`);
+  const thumbnail = getThumbnail(project.id, 640);
+  const largeThumbnail = getThumbnail(project.id, 1200);
 
   function handlePointerDown(event) {
     // 모바일 브라우저가 카드 밖의 터치를 가까운 버튼의 클릭으로 보정할 수 있습니다.

@@ -32,12 +32,12 @@ test('이력서에서 작업 화면을 펼쳐 확대하고 닫으면 미리보�
   expect(screen.queryByRole('img')).not.toBeInTheDocument();
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const preview = await screen.findByRole('button', { name: '상담관리 확대 보기' }, { timeout: 4000 });
-  expect(within(preview).getByAltText('')).toHaveAttribute('src', 'bizbooks-preview-1.webp');
+  const preview = await screen.findByRole('button', { name: /^상담관리\s*확대 보기$/ }, { timeout: 4000 });
+  expect(within(preview).getByAltText('')).toHaveAttribute('src', expect.stringMatching(/bizbooks-preview-1\.webp$/));
   preview.focus();
   fireEvent.click(preview);
   expect(screen.getByRole('dialog')).toHaveAccessibleName('상담관리 확대 보기');
-  expect(screen.getByAltText('상담관리 확대 이미지')).toHaveAttribute('src', 'bizbooks_screen1.png');
+  expect(screen.getByAltText('상담관리 확대 이미지')).toHaveAttribute('src', expect.stringMatching(/bizbooks_screen1\.png$/));
   expect(document.body.style.overflow).toBe('hidden');
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(document.body.style.overflow).toBe('');

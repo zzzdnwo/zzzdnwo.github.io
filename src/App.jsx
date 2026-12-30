@@ -9,13 +9,12 @@ import useMediaQuery from './hooks/useMediaQuery';
 import loadLocale from './locales/loadLocale';
 
 const Home = lazy(() => import('./pages/Home'));
-// 청크 이름은 build-pages.cjs에서 이력서 파일을 찾는 데도 사용한다.
-const loadResume = () => import(/* webpackChunkName: "resume" */ './pages/Resume');
+const loadResume = () => import('./pages/Resume');
 let Resume = lazy(loadResume);
 
 const bodyFont = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 
-// 언어 데이터를 불러오기 전에도 표시해야 하는 문구. build-pages.cjs에서 이력서 HTML에도 넣는다.
+// 언어 데이터를 불러오기 전에도 표시해야 하는 문구. build-pages.mjs에서 이력서 HTML에도 넣는다.
 export const notices = {
   ko: { error: '페이지를 불러오지 못했습니다. 새로고침해 주세요.', loading: '불러오는 중입니다.' },
   en: { error: 'The page could not be loaded. Please refresh.', loading: 'Loading.' },

@@ -33,7 +33,7 @@ test('확대 화면은 이전 이미지를 남기지 않고 미리보기와 제�
   const detail = await openDetail(page, '제트리포트');
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route(/zReport_screen2\./, async route => { await held; await route.continue(); });
+  await page.route(/zReport_screen2-/, async route => { await held; await route.continue(); });
   await detail.getByRole('button', { name: '편집모드 1 확대 보기' }).click();
   const viewer = page.getByRole('dialog', { name: /확대 보기$/ });
   await expect(viewer.locator('.viewer_image.ready')).toBeVisible();

@@ -33,7 +33,7 @@ for (const profile of Object.values(routes)) {
     });
     let release;
     const pending = new Promise(resolve => { release = resolve; });
-    await page.route('**/static/js/main.*.js', async route => {
+    await page.route('**/assets/index-*.js', async route => {
       await pending;
       await route.continue();
     });

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react';
 import useMediaQuery from './useMediaQuery';
 
-// build-pages.cjs에서 이력서가 나타나기 전의 배경을 정할 때도 사용한다.
+// build-pages.mjs에서 이력서가 나타나기 전의 배경을 정할 때도 사용한다.
 export const storageKey = 'resume-theme';
 
 // 브라우저 설정에 따라 저장소를 쓸 수 없을 때도 화면은 정상으로 표시한다.

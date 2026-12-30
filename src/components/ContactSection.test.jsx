@@ -5,8 +5,8 @@ import ContactSection from './ContactSection';
 
 test('연락처가 가까워질 때만 배경을 적용하고 관찰을 종료한다', () => {
   const original = window.IntersectionObserver;
-  const observer = { observe: jest.fn(), disconnect: jest.fn() };
-  window.IntersectionObserver = jest.fn(() => observer);
+  const observer = { observe: vi.fn(), disconnect: vi.fn() };
+  window.IntersectionObserver = vi.fn(function Observer() { return observer; });
   try {
     const contactRef = createRef();
     render(<ContactSection contactRef={contactRef} />);
@@ -25,7 +25,7 @@ test('연락처가 가까워질 때만 배경을 적용하고 관찰을 종료�
 });
 
 test('자동 복사 실패 시 직접 복사할 주소를 안내하고 텍스트 선택을 방해하지 않는다', () => {
-  const onCopy = jest.fn();
+  const onCopy = vi.fn();
   render(<ContactSection contactRef={createRef()} copyStatus="error" onCopy={onCopy} />);
   const notice = screen.getByRole('status');
   expect(notice).toHaveTextContent('직접 복사해 주세요.');

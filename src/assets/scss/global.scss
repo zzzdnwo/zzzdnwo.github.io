@@ -43,7 +43,7 @@ body {
   h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.6; font-weight: 600; }
 }
 
-// 이력서를 불러오는 동안에도 이력서와 같은 배경을 보여 준다. build-pages.cjs에서 정하고 이력서가 나타나면 지운다.
+// 이력서를 불러오는 동안에도 이력서와 같은 배경을 보여 준다. build-pages.mjs에서 정하고 이력서가 나타나면 지운다.
 html[data-loading-theme] {
   --loading-surface: #fff;
   --loading-text: #596375;

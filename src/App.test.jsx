@@ -5,8 +5,8 @@ import stacks from './data/stacks';
 import { resumeSkills } from './data/experiences';
 import useMediaQuery from './hooks/useMediaQuery';
 
-jest.mock('./components/ThreeBackground', () => () => null);
-jest.mock('./hooks/useMediaQuery');
+vi.mock('./components/ThreeBackground', () => ({ default: () => null }));
+vi.mock('./hooks/useMediaQuery');
 
 beforeEach(() => {
   useMediaQuery.mockReturnValue(false);
@@ -36,7 +36,7 @@ test.each([
   for (const skill of stacks.flatMap(group => group.item)) {
     expect(within(stackList).getByText(skill)).toBeInTheDocument();
   }
-  expect(screen.getAllByRole('button', { name: /자세히 보기/ })[0]).toHaveAccessibleName(new RegExp(`^${project} .*자세히 보기$`));
+  expect(screen.getAllByRole('button', { name: /자세히 보기/ })[0]).toHaveAccessibleName(new RegExp(`^${project}.*자세히 보기$`));
   const link = screen.getByRole('link', { name: '이력서 열기' });
   expect(link).toHaveAttribute('href', resume);
   unmount();
@@ -53,7 +53,7 @@ test.each([
 
 async function openBoardDetail(path) {
   renderPage(path);
-  const card = await screen.findByRole('button', { name: /^뉴젠보드 .*자세히 보기$/ });
+  const card = await screen.findByRole('button', { name: /^뉴젠보드.*자세히 보기$/ });
   card.focus();
   fireEvent.click(card);
   const detail = screen.getByRole('dialog', { name: '뉴젠보드' });
@@ -89,7 +89,7 @@ test('확대 화면에서 키보드로 탐색하고 닫으면 상세와 카드�
   const overflow = document.body.style.overflow;
   const { card, detail } = await openBoardDetail('/portfolio');
   const dialog = within(detail);
-  const preview = dialog.getByRole('button', { name: '로그인 확대 보기' });
+  const preview = dialog.getByRole('button', { name: /^로그인\s*확대 보기$/ });
   preview.focus();
   fireEvent.click(preview);
   const close = dialog.getByRole('button', { name: '확대 화면 닫기' });
@@ -146,7 +146,7 @@ test.each(['프로젝트', '경력'])('모바일 %s 이동 시 해당 목록의 
   cards.forEach((item, index) => {
     Object.defineProperty(item, 'offsetLeft', { value: 20 + 320 * index });
   });
-  slider.scrollTo = jest.fn();
+  slider.scrollTo = vi.fn();
   fireEvent.click(screen.getByRole('button', { name: `다음 ${label}` }));
   expect(slider.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ left: 320 }));
 

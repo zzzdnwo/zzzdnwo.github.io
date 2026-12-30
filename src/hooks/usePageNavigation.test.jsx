@@ -1,7 +1,7 @@
 import { fireEvent, renderHook, waitFor } from '@testing-library/react';
 import usePageNavigation from './usePageNavigation';
 
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
 test('같은 위치에서도 화면 높이와 페이지 끝에 맞춰 활성 메뉴를 갱신한다', async () => {
   const { result } = renderHook(usePageNavigation);
@@ -9,7 +9,7 @@ test('같은 위치에서도 화면 높이와 페이지 끝에 맞춰 활성 메
   for (const [id, ref] of Object.entries(result.current.refs)) {
     ref.current = { getBoundingClientRect: () => ({ top: top[id] }) };
   }
-  jest.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
+  vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
   const originalHeight = window.innerHeight;
   const originalY = window.scrollY;
   try {
@@ -31,7 +31,7 @@ test('같은 위치에서도 화면 높이와 페이지 끝에 맞춰 활성 메
 });
 
 test('언어를 바꿔 글 길이와 위치가 함께 달라져도 고정 메뉴를 숨기지 않는다', async () => {
-  const height = jest.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
+  const height = vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
   const originalY = window.scrollY;
   const { result } = renderHook(usePageNavigation);
   for (const ref of Object.values(result.current.refs)) {
@@ -55,8 +55,8 @@ test('모션 감소 설정에서는 섹션 이동과 맨 위 이동을 즉시 �
   const { result } = renderHook(usePageNavigation);
   const original = window.matchMedia;
   window.matchMedia = () => ({ matches: true });
-  const scrollIntoView = jest.fn();
-  const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  const scrollIntoView = vi.fn();
+  const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   try {
     result.current.refs.exp.current = { scrollIntoView };
     result.current.scrollToSection('exp');

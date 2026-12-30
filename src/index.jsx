@@ -1,4 +1,4 @@
-import React, { startTransition } from 'react';
+import { startTransition } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App, { prepareResume } from './App';
@@ -9,7 +9,7 @@ import './assets/scss/_home-hero.scss';
 const container = document.getElementById('root');
 const app = (
   <BrowserRouter
-    basename={process.env.PUBLIC_URL}
+    basename={import.meta.env.BASE_URL}
     future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
   >
     <App />

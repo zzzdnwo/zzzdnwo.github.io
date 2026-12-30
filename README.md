@@ -26,8 +26,8 @@
 | 라우팅 | React Router 6 |
 | 스타일 | SCSS, 반응형 미디어 쿼리 |
 | 3D | Three.js, WebGL 2, GLSL |
-| 빌드 | Create React App / react-scripts |
-| 테스트 | Jest, React Testing Library, Playwright, axe-core |
+| 빌드 | Vite 8 |
+| 테스트 | Vitest, React Testing Library, Playwright, axe-core |
 | 배포 | GitHub Actions, GitHub Pages |
 | 협업·개발 보조 | Figma, Git, Codex |
 
@@ -37,7 +37,9 @@
 ## 구조와 설계
 
 ```text
-public/                  HTML 메타데이터, 공유 이미지, 정적 파일
+index.html               모든 페이지의 바탕이 되는 HTML
+vite.config.mjs          개발 서버, 빌드, 단위 테스트 설정
+public/                  공유 이미지, 정적 파일
 src/
 ├── pages/               포트폴리오·이력서 페이지
 ├── components/          홈 섹션, 카드, 슬라이더, 모달, 갤러리, 3D 배경
@@ -56,7 +58,7 @@ tests/e2e/               Chrome에서 실행하는 사용자 흐름 테스트
 프로젝트 카드와 상세 설명을 데이터로 관리하고 공통 컴포넌트로 렌더링합니다.
 직무에 따라 기술 스택과 프로젝트의 표시 순서를 조정합니다.
 
-- `App.js`에서 첫 화면을 먼저 렌더링하고 `Home.jsx`에서 자기소개, 작업 기록, 연락처를 조합합니다. 각 섹션의 스타일은 `assets/scss/_home-*.scss`에서 관리합니다.
+- `App.jsx`에서 첫 화면을 먼저 렌더링하고 `Home.jsx`에서 자기소개, 작업 기록, 연락처를 조합합니다. 각 섹션의 스타일은 `assets/scss/_home-*.scss`에서 관리합니다.
 - 프로젝트와 경력 목록은 `Carousel`을 공유하며 각 목록의 이동 위치는 `useHorizontalSlider`가 따로 관리합니다.
 - 프로젝트 상세와 이력서에 같은 `ProjectGallery`를 사용합니다. `useDialog`는 모달의 키보드 입력, 포커스 복귀, 배경 스크롤 잠금을 처리합니다. `utils/dialogHistory.js`는 열린 모달마다 방문 기록을 추가해 뒤로가기로 안쪽 모달부터 닫습니다.
 - 홈과 이력서에 표시하는 연락처는 `data/contact.js`에서 관리합니다.
@@ -159,11 +161,11 @@ npm start
 
 ```bash
 # 단위·컴포넌트 테스트
-npm test -- --watchAll=false --runInBand
+npm test
 
 # 테스트 커버리지와 소스 검사
-npm test -- --watchAll=false --runInBand --coverage --coverageReporters=text-summary
-npx eslint src tests/e2e playwright.config.js scripts/preview.cjs --ext .js,.jsx,.cjs
+npm test -- --coverage --coverage.reporter=text-summary
+npm run lint
 
 # 프로덕션 빌드
 npm run build
@@ -181,8 +183,8 @@ E2E 테스트는 설치된 Google Chrome을 사용하며 로컬 서버를 4176�
 
 ## 배포
 
-`main` 브랜치에 푸시하면 GitHub Actions가 의존성 설치, 단위·컴포넌트 테스트, 빌드, Chrome E2E 테스트를 순서대로 실행한 뒤 GitHub Pages에 배포합니다.
-빌드 단계에서 페이지별 제목과 설명을 포함한 HTML 파일을 생성합니다.
+`main` 브랜치에 푸시하면 GitHub Actions가 의존성 설치, 소스 검사, 단위·컴포넌트 테스트, 빌드, Chrome E2E 테스트를 순서대로 실행한 뒤 GitHub Pages에 배포합니다.
+Vite 빌드가 끝나면 `scripts/build-pages.mjs`가 이어서 실행되어 페이지별 제목과 설명을 포함한 HTML 파일을 생성합니다.
 
 `npm run deploy`로 수동 배포할 때도 같은 빌드 스크립트를 사용합니다.
 기본 주소와 404 페이지는 앱 스크립트를 불러오지 않는 정적 안내 화면입니다.

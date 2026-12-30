@@ -2,22 +2,22 @@ import { WebGLRenderer } from 'three';
 import { createScene } from './createScene';
 
 // jsdom에는 GPU가 없으므로 렌더러만 교체하고 실제 Three.js 좌표와 행렬을 검사합니다.
-jest.mock('three', () => ({ ...jest.requireActual('three'), WebGLRenderer: jest.fn() }));
+vi.mock('three', async () => ({ ...await vi.importActual('three'), WebGLRenderer: vi.fn() }));
 
 test('35개의 판은 50초 동안 변형한 후 원위치로 돌아오며 중지 시간은 건너뛴다', () => {
   const canvas = document.createElement('canvas');
   Object.defineProperties(canvas, { clientWidth: { value: 390 }, clientHeight: { value: 844 } });
   const renderer = {
-    setClearColor: jest.fn(), getPixelRatio: () => 1, setPixelRatio: jest.fn(),
-    setSize: jest.fn(), render: jest.fn(), dispose: jest.fn(),
+    setClearColor: vi.fn(), getPixelRatio: () => 1, setPixelRatio: vi.fn(),
+    setSize: vi.fn(), render: vi.fn(), dispose: vi.fn(),
   };
-  WebGLRenderer.mockImplementation(() => renderer);
+  WebGLRenderer.mockImplementation(function Renderer() { return renderer; });
   let tick;
-  const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+  const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
     tick = callback;
     return 1;
   });
-  const cancel = jest.spyOn(window, 'cancelAnimationFrame');
+  const cancel = vi.spyOn(window, 'cancelAnimationFrame');
   try {
     const scene = createScene(canvas);
     scene.play();
