@@ -1,0 +1,1 @@
+import{n,t}from"./profiles-BieAdDAR.js";import{t as e}from"./messages-BlQQzkyU.js";import{r}from"./index-CMj9blaf.js";var i={portfolio:`포트폴리오`,resume:`이력서`},a={messages:e,getTitle:(n,t)=>`신우재 | ${n} ${i[t]}`,profiles:t,...n(()=>r(()=>import(`./projectDetails-BD8LPdrt.js`),[]))};export{a as default};

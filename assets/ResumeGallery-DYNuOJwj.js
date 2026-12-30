@@ -1,0 +1,1 @@
+import{r}from"./Button-WCJ7Wx0Y.js";import{t}from"./ProjectGallery-CZcMYevf.js";import{i}from"./index-CMj9blaf.js";var e=i();function n({detail:i}){var n;let{gallery:a}=r().messages;return i!=null&&(n=i.screens)!=null&&n.length?e.jsx(t,{screens:i.screens}):e.jsx(`p`,{children:a.empty})}export{n as default};
